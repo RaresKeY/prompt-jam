@@ -40,7 +40,7 @@ canvas{image-rendering:pixelated;display:block}
 }
 #studio:before{content:"";position:absolute;inset:50% 0 0;z-index:-3;
   background:repeating-linear-gradient(0deg,#61305033 0 3px,transparent 3px 23px,#170e2820 23px 26px,transparent 26px 49px)}
-#room{width:100%;flex:1;position:relative;z-index:-1;pointer-events:none}
+#room{width:100%;position:absolute;top:0;left:0;height:var(--room-height);z-index:-1;pointer-events:none}
 #scene{position:absolute;left:50%;transform:translateX(-50%);width:100%;height:100%;bottom:-7%;isolation:isolate}
 #art{display:block;width:100%;height:100%;user-select:none}
 #scene:after{content:"";position:absolute;left:0;top:97%;width:100%;height:75%;background:linear-gradient(to bottom,#4b2038 0 2%,#692e45 2% 5%,#44203b 5% 7%,#261633 7% 9%,#1d122f 9%,#170e2b 82%);}
@@ -288,7 +288,7 @@ header{top:max(env(safe-area-inset-top),clamp(12px,3.4dvh,50px));z-index:2}
   display:block;overflow:auto;min-height:0;
   padding:max(76px,10.6dvh,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom));
 }
-.competition #room{position:fixed;inset:0;filter:brightness(.38) saturate(.78)}
+.competition #room{position:fixed;filter:brightness(.38) saturate(.78)}
 .competition #room:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#29174755,#241334a1 80%,#160d34)}
 .competition #pet{visibility:hidden}
 .competition header{top:max(14px,2.6dvh,env(safe-area-inset-top))}
@@ -459,7 +459,7 @@ header{top:max(env(safe-area-inset-top),clamp(12px,3.4dvh,50px));z-index:2}
 .tab{padding:.68em .2em;gap:.62em;font-size:1.02em;color:#d9ceff;--base:#392e59;--bevel:#584577;--low:#2b2047;--rim:#65568b;font-weight:bold}
 .tab canvas{width:1.35em}
 .tab[aria-pressed=true]{color:#362041;--base:#ffd364;--rim:#fff599;--bevel:#ffe88b;--low:#e19753}
-#deskBody{padding:.95em 1.3em 1.12em;max-height:calc(65dvh - 4em);overflow:auto;overscroll-behavior:contain;scrollbar-color:#8269b5 #180f30}
+#deskBody{padding:.95em 1.3em 1.12em;overflow:auto;overscroll-behavior:contain;scrollbar-color:#8269b5 #180f30}
 #deskHead,.line,.selector,.libraryActions{display:flex;align-items:center;justify-content:space-between;gap:.65em;flex-wrap:wrap}
 #deskHead{margin-bottom:.8em}
 #deskHead h2,#workspace h3{font-size:1.24em;color:var(--white);margin:0}
@@ -523,7 +523,7 @@ button:disabled{cursor:default}
 @media(max-width:800px){
   .trends,.offers,.releases{grid-template-columns:1fr}
   #desk{width:95%;font-size:17px}
-  #deskBody{padding:.85em;max-height:calc(69dvh - 4.7em)}
+  #deskBody{padding:.85em;}
   .tab{font-size:.88em;gap:.36em}
   #wallet{padding:0 .6em;gap:.65em}
   #office{padding:0 .6em}
@@ -536,7 +536,7 @@ button:disabled{cursor:default}
   #office{font-size:14px;padding:0 .55em}
   #wallet{font-size:14px;position:absolute;right:0;top:calc(100% + 6px);height:34px}
   #desk{width:96%;font-size:16px}
-  #deskBody{padding:12px;max-height:calc(66dvh - 66px)}
+  #deskBody{padding:12px;}
   #deskHead{gap:4px}
   #deskHead h2{font-size:17px}
   #deskHead .meta{font-size:13px}
@@ -572,14 +572,13 @@ button:disabled{cursor:default}
 }
 @media(max-height:540px) and (orientation:landscape){
   #desk{width:96%;font-size:16px}
-  #deskBody{max-height:calc(100dvh - 133px)}
   .tab{padding:.46em}
   #options{min-height:30px;font-size:14px}
 }
 #scene{top:50%;bottom:auto;transform:translate(-50%,-49%)}
 .atDesk #room{width:100%}
 @media(min-aspect-ratio: 9/5) and (max-height:540px){
-  #studio.atDesk #scene{transform:translate(-50%,-45%);filter:brightness(.63)}
+  #studio.atDesk #scene{filter:brightness(.63)}
 }
 @media(max-width:610px){
   #desk[data-tab=Lab] .selector{gap:2px}
@@ -587,9 +586,6 @@ button:disabled{cursor:default}
 }
 @media(max-width:374px){
   #desk[data-tab=Lab] .chip{flex:1}
-}
-@media(min-width:1000px){
-  #deskBody{max-height:calc(67dvh - 4em)}
 }
 @media(max-width:700px) and (max-height:650px){
   #wallet{height:30px;font-size:13px;top:calc(100% + 1px)}
@@ -599,7 +595,6 @@ button:disabled{cursor:default}
 @media(max-height:500px) and (orientation:landscape){
   #studio.atDesk header{top:5px}
   #studio.atDesk #wallet{position:static}
-  #studio.atDesk #deskBody{max-height:calc(100dvh - 121px)}
 }
 #guide #resetCareer{display:block;color:#ffadc4;text-decoration:underline;text-underline-offset:.2em;margin:.6em auto 0}
 #careerConfirm{width:min(94vw,480px)}
@@ -607,6 +602,145 @@ button:disabled{cursor:default}
 #careerConfirm #eraseCareer{--base:#802948;--rim:#ff9eb2;--low:#531d39;--bevel:#a84161}
 #careerConfirm #eraseCareer:is(:hover,:focus-visible){--rim:white;--base:#a43453}
 #resetTitle,#resetError{color:#ffadc4}
+
+/* Menu content must never change the camera. */
+#studio{--room-height:40svh;--room-width:max(100vw,calc(var(--room-height)*2.15))}
+#scene{
+  width:var(--room-width);
+  height:max(calc(var(--room-height)*1.07),calc(var(--room-width)/3.15),min(calc(var(--room-width)/2.25),calc(var(--room-height)*1.2)));
+}
+#dialog{margin-block:auto;max-width:96vw}
+#studio:not(.competition):not(.atDesk){overflow-y:auto}
+#studio:not(.competition) #dialog{flex:none}
+#studio.atDesk header{top:max(env(safe-area-inset-top),12px)}
+.advice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:.35em}
+.advice .coach{grid-column:1/-1}
+#desk .record{gap:.52em;padding:.6em}
+#desk .record canvas{max-height:10svh;object-fit:contain}
+#desk .trend{padding:.49em .6em}
+#studio:not(.competition):not(.atDesk){padding-top:var(--room-height)}
+#desk{margin-top:var(--room-height);flex:1;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:start}
+#deskBody{flex:1;min-height:0;overflow-x:hidden;overflow-anchor:none;scrollbar-width:thin;padding:.75em 1em}
+#tabs,#pager{flex:none}
+#deskHead{margin-bottom:.55em}
+#workspace{gap:.52em;grid-template-columns:minmax(0,1fr)}
+#workspace .offer,#workspace .trend{padding:.62em}
+#pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:.3em .6em;background:#1a1533;gap:.45em}
+#pager button{font-size:.92em;min-height:42px;width:min(100%,9em);color:var(--mint)}
+#pager button:disabled{opacity:.42}
+#nextPage{justify-self:end}
+#pageCount{color:var(--gold);font-size:.9em}
+#workspace .coach,#workspace .loadout{padding:.48em .7em}
+#rankToggle{display:none}
+@media(max-width:800px){
+  #studio{--room-height:36svh}
+  #deskBody{padding:10px}
+  #desk .chip{font-size:14px;padding:.42em}
+  #workspace .details{gap:.18em}
+}
+@media(max-width:760px) and (orientation:portrait){
+  #rankToggle{display:flex;width:100%;margin-bottom:4px;min-height:46px;color:var(--mint);font-size:16px;padding:8px;gap:8px}
+  #rankToggle[aria-expanded=false] + #cupGrid #boardPanel,
+  #rankToggle[aria-expanded=true] + #cupGrid #release{display:none}
+  #gameCard{min-height:75px}
+}
+@media(max-width:610px){
+  #studio{--room-height:37svh}
+  #desk[data-tab=Market] .chip{font-size:13px;flex:auto;padding:.45em .35em}
+  #desk .selector{gap:3px}
+  #desk .eventCard{padding:8px}
+  #desk .panorama{height:56px}
+  #desk .jamList:has(:nth-child(4)) .panorama{height:48px}
+}
+@media(max-height:650px) and (orientation:portrait){
+  #studio{--room-height:31svh}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #studio{--room-height:23svh}
+  #deskBody{padding:.5em .8em}
+  #desk .eventCard{grid-template-columns:1fr auto;gap:.35em}
+  #desk .eventCopy{text-align:left;font-size:.88em}
+  #desk .join{font-size:.78em;padding:.5em}
+  #desk .panorama{height:40px}
+  #desk .tab{flex-direction:row}
+  #desk .offers,#desk .trends{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #desk .offer,#desk .trend{font-size:.91em;gap:.4em}
+}
+@media(min-width:1000px){
+  #studio.competition{padding-top:max(72px,9dvh,env(safe-area-inset-top))}
+  #cupBanner{margin-bottom:.55em}
+  #cupBanner h2{font-size:1.55em}
+  .competition .pane{gap:.57em;padding:.92em}
+}
+@media(max-width:760px) and (orientation:portrait){
+  #studio.competition{padding-top:max(calc(env(safe-area-inset-top) + 60px),calc(var(--room-height) - 48px))}
+  .competition #room{filter:none}
+  .competition #room:after{top:72%;bottom:-22%;background:linear-gradient(transparent,#18102e 72%)}
+  #cupBanner{padding:.36em;background:#211a3ced;margin-bottom:4px}
+  .competition #pet{visibility:visible}
+  #release{gap:6px;padding:12px}
+  .strategy{min-height:51px}
+  #stageTitle{font-size:16px}
+}
+@media(max-height:700px) and (orientation:portrait){
+  #deskBody{padding:7px}
+  #desk .tab{padding:4px 2px}
+  #desk .eventCard{padding:6px}
+  #desk .panorama{height:46px}
+  #desk .offer,#desk .trend{gap:6px;padding:8px;grid-template-columns:1fr auto}
+  #desk :is(.offer,.trend)>canvas{display:none}
+  #desk .coach,#desk .loadout{font-size:13px}
+  #desk .chip{min-height:36px}
+  #desk .selector{gap:1px}
+  #desk .record{font-size:14px}
+  #desk .details small{font-size:13px}
+  #studio.competition{padding-top:max(calc(env(safe-area-inset-top) + 55px),calc(var(--room-height) - 70px))}
+  #release .strategy{min-height:44px;padding:6px 9px}
+  #release #gameCard{min-height:60px}
+  #gameCard #demo{max-height:54px;object-fit:cover}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #desk .releases{grid-template-columns:1fr}
+  #desk .record{grid-template-columns:14% 1fr auto;gap:.45em;font-size:15px}
+  #desk .record canvas{grid-row:span 2;max-height:65px}
+  #desk .review{grid-column:2}
+  #desk .libraryActions{grid-column:3;grid-row:1/3}
+  #workspace .trend{padding:.4em}
+  #studio.atDesk{padding-bottom:6px}
+  #deskBody{padding:.3em .6em}
+  #deskHead{margin-bottom:.3em}
+  #desk .coach,#desk .loadout{padding:.25em .6em}
+  #desk .chip{padding:.3em .5em;min-height:36px}
+}
+@media(max-width:365px) and (orientation:portrait){
+  #gameCard{grid-template-columns:1fr auto}
+  #gameCard #demo{display:none}
+  #release{font-size:16px;padding:9px}
+  #release .strategy{grid-template-columns:1fr auto}
+  #release .strategy>canvas{display:none}
+  #release .strategy small{font-size:14px}
+  #deskBody #workspace{gap:2px}
+  #workspace .trend,#workspace .offer{padding:5px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #studio.competition{padding-top:calc(50px + env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .competition #jam{max-width:1180px;width:95%;font-size:16px}
+  #cupBanner{margin-bottom:6px}
+  #cupBanner h2{font-size:18px}
+  #trophy canvas{width:22px}
+  .competition #cupGrid{grid-template-columns:1fr 1.16fr;gap:10px}
+  .competition .pane{padding:9px;gap:5px}
+  #boardPanel{height:0;min-height:100%;overflow:auto;scrollbar-width:thin}
+  #standings{gap:4px}
+  #standings li{padding:4px 8px}
+  #gameCard{grid-template-columns:17% 1fr auto}
+  #gameCard #demo{max-height:46px;object-fit:cover}
+  #version,#aim{display:inline-block;font-size:13px;margin-right:6px}
+  #strategies{gap:4px}
+  #release .strategy{min-height:44px;padding:4px 8px}
+  .strategy small{font-size:14px;line-height:1.1;margin:0}
+  #proceed{min-height:42px}
+}
 </style>
 </head>
 <body>
@@ -642,6 +776,11 @@ button:disabled{cursor:default}
       <div id="bulletin" role="status" hidden></div>
       <div id="workspace"></div>
     </div>
+    <nav id="pager" aria-label="Page navigation" hidden>
+      <button class="frame" id="prevPage">Previous</button>
+      <span id="pageCount" aria-live="polite"></span>
+      <button class="frame" id="nextPage">Next</button>
+    </nav>
   </section>
   <section class="frame" id="dialog" aria-label="Game jam">
     <div class="nameplate frame" id="nameplate"><span id="byte"></span>Byte</div>
@@ -656,6 +795,7 @@ button:disabled{cursor:default}
   </section>
   <section id="jam" hidden aria-label="Sunset Jam">
     <div id="cupBanner"><span id="trophy"></span><h2 id="jamName">Sunset Jam</h2><span id="stage"></span></div>
+    <button class="frame" id="rankToggle" aria-controls="boardPanel" aria-expanded="false"></button>
     <div id="cupGrid">
       <section id="boardPanel" class="frame pane">
         <h3>Fan rankings <span id="fanIcon"></span></h3>
@@ -2285,15 +2425,6 @@ function drawLogo(){
     kit.draw(pen,'sparkle',u,v,w)
   }
 }
-function resizeRoom(){
-  const area=$('room').getBoundingClientRect()
-  const w=Math.max(area.width,area.height*2.15)
-  const h=Math.min(w/2.25,area.height*1.20)
-  $('scene').style.width=w+'px'
-  $('scene').style.height=Math.max(h,area.height*1.07,w/3.15)+'px'
-}
-new ResizeObserver(resizeRoom).observe($('room'))
-resizeRoom()
 drawLogo()
 bindFullscreen($('fullscreen'),kit)
 $('trophy').append(icon('cup'))
@@ -2343,6 +2474,7 @@ $('eraseCareer').onclick=()=>{
   $('careerConfirm').close()
   $('guide').close()
   career=makeCareer()
+  deskPages.clear()
   study='Themes';marketKind='platform'
   restart()
   $('idea').value=''
@@ -2508,7 +2640,7 @@ function showStandings(build){
 }
 function cupPreview(build){
   draft=cartridge($('demo'),build,false,kit,audio)
-  draft.paint(true,performance.now()/1000)
+  refreshPreview()
 }
 function renderCup(){
   const {rounds}=state.cup
@@ -2521,6 +2653,20 @@ function renderCup(){
   $('jamName').textContent=eventOf(state).name
   $('jam').setAttribute('aria-label',eventOf(state).name)
   renderPayout()
+  const toggle=$('rankToggle')
+  const result=career.games[state.receipt-1]
+  function rankings(open){
+    toggle.setAttribute('aria-expanded',String(open))
+    const summary=result?cash(result.money)+'  /  +'+result.fame+' fame':me.fans+' fans'
+    toggle.textContent=open?'Back to game':(n?'#'+me.rank+'  /  '+summary+'  /  ':'')+'View rankings'
+  }
+  rankings(false)
+  $('boardPanel').scrollTop=0
+  toggle.onclick=()=>{
+    rankings(toggle.getAttribute('aria-expanded')!=='true')
+    $('studio').scrollTop=0
+    refreshPreview()
+  }
   $('back').hidden=n!==0||!!state.cup.practice
   $('stage').textContent=finished?'Final standings':'Round '+(i+1)+' / 4'
   $('entryTitle').textContent=state.title
@@ -2545,7 +2691,7 @@ function renderCup(){
     $('strategies').append(button)
     return button
   }
-  cupPreview(state)
+  if(!patching)cupPreview(state)
   if(finished){
     $('aim').textContent=me.fans+' fans  /  Best '+state.best
     $('stageTitle').textContent=me.rank===1?'#1  Jam champion!':'Finished #'+me.rank+' of '+$('standings').children.length
@@ -2789,6 +2935,7 @@ function settle(){
   const game=rateRelease(state)
   const before=career.fame
   career.games.push(game)
+  deskPages.delete('Library')
   career.money+=game.money
   career.fame+=game.fame
   game.unlocks=[...circuits.map(x=>[x.name,x.fame]),...contracts].filter(([,gate])=>before<gate&&career.fame>=gate).map(([name])=>name)
@@ -2928,6 +3075,50 @@ function panorama(index){
   for(const [x,y] of [[37,12],[113,19],[121,9]])kit.draw(p,'sparkle',x,y,5)
   return canvas
 }
+const deskPages=new Map()
+const compact=matchMedia('(max-width:800px) and (orientation:portrait)')
+const shortDesk=matchMedia('(max-height:540px) and (orientation:landscape)')
+const pageKey=()=>tab==='Lab'?study:tab
+function pageIndex(count){
+  const key=pageKey()
+  const index=Math.min(deskPages.get(key)||0,count-1)
+  deskPages.set(key,index)
+  $('pager').hidden=count<=1
+  $('pageCount').textContent=(index+1)+' / '+count
+  for(const [id,delta] of [['prevPage',-1],['nextPage',1]]){
+    const target=index+delta
+    $(id).disabled=target<0||target>=count
+    $(id).onclick=()=>{
+      deskPages.set(key,target)
+      notice=''
+      renderDesk()
+      audio.play('tap')
+      if($(id).disabled)$(delta===1?'prevPage':'nextPage').focus({preventScroll:true})
+    }
+  }
+  return index
+}
+function pageLists(main){
+  const size=compact.matches||shortDesk.matches?2:4
+  const pages=[]
+  for(const list of main.querySelectorAll('.offers,.trends')){
+    const rows=[...list.children]
+    const heading=list.previousElementSibling?.tagName==='H3'?list.previousElementSibling:null
+    for(let i=0;i<rows.length;i+=size)pages.push({list,heading,rows:rows.slice(i,i+size)})
+    list.hidden=true
+    if(heading)heading.hidden=true
+  }
+  const extras=main.querySelector('.advice')
+  if(extras){pages.push({list:extras});extras.hidden=true}
+  if(!pages.length)return
+  const {list,heading,rows}=pages[pageIndex(pages.length)]
+  list.hidden=false
+  if(rows)list.replaceChildren(...rows)
+  if(heading)heading.hidden=false
+}
+for(const query of [compact,shortDesk])query.addEventListener('change',()=>{
+  if(!$('desk').hidden)renderDesk()
+})
 function changeTab(next){
   tab=next;notice=''
   if(tab==='Lab'&&career.grant)study=lesson(career.grant)[1]
@@ -2943,11 +3134,12 @@ function renderDesk(){
   const main=$('workspace')
   const active=!planning
   $('desk').dataset.tab=tab
-  $('tabs').replaceChildren(...sections.map(([key,sprite])=>{
-    const b=button(key,()=>changeTab(key),'tab',sprite)
-    b.setAttribute('aria-pressed',String(tab===key))
-    return b
-  }))
+  if(!$('tabs').childElementCount){
+    for(const [key,sprite] of sections)$('tabs').append(button(key,()=>changeTab(key),'tab',sprite))
+  }
+  for(const [i,b] of [...$('tabs').children].entries())b.setAttribute('aria-pressed',String(tab===sections[i][0]))
+  $('pager').hidden=true
+  $('deskBody').scrollTop=0
   const titles={Jams:active?'Current jam':'Choose a jam',Market:'Market trends',Lab:'Train Byte',Studio:studioName(),Library:'Game library'}
   const title=node('h2','',titles[tab])
   const meta=node('span','meta',active?eventOf(state).name:'Season '+season()+'  /  '+daysLeft()+' prep day'+(daysLeft()===1?'':'s'))
@@ -2956,11 +3148,15 @@ function renderDesk(){
   $('bulletin').textContent=notice
   main.replaceChildren()
   ;({Jams:jamDesk,Market:marketDesk,Lab:labDesk,Studio:studioDesk,Library:libraryDesk})[tab](main)
+  pageLists(main)
 }
+let officeDraft=''
 $('office').onclick=()=>{
+  if(!inspecting)officeDraft=$('idea').value
   inspecting=!inspecting
   if(inspecting){tab=state.receipt?'Library':'Market';marketKind=state.kind;notice=''}
   render()
+  if(!inspecting&&state.day<8)$('idea').value=officeDraft
 }
 function tip(text){
   return box('coach',icon('face'),node('span','',text))
@@ -2991,7 +3187,7 @@ function jamDesk(main){
   })
   main.append(grid)
   const hit=career.games.reduce((best,g)=>!best||g.fans>best.fans?g:best,null)
-  const best=bestPitch(0)
+  const best=knowsMarket()?bestPitch(0):null
   const advice=knowsMarket()?'Try '+nameOf(best.zone)+' + '+nameOf(best.kind)+' at Sunset Jam for '+best.factor.toFixed(2)+'x appeal.':
     'I’m Byte! Train me in the Lab or join a free jam. Every finish pays!'
   const memory=hit?'“'+hit.build.title+'” drew '+hit.fans+' fans. ':''
@@ -3014,7 +3210,7 @@ function marketDesk(main){
   main.append(tip(nameOf(hot)+' is hot (+35%). '+nameOf(rising)+' is rising (+20%).'+
     (canPredict()?' Next up is '+nameOf(trends(season()+1)[0])+'.':' Train Forecast to see next season.')))
   main.append(selector(list.map(nameOf),nameOf(marketKind),label=>{
-    marketKind=list.find(id=>nameOf(id)===label);renderDesk()
+    marketKind=list.find(id=>nameOf(id)===label);deskPages.delete(tab);renderDesk()
   }))
   const rows=box('trends')
   const sorted=zones.map(zone=>({zone,...market(marketKind,zone,event)})).sort((a,b)=>b.factor-a.factor)
@@ -3025,14 +3221,17 @@ function marketDesk(main){
     rows.append(row)
   }
   main.append(rows)
+  if(!knowsMarket())return
+  const advice=box('advice')
+  main.append(advice)
   if(career.games.length>=6){
     const games=career.games.filter(g=>g.build.kind===marketKind).slice(-5)
-    if(games.length)main.append(tip('I remember '+games.reduce((sum,g)=>sum+g.goals,0)+' goals met in your last '+(games.length*4)+' '+nameOf(marketKind)+' demos. I use that record when choosing a pitch.'))
+    if(games.length)advice.append(tip('I remember '+games.reduce((sum,g)=>sum+g.goals,0)+' goals met in your last '+(games.length*4)+' '+nameOf(marketKind)+' demos. I use that record when choosing a pitch.'))
   }
-  if(knowsMarket())for(const [i,e] of circuits.entries()){
+  for(const [i,e] of circuits.entries()){
     if(e.fame>career.fame)continue
     const pick=bestPitch(i)
-    main.append(node('p','loadout',e.name+'  /  '+nameOf(pick.kind)+' + '+nameOf(pick.zone)+'  /  '+pick.factor.toFixed(2)+'x'))
+    advice.append(node('p','loadout',e.name+'  /  '+nameOf(pick.kind)+' + '+nameOf(pick.zone)+'  /  '+pick.factor.toFixed(2)+'x'))
   }
 }
 function offer(sprite,title,description,label,run,disabled,selected=false){
@@ -3042,7 +3241,7 @@ function offer(sprite,title,description,label,run,disabled,selected=false){
 }
 function labDesk(main){
   main.append(selector(['Themes','Genres','Mechanics','Art','Byte'],study,s=>{study=s;notice='';renderDesk()}))
-  if(!notice)main.append(tip(planning?'Byte Lv. '+byteLevel()+'  /  Training spends prep days instantly. Unlocks last forever.':'Training resumes after the final. Your loadout is fixed for this jam.'))
+  if(!notice&&!shortDesk.matches&&innerHeight>=710)main.append(tip(planning?'Byte Lv. '+byteLevel()+'  /  Training spends prep days instantly. Unlocks last forever.':'Training resumes after the final. Your loadout is fixed for this jam.'))
   const list=box('offers')
   for(const entry of lessons.filter(x=>x[1]===study)){
     const [id,group,sprite,title,,days,desc]=entry
@@ -3063,7 +3262,7 @@ function labDesk(main){
   main.append(list)
   if(study==='Genres'){
     if(level()===2){
-      main.append(node('h3','','Genre mastery'),node('p','loadout','Each level adds 4% appeal for that genre. Max level 5.'))
+      main.append(node('h3','','Mastery  /  +4% per level'))
       const ranks=box('offers')
       for(const kind of genres.filter(trained)){
         const rank=mastery(kind)
@@ -3076,11 +3275,11 @@ function labDesk(main){
       main.append(ranks)
     }else main.append(node('p','loadout','Genre mastery unlocks at 160 fame.'))
   }
-  if(planning)main.append(button('Choose a jam',()=>changeTab('Jams'),'deskButton gold nextTab'))
+
 }
 function studioDesk(main){
   const sold=career.games.reduce((a,g)=>a+g.money,0)
-  main.append(tip('Byte Lv. '+byteLevel()+'  /  '+career.games.length+(career.games.length===1?' release':' releases')+'  /  '+cash(sold)+' lifetime revenue. '+
+  if(!notice)main.append(tip('Byte Lv. '+byteLevel()+'  /  '+career.games.length+(career.games.length===1?' release':' releases')+'  /  '+cash(sold)+' lifetime revenue. '+
     (level()===2?'You’re on the world stage!':'Next studio at '+(level()?160:45)+' fame.')))
   const list=box('offers')
   list.append(offer('sound','Ad campaign','+'+(hasGear('booth')?60:30)+' fans each round for one season.',career.ads?'Booked':'$95',()=>{
@@ -3110,7 +3309,10 @@ function libraryDesk(main){
   }
   main.append(node('p','loadout',career.games.length+(career.games.length===1?' release':' releases')+'  /  '+cash(career.games.reduce((sum,g)=>sum+g.money,0))+' lifetime revenue'))
   const list=box('releases')
-  career.games.forEach((game,i)=>{
+  const size=compact.matches||shortDesk.matches?1:2
+  const end=career.games.length-pageIndex(Math.ceil(career.games.length/size))*size
+  for(let i=end-1;i>=Math.max(0,end-size);i--){
+    const game=career.games[i]
     const b=game.build
     const preview=node('canvas','cartridge')
     preview.width=320;preview.height=200
@@ -3125,14 +3327,14 @@ function libraryDesk(main){
       career.sequel=i+1
       restart()
     }))
-    list.prepend(box('record',preview,details,review,actions))
-  })
+    list.append(box('record',preview,details,review,actions))
+  }
   main.append(list)
 }
 function playFromLibrary(build){
   showing=true
   $('studio').hidden=true
-  const leave=()=>{showing=false;$('studio').hidden=false;updateAudio();render()}
+  const leave=()=>{showing=false;$('studio').hidden=false;updateAudio()}
   playArcade($('arcade'),build,false,kit,audio,leave,leave)
 }
 function renderPayout(){
@@ -3259,7 +3461,7 @@ function commit(changes){
   render()
 }
 function goBack(){
-  if(inspecting){inspecting=false;render();return}
+  if(inspecting){$('office').click();return}
   if(!planning&&state.day===1){restart();return}
   if(!historyStack.length||state.cup?.rounds.length||state.cup?.practice)return
   state=historyStack.pop()
@@ -3268,7 +3470,7 @@ function goBack(){
   render()
 }
 function restart(){
-  planning=true;inspecting=false;tab='Jams';notice=''
+  planning=true;inspecting=false;tab='Jams';notice='';officeDraft=''
   state=initial();historyStack=[]
   remember();render()
 }
@@ -3354,15 +3556,21 @@ function preview(build){
   $('screen').hidden=build.day===1||build.day===8
   $('blink').hidden=!$('screen').hidden
   draft=$('screen').hidden?null:cartridge($('screen'),build,false,kit,audio)
-  if(draft)draft.paint(true,performance.now()/1000)
+  refreshPreview()
 }
-let lastPreview=0
-function animate(now){
-  if(draft&&!showing&&now-lastPreview>50&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    draft.paint(true,now/1000);lastPreview=now
-  }
-  requestAnimationFrame(animate)
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+let previewTimer
+function refreshPreview(){
+  clearTimeout(previewTimer)
+  if(!draft||showing||document.hidden||document.querySelector('dialog[open]'))return
+  if(state.day===8&&!$('demo').offsetWidth)return
+  draft.paint(true,performance.now()/1000)
+  if(!reduceMotion.matches)previewTimer=setTimeout(refreshPreview,60)
 }
+new ResizeObserver(()=>{if(state.day===8)refreshPreview()}).observe($('demo'))
+reduceMotion.addEventListener('change',refreshPreview)
+document.addEventListener('visibilitychange',refreshPreview)
+document.addEventListener('close',refreshPreview,true)
 function announce(message){
   $('response').textContent=message
   $('response').hidden=false
@@ -3422,8 +3630,11 @@ function render(){
   $('jam').hidden=!competition
   $('date').hidden=competition||hub
   $('dialog').hidden=competition||hub
-  if(hub){
+  if(hub||competition){
     draft=null
+    clearTimeout(previewTimer)
+  }
+  if(hub){
     $('deskBody').scrollTop=0
     $('back').hidden=true
     $('screen').hidden=true
@@ -3574,6 +3785,10 @@ $('gameFile').onchange=async e=>{
 globalThis.addEventListener('keydown',e=>{
   if(showing||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
   if(planning||inspecting){
+    if(!$('pager').hidden&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){
+      e.preventDefault()
+      $(e.key==='ArrowRight'?'nextPage':'prevPage').click()
+    }
     if(e.key==='Escape'&&inspecting)goBack()
     if(e.key.toLowerCase()==='m')$('sound').click()
     if(e.key==='?')$('help').click()
@@ -3581,6 +3796,10 @@ globalThis.addEventListener('keydown',e=>{
   }
   if(e.target===$('idea')){
     if(e.key==='Escape')e.target.blur()
+    return
+  }
+  if(state.day===8&&$('rankToggle').offsetWidth&&$('rankToggle').getAttribute('aria-expanded')==='true'){
+    if(e.key==='Escape')$('rankToggle').click()
     return
   }
   if(state.day===8&&/^[123]$/.test(e.key)){
@@ -3617,7 +3836,6 @@ function startStudio(){
     }
   }catch{ /* Local storage is optional. */ }
   render()
-  requestAnimationFrame(animate)
 }
 const pageURL=new URL(location.href)
 const release=readGameURL(pageURL)
