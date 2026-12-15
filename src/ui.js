@@ -88,6 +88,25 @@ $('help').onclick=()=>{
   $('reset').hidden=state.day===1
   $('reset').textContent='Restart jam'
   $('guide').showModal()
+  $('guide').scrollTop=0
+}
+$('resetCareer').onclick=()=>{
+  $('resetError').hidden=true
+  $('careerConfirm').showModal()
+}
+$('cancelCareer').onclick=()=>$('careerConfirm').close()
+$('eraseCareer').onclick=()=>{
+  if(!$('careerConfirm').open)return
+  try{localStorage.removeItem(SAVE)}catch{
+    $('resetError').hidden=false
+    return
+  }
+  $('careerConfirm').close()
+  $('guide').close()
+  career=makeCareer()
+  study='Themes';marketKind='platform'
+  restart()
+  $('idea').value=''
 }
 $('close').onclick=()=>$('guide').close()
 $('reset').onclick=()=>{

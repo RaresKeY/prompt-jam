@@ -601,6 +601,12 @@ button:disabled{cursor:default}
   #studio.atDesk #wallet{position:static}
   #studio.atDesk #deskBody{max-height:calc(100dvh - 121px)}
 }
+#guide #resetCareer{display:block;color:#ffadc4;text-decoration:underline;text-underline-offset:.2em;margin:.6em auto 0}
+#careerConfirm{width:min(94vw,480px)}
+#careerConfirm button{width:100%;margin-top:.6em}
+#careerConfirm #eraseCareer{--base:#802948;--rim:#ff9eb2;--low:#531d39;--bevel:#a84161}
+#careerConfirm #eraseCareer:is(:hover,:focus-visible){--rim:white;--base:#a43453}
+#resetTitle,#resetError{color:#ffadc4}
 </style>
 </head>
 <body>
@@ -694,6 +700,17 @@ button:disabled{cursor:default}
     </section>
     <button class="frame tile" id="openExport">Open saved HTML game</button>
     <div class="row"><button id="reset" class="frame tile">Restart jam</button><button id="close" class="frame gold">Got it!</button></div>
+    <button id="resetCareer" aria-haspopup="dialog">Reset career</button>
+  </div>
+</dialog>
+<dialog id="careerConfirm" class="modal" aria-labelledby="resetTitle" aria-describedby="resetDetails">
+  <div class="frame sheet">
+    <h2 id="resetTitle">Reset career?</h2>
+    <p id="resetDetails">This permanently deletes your current jam, money, fame, research, upgrades and <em>entire game library</em> in this browser or app.</p>
+    <p>You'll start Season 1 with <strong>$160</strong>. Exported files and game links still work.</p>
+    <p id="resetError" role="alert" hidden>Couldn’t clear this save. Check your browser’s storage settings.</p>
+    <button id="cancelCareer" class="frame gold" autofocus>Cancel</button>
+    <button id="eraseCareer" class="frame tile">Delete career</button>
   </div>
 </dialog>
 <dialog id="importMenu" class="modal" aria-labelledby="importTitle">
@@ -2310,6 +2327,25 @@ $('help').onclick=()=>{
   $('reset').hidden=state.day===1
   $('reset').textContent='Restart jam'
   $('guide').showModal()
+  $('guide').scrollTop=0
+}
+$('resetCareer').onclick=()=>{
+  $('resetError').hidden=true
+  $('careerConfirm').showModal()
+}
+$('cancelCareer').onclick=()=>$('careerConfirm').close()
+$('eraseCareer').onclick=()=>{
+  if(!$('careerConfirm').open)return
+  try{localStorage.removeItem(SAVE)}catch{
+    $('resetError').hidden=false
+    return
+  }
+  $('careerConfirm').close()
+  $('guide').close()
+  career=makeCareer()
+  study='Themes';marketKind='platform'
+  restart()
+  $('idea').value=''
 }
 $('close').onclick=()=>$('guide').close()
 $('reset').onclick=()=>{

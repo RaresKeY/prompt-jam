@@ -36,6 +36,8 @@ Use the on-screen controls on a phone. Press **F** for native fullscreen where s
 
 ## Install and play offline
 
+To start over, open **? → Reset career → Delete career**. This permanently clears the career and game library in that browser or installed app. **Restart jam** keeps your studio and library.
+
 To install the studio, open [Prompt Jam](https://rareskey.github.io/prompt-jam/). To install an individual game, open its game page first. On iPhone, paste the game link into Safari if you started inside another app. Tap **Share → Add to Home Screen**, turn on **Open as Web App** if shown, then tap **Add**. In other browsers, choose **Install app** if shown or use the browser's install menu.
 
 Already downloaded a game? [Open a saved HTML game](https://rareskey.github.io/prompt-jam/?open) in Safari and select your file. Prompt Jam reads the game settings locally. Once the game's title appears, follow the same Home Screen steps.

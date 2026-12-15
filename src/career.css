@@ -160,3 +160,9 @@ button:disabled{cursor:default}
   #studio.atDesk #wallet{position:static}
   #studio.atDesk #deskBody{max-height:calc(100dvh - 121px)}
 }
+#guide #resetCareer{display:block;color:#ffadc4;text-decoration:underline;text-underline-offset:.2em;margin:.6em auto 0}
+#careerConfirm{width:min(94vw,480px)}
+#careerConfirm button{width:100%;margin-top:.6em}
+#careerConfirm #eraseCareer{--base:#802948;--rim:#ff9eb2;--low:#531d39;--bevel:#a84161}
+#careerConfirm #eraseCareer:is(:hover,:focus-visible){--rim:white;--base:#a43453}
+#resetTitle,#resetError{color:#ffadc4}

@@ -27,6 +27,8 @@ At 45 fame the bedroom becomes an indie studio. At 160 fame the world studio ope
 
 ## Persistence
 
+The help menu offers Reset career at any stage in the studio. The confirmation dialog defaults to Cancel. Delete career clears the local career, active jam, undo history and library and returns to a fresh first season. Sound preferences, offline files and separately saved releases remain available.
+
 The local save stores career, active build, planning status and undo history in a single record. Restore pre-career saves into Sunset Jam and recognize an already completed final once. The release receipt prevents another payout on reload. Practice and library play leave career rewards untouched.
 
 The library keeps the final playable settings, review, rank, fans, earnings, fame, original theme and any parent release. Starting a sequel suggests the original genre, hero, theme and first ability with a remixed layout, editable title and 15 extra fans per round. Existing links and HTML exports remain independent of studio progress. A new game page requires no career data to play.
