@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#18122c">
+<title>Prompt Jam</title>
+<meta name="description" content="Make and play a tiny arcade game with Byte, a simulated AI teammate. Remix your creation and save it to play offline.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23251e43'/%3E%3Cpath fill='%2368ffce' d='M4 4h2v4H4zM10 4h2v4h-2zM5 10h6v1h-1v1H6v-1H5z'/%3E%3C/svg%3E">
+<style>STYLES</style>
+</head>
+<body>
+<main id="studio">
+  <div id="room">
+    <div id="scene">
+      <img alt="" draggable="false" id="art" src="STUDIO_PNG">
+      <div id="blink"></div>
+      <canvas id="screen" width="320" height="200" hidden></canvas>
+      <div id="gleam"></div>
+      <div id="motes" aria-hidden="true"></div>
+      <button id="pet" aria-label="Pet the cat" tabindex="-1"></button>
+    </div>
+  </div>
+  <header>
+    <h1 aria-label="Prompt Jam"><canvas id="logo" width="116" height="26"></canvas></h1>
+    <div id="hud">
+      <button class="frame square" id="back" aria-label="Go back one day" title="Previous day" hidden></button>
+      <div class="frame" id="date"><span id="calendar"></span>Day <span id="day">1</span><span class="max-day">/ 7</span></div>
+      <button class="frame square" id="sound" title="Sound" aria-label="Sound"></button>
+      <button class="frame square" id="help" title="How to play" aria-label="How to play"></button>
+    </div>
+  </header>
+  <section class="frame" id="dialog" aria-label="Game jam">
+    <div class="nameplate frame" id="nameplate"><span id="byte"></span>Byte</div>
+    <div id="story" aria-live="polite"></div>
+    <div id="actions"></div>
+    <form id="prompt">
+      <label id="entry"><span id="terminal"></span><input id="idea" type="text" autocomplete="off" maxlength="96" aria-label="Describe your game" placeholder="Or type your own game idea..."></label>
+      <button class="frame gold" id="send" type="submit"><span id="sendText">Send</span><span id="arrow"></span></button>
+    </form>
+    <div id="response" role="status" hidden></div>
+  </section>
+</main>
+<dialog id="guide" class="modal">
+  <div class="frame sheet">
+    <h2>How to play</h2>
+    <p>You and Byte have <em>7 days</em> to make a tiny game. Each choice takes one day. Take as long as you like to decide.</p>
+    <p>Pick a card with a tap or keys <strong>1, 2, 3</strong>. You can also type a prompt. Try “A bunny collecting hearts in a moonlit city” or “A robot racing through space”.</p>
+    <p>Byte is a simulated AI. It matches words to built-in heroes, worlds and mechanics. Your prompts stay on this device.</p>
+    <p>Playtest on day 5, upgrade on day 6, then launch on day 7. Reach the target to earn the top medal. You can save the finished game as a separate file.</p>
+    <div class="row"><button id="reset" class="frame tile">Restart jam</button><button id="close" class="frame gold">Got it!</button></div>
+  </div>
+</dialog>
+<section id="arcade" hidden aria-label="Your game"></section>
+<script>
+'use strict'
+/*sprites*/
+/*arcade*/
+/*ui*/
+/*story*/
+</script>
+</body>
+</html>

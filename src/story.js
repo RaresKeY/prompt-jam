@@ -1,0 +1,332 @@
+const catalog={
+  platform:['block','Platformer',/platform|jump|hop|climb|run|parkour|side.scroll|adventure/],
+  racer:['ship','Space Racer',/space|rocket|pilot|fly|flight|ship|alien|galax|planet|starship|\brac|driv|meteor|asteroid|dodge|car\b/],
+  farm:['crop','Cozy Farm',/farm|harvest|plant|gard|grow|crop|veg|cozy|cosy|seed|apple|carrot|fruit|flower/],
+  cat:['cat','Mochi Cat',/\bcats?\b|kitten|kitty|mochi|meow|feline/],
+  dino:['dino','Tiny Rex',/dino|rex|dragon|lizard|reptile/],
+  ghost:['ghost','Boo',/\bboo\b|ghost|spirit|phantom|spooky|haunt/],
+  bot:['bot','Bit Bot',/bot|robo|cyborg|machine|\bai\b|android|computer/],
+  slime:['slime','Jelly',/slime|gel|jelly|blob|goo|frog/],
+  bunny:['bunny','Honey Bun',/rabbit|bunn|hare|hop/],
+  day:['sun','Sunny Vale',/day|sunny|grass|valley|hills|forest|woods|jungle|green|garden/],
+  city:['city','Neon City',/cyber|cit(y|ies)|urban|neon|buildings|future|town|arcade/],
+  night:['moon','Moon Bay',/night|moon|purple|dark|spooky|gloom|starry|space/],
+  dusk:['sun','Sunset',/sunset|dusk|warm|orange|pink|evening|autumn|fire/],
+  ice:['moon','Frost Peak',/ice|winter|frozen|snow|blue|frost|cold/],
+  star:['star','stars',/stars?|light/],heart:['heart','hearts',/heart|love/],
+  gem:['gem','gems',/gem|diamond|jewel|crystal/],coin:['coin','coins',/coin|money|gold|treasure/],
+  crop:['crop','turnips',/turnip|radish|vegeta|crop|fruit/],
+  jump:['jump','Double Jump',/jump|leap|higher|fly|bounce/],
+  shield:['shield','Shield',/shield|safe|protect|armor|block/],
+  magnet:['magnet','Loot Magnet',/magnet|loot|attract|pull|collect|reach/],
+  rain:['rain','Rain Cloud',/rain|water|cloud|storm|auto/],
+  speed:['speed','Fast Growth',/fast|quicker|speed|growth|grow/],
+  clock:['clock','8 More Secs',/time|seconds?|secs|clock|longer|extra/],
+  gold:['star','Bonus Loot',/bonus|gold|double|points|score|reward/],
+}
+const heroes=['cat','dino','ghost','bot','slime','bunny']
+const zones=['city','dusk','ice','night','day']
+const loot=['gem','coin','heart','crop','star']
+const powers={platform:['jump','magnet','clock'],racer:['shield','magnet','clock'],farm:['rain','speed','clock']}
+const nameOf=id=>catalog[id][1]
+function initial(){
+  return {day:1,layout:0,kind:'platform',hero:'cat',zone:'day',item:'star',perks:[],wish:'',title:'',test:null,final:null,best:0}
+}
+let state=initial(),historyStack=[],draft=null,showing=false
+const SAVE='promptJam/v1'
+function findWord(list,text){
+  return list.find(id=>text.includes(nameOf(id).toLowerCase()))||
+    list.find(id=>catalog[id][2].test(text))
+}
+function parse(s,text){
+  const words=text.toLowerCase(), changes={}
+  if(s.day===1){
+    const kind=findWord(['farm','racer','platform'],words)||'platform'
+    Object.assign(changes,{kind,hero:kind==='racer'?'bot':kind==='farm'?'bunny':'cat',zone:kind==='racer'?'night':'day',item:kind==='farm'?'crop':'star'})
+  }
+  const opts=powers[changes.kind||s.kind]
+  const choices=s.day===6?[...opts,'gold'].filter(id=>!s.perks.includes(id)):opts
+  for(const [field,options] of Object.entries({hero:heroes,zone:zones,item:loot,wish:choices})){
+    const id=findWord(options,words)
+    if(id)changes[field]=id
+  }
+  if(s.day===5&&/shuffle|remix|new level|rearrange|layout/.test(words))changes.layout=(s.layout+1)%5
+  return changes
+}
+function prioritise(favorite,defaults){
+  return [...new Set([favorite,...defaults].filter(Boolean))].slice(0,3)
+}
+function remember(){
+  try{localStorage.setItem(SAVE,JSON.stringify({state,historyStack}))}catch{ /* Local storage is optional. */ }
+}
+function commit(changes){
+  historyStack.push(state)
+  state={...state,...changes,day:state.day+1}
+  remember()
+  render()
+}
+function goBack(){
+  if(!historyStack.length)return
+  state=historyStack.pop()
+  audio.play('tap')
+  remember()
+  render()
+}
+function restart(){
+  state=initial();historyStack=[]
+  remember();render()
+}
+$('back').onclick=goBack
+function next(changes){
+  const updated={...state,...changes}
+  if(state.day===4||state.day===6){
+    if(!changes.wish)return
+    updated.perks=[...state.perks,changes.wish]
+    updated.wish=''
+  }
+  if(state.day===6)updated.title=makeName(updated)
+  audio.play('type')
+  commit(updated)
+}
+function makeName(s){
+  const names={
+    platform:['Pocket','Super','Sky','Bounce','Lucky','Pixel'],
+    racer:['Cosmic','Turbo','Orbit','Hyper','Rocket','Galaxy'],
+    farm:['Little','Sprout','Cozy','Happy','Harvest','Pocket']
+  }
+  const end={platform:'Hop',racer:'Rush',farm:'Acres'}
+  return names[s.kind][zones.indexOf(s.zone)]+' '+({cat:'Cat',ghost:'Boo',dino:'Rex',bunny:'Bun',slime:'Jelly',bot:'Bot'}[s.hero])+' '+end[s.kind]
+}
+function launch(trial){
+  showing=true
+  $('studio').hidden=true
+  document.activeElement?.blur()
+  playArcade($('arcade'),state,trial,kit,audio,(result)=>{
+    showing=false
+    $('studio').hidden=false
+    const changes=trial?{test:result}:{final:result,best:Math.max(state.best,result.score)}
+    if(state.day===8){
+      state={...state,...changes};remember();render()
+    }else commit(changes)
+    if(!trial)celebrate()
+  },()=>{
+    showing=false;$('studio').hidden=false
+    render()
+  })
+}
+function choices(items){
+  $('actions').replaceChildren()
+  items.forEach(([picture,label,run,changes])=>{
+    const button=document.createElement('button')
+    button.className='frame tile'
+    const image=document.createElement('span')
+    image.className='icon'
+    image.append(icon(picture))
+    const text=document.createElement('span')
+    text.textContent=label
+    button.append(image,text,icon('chevron','chev'))
+    button.onclick=run
+    if(changes&&state.day>1){
+      button.onpointerenter=button.onfocus=()=>preview({...state,...changes})
+      button.onpointerleave=button.onblur=()=>preview(state)
+    }
+    $('actions').append(button)
+  })
+}
+function options(ids,field){
+  choices(ids.map(id=>{
+    const changes=field==='kind'?parse(state,nameOf(id)):{[field]:id}
+    return [catalog[id][0],nameOf(id),()=>next(changes),changes]
+  }))
+}
+function preview(build){
+  $('screen').hidden=build.day===1||build.day===8
+  $('blink').hidden=!$('screen').hidden
+  draft=$('screen').hidden?null:cartridge($('screen'),build,false,kit,audio)
+  if(draft)draft.paint(true,performance.now()/1000)
+}
+let lastPreview=0
+function animate(now){
+  if(draft&&!showing&&now-lastPreview>50&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    draft.paint(true,now/1000);lastPreview=now
+  }
+  requestAnimationFrame(animate)
+}
+function announce(message){
+  $('response').textContent=message
+  $('response').hidden=false
+}
+function submit(e){
+  e.preventDefault()
+  const day=state.day
+  const text=$('idea').value.trim()
+  if(day===7){
+    state.title=text||makeName(state)
+    remember()
+    launch(false)
+    return
+  }
+  const prompts={
+    1:'Try “a ghost jumping for gems” or “a cat farm in the snow”.',
+    2:'Try cat, robot, slime, bunny, ghost or dinosaur.',
+    3:'Try sunny hills, neon city, sunset, snow or moonlight.',
+    4:'Try one of the abilities above.',
+    5:'Try a hero, setting, ability or item, like “a robot collecting hearts”.',
+    6:'Try a different upgrade from the three above.'
+  }
+  if(!text)return announce(prompts[day])
+  const changes=parse(state,text)
+  if(day===5){
+    if(changes.wish){changes.perks=[changes.wish];changes.wish=''}
+    const edits=Object.keys(changes).filter(k=>['hero','zone','item','perks','layout'].includes(k))
+    if(!edits.length)return announce(prompts[5])
+    state={...state,...changes}
+    remember();render()
+    announce('Updated the build with '+edits.map(k=>k==='layout'?'a new level':nameOf(k==='perks'?changes[k][0]:changes[k])).join(', ')+'.')
+    audio.play('type')
+    return
+  }
+  const key={1:'kind',2:'hero',3:'zone',4:'wish',6:'wish'}[day]
+  if(!changes[key])return announce(prompts[day])
+  next(changes)
+}
+$('prompt').onsubmit=submit
+function render(){
+  const {day,kind,hero,zone,item,perks,test,final}=state
+  document.activeElement?.blur()
+  $('day').textContent=Math.min(day,7)
+  $('back').hidden=day===1
+  $('response').hidden=true
+  $('actions').hidden=day===7
+  $('prompt').hidden=day===8
+  $('sendText').textContent=day===7?'Launch':day===5?'Edit':'Send'
+  const input=$('idea')
+  input.maxLength=day===7?24:96
+  input.value=day===7?state.title:''
+  input.setAttribute('aria-label',day===7?'Name your game':'Prompt Byte')
+  $('dialog').dataset.day=day
+  let dialogue='',hint=''
+  const genre=nameOf(kind)
+  if(day===1){
+    dialogue="Hey! I'm your <strong>AI teammate</strong>. What game should we build in <em>7 days</em>?"
+    hint='Or type your own game idea...'
+    options(['platform','racer','farm'],'kind')
+  }else if(day===2){
+    dialogue='I started a <strong>'+genre+'</strong>! Who should '+({racer:'pilot our ship',farm:'tend our farm',platform:'hop across these islands'}[kind])+'?'
+    hint='Or try a robot, slime, bunny...'
+    options(prioritise(hero,['cat','dino','ghost']),'hero')
+  }else if(day===3){
+    dialogue='<strong>'+nameOf(hero)+'</strong> is in! Which world should I draw for our game?'
+    hint='Or try a snowy peak, sunset...'
+    options(prioritise(zone,['day','city','night']),'zone')
+  }else if(day===4){
+    dialogue='<strong>'+nameOf(zone)+'</strong> looks great! What power should I give <em>'+nameOf(hero)+'</em>?'
+    hint='Or prompt me to add an ability...'
+    options(prioritise(state.wish,powers[kind]),'wish')
+  }else if(day===5){
+    dialogue='First build ready! '+(kind==='farm'?'Harvest':'Collect')+' <em>'+nameOf(item)+'</em> for <strong>6 points</strong>. Want to test it?'
+    hint='Or edit the build, e.g. “swap to gems”'
+    const tweak=changes=>{
+      state={...state,...changes}
+      remember();render()
+      audio.play('tap')
+    }
+    const layout=(state.layout+1)%5
+    const nextItem=loot[(loot.indexOf(item)+1)%loot.length]
+    choices([['play','Playtest',()=>launch(true)],['shuffle','Remix level',()=>tweak({layout})],
+      [catalog[nextItem][0],'Swap loot',()=>tweak({item:nextItem})]])
+  }else if(day===6){
+    const feedback=test.score>=test.target?'You beat the test!':test.hits?'Those meteors hurt.':'Let’s make it easier!'
+    dialogue='<em>'+test.score+' / '+test.target+' points.</em> '+feedback+' Pick one more upgrade.'
+    const upgrades=powers[kind].filter(k=>!perks.includes(k)).concat('gold')
+    hint='Bonus Loot doubles every third pickup.'
+    options(prioritise(test.score>=test.target?'gold':test.hits&&upgrades.includes('shield')?'shield':upgrades[0],upgrades),'wish')
+  }else if(day===7){
+    dialogue='It’s <em>launch day!</em> Name your game, then try for <strong>12 points</strong> in the final run.'
+    hint='Name your game...'
+    const summary=document.createElement('div')
+    summary.className='summary'
+    for(const id of [hero,zone,...perks]){
+      const cell=document.createElement('span')
+      cell.append(icon(catalog[id][0]),nameOf(id))
+      summary.append(cell)
+    }
+    $('actions').hidden=false
+    $('actions').replaceChildren(summary)
+  }else{
+    const medal=final.score>=final.target?'Gold':final.score>=final.target*.6?'Silver':'Bronze'
+    dialogue='<em>'+medal+' medal!</em> <span>Score <strong>'+final.score+' / '+final.target+'</strong></span> <span>Best <strong>'+state.best+'</strong></span>'
+    choices([['play','Play again',()=>launch(false)],['gem','Save game',saveGame],['star','New jam',restart]])
+  }
+  const shortHints=['','Or type your idea...','Or type a hero...','Or type a world...','Or type a power...','Try “add hearts”','Or type an upgrade...']
+  const resizeHint=()=>{input.placeholder=innerWidth<560?shortHints[day]||hint:hint}
+  resizeHint()
+  globalThis.onresize=resizeHint
+  $('story').innerHTML=dialogue
+  if(day===8){
+    const title=document.createElement('div')
+    title.id='finished'
+    title.textContent=state.title
+    $('story').prepend(title)
+  }
+  preview(state)
+}
+function celebrate(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  const container=document.createElement('div')
+  container.id='confetti'
+  for(let i=0;i<80;i++){
+    const dot=document.createElement('i')
+    dot.style.left=(Math.random()*100-4)+'%'
+    dot.style.backgroundColor=['#ffdd67','#ff8abb','#69fdd7','#ad8dfd'][i%4]
+    dot.style.animationDelay=Math.random()*1.3+'s'
+    dot.style.animationDuration=1.5+Math.random()*1.25+'s'
+    container.append(dot)
+  }
+  $('studio').append(container)
+  setTimeout(()=>container.remove(),4200)
+}
+function savedHTML(){
+  const config=JSON.stringify(state).replaceAll('<','\\u003c')
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Prompt Jam game</title><style>${document.querySelector('style').textContent}</style>
+    <body><main id="arcade"></main><script>
+    'use strict'
+    ${artKit}
+    ${soundKit}
+    ${cartridge}
+    ${playArcade}
+    const build=${config}
+    document.title=build.title
+    playArcade(document.getElementById('arcade'),build,false,artKit(),soundKit())
+    <\/script></body></html>`
+}
+function saveGame(){
+  const url=URL.createObjectURL(new Blob([savedHTML()],{type:'text/html'}))
+  const link=document.createElement('a')
+  link.download=(state.title.replace(/[^\w -]/g,'').trim()||'My Game')+'.html'
+  link.href=url
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(url),20000)
+  announce('Open the downloaded HTML file to play your game offline.')
+  audio.play('happy')
+}
+globalThis.addEventListener('keydown',e=>{
+  if(showing||$('guide').open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
+  if(e.target===$('idea')){
+    if(e.key==='Escape')e.target.blur()
+    return
+  }
+  if(e.key==='Escape')goBack()
+  else if(e.key==='?'||e.key.toLowerCase()==='h')$('help').click()
+  else if(e.key.toLowerCase()==='m')$('sound').click()
+  else if(/^[123]$/.test(e.key))$('actions').querySelectorAll('button')[Number(e.key)-1]?.click()
+  else if(e.key==='Enter'&&state.day===7&&e.target.tagName!=='BUTTON')$('prompt').requestSubmit()
+})
+try{
+  const saved=JSON.parse(localStorage.getItem(SAVE))
+  if(saved&&saved.historyStack.length===saved.state.day-1&&saved.state.day<=8){
+    state=saved.state;historyStack=saved.historyStack
+  }
+}catch{ /* Local storage is optional. */ }
+render()
+requestAnimationFrame(animate)
