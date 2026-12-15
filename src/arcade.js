@@ -1,13 +1,21 @@
 function cartridge(canvas, build, trial, kit, audio) {
   const ctx=canvas.getContext('2d')
   ctx.imageSmoothingEnabled=false
-  const {kind, hero, zone, item, perks, layout=0}=build
+  const {kind,hero,zone,item,perks,mechanic,art}=build
+  const remix=mechanic==='procedural'
+  const roll=max=>Math.floor(Math.random()*max)
+  const layout=remix?roll(5):build.layout||0
+  const puzzle=kind==='puzzle',dodge=kind==='survival',quest=kind==='rpg'
   const perk=id=>perks.includes(id)
   const patch=id=>build.updates?.includes(id)
   const turbo=patch('turbo')?1.25:1
   const growTime=(perk('speed')?1.2:3.3)*(patch('turbo')?.7:1)
   const farm=kind==='farm', sky=kind==='racer'
   const color={
+    cyber:['#160d4c','#be357f','#6ffff0','#ee66c7','#752887','#451d6e','#191637','#65faf2','#24a9b5','#244480','#38257a','#19153b'],
+    castle:['#8150c2','#ffddb5','#fff5a2','#f8bebe','#b98ab6','#935696','#433665','#ffdf77','#b57652','#8a4344','#904754','#582d57'],
+    reef:['#45d9de','#0d3a80','#adfff4','#71dddb','#2fafa7','#246992','#163569','#fff299','#51d3ba','#218996','#416d8a','#22375f'],
+    haunt:['#1c163b','#ab5789','#fd9f42','#6f569f','#5b3878','#453063','#231d47','#befb9d','#4c9e78','#285e5d','#51436d','#241939'],
     day:['#478de6','#affbff','#fff3b1','#fffafa','#9ad7d9','#53bcb9','#378c94','#c1ef57','#67b64c','#346342','#aa624a','#763e42'],
     night:['#302060','#bd6fc1','#fff1bb','#d99fdc','#935fa5','#614984','#39376b','#72dfda','#3d9db3','#424581','#655086','#382d57'],
     city:['#18144b','#ff6586','#ffdb62','#865abe','#593990','#362570','#1d1b53','#ff98d6','#ae56cf','#563f92','#4c3778','#302257'],
@@ -55,14 +63,20 @@ function cartridge(canvas, build, trial, kit, audio) {
         rect(x,y,3,2,'#fce5d2')
       }
     }
-    if(!sky||zone==='day'||zone==='ice')for(let i=0;i<6;i++){
+    if(art==='aurora'){
+      for(let x=0;x<320;x+=2){
+        const y=14+Math.sin(x*.041+t*.9)*9+Math.cos(x*.02-t)*7
+        rect(x,y-10,2,20,'#76ffc333');rect(x,y+5,2,6,'#54ffdb77');rect(x,y+11,2,2,'#eeaff594')
+      }
+    }
+    if(zone!=='reef'&&(!sky||zone==='day'||zone==='ice'))for(let i=0;i<6;i++){
       const x=wrap(i*64+25-t*(3+i%3),393)-36
       const y=12+(i*61)%64
       rect(x,y,47,3,cloud);rect(x+7,y-4,31,5,cloud);rect(x+13,y-8,16,5,cloud)
       rect(x+15,y-10,10,3,cloud);rect(x+51,y,5,1,cloud)
       rect(x+8,y+3,43,1,'#ffffff51')
     }
-    if(zone==='city'){
+    if(zone==='city'||zone==='cyber'){
       for(let n=0;n<3;n++) for(let i=0;i<22;i++){
         const x=wrap(i*18+13*n-(sky?t*(n+1)*4:0),396)-30
         const y=(sky?97:farm?9:56)+n*(farm?10:22)+(i*71+n*13)%(farm?26:47)
@@ -92,6 +106,43 @@ function cartridge(canvas, build, trial, kit, audio) {
         }
       }
     }
+    if(zone==='castle'){
+      const h=farm?17:66
+      for(const x of [44,66,92,116,137]){
+        const y=h+(x%3)*7
+        rect(x,y,20,86,'#fcafac');rect(x+13,y,8,90,'#955384')
+        for(let j=0;j<12;j++)rect(x+10-j,y-22+j*2,j*2+2,2,'#673677')
+        rect(x+10,y-27,1,7,near);rect(x+11,y-27,8,4,'#ff4968')
+        for(let j=0;j<4;j++)rect(x+7,y+6+j*14,4,8,'#743676')
+      }
+    }
+    if(zone==='haunt'){
+      const y=farm?28:118
+      for(let j=0;j<11;j++){
+        const x=j*31
+        rect(x,y+4,18,31,near);rect(x+4,y,10,5,near)
+        rect(x+8,y+7,2,12,mid);rect(x+5,y+10,8,2,mid)
+      }
+      for(let j=0;j<4;j++)draw('ghost',45+j*75,y*.56+Math.cos(t*2+j)*6,13)
+    }
+    if(zone==='reef'){
+      for(let j=0;j<10;j++){
+        const x=wrap(j*57+t*(8+j),350)-16,y=10+j*19%131
+        rect(x-5,y,8,5,j%2?'#ff8b89':'#ffd363');rect(x-9,y-1,4,7,'#ffb762');rect(x,y+1,2,2,near)
+        disk(j*31,Math.floor(wrap(143-j*17-t*12,154)),2,'#affffcb0')
+        for(let k=0;k<8;k++)rect(j*37+Math.sin(k+j+t)*4,163-k*5,4,7,'#ee7989')
+      }
+    }
+    if(zone==='cyber')for(let j=0;j<9;j++){
+      const x=j*43,y=(farm?16:sky?100:64)+j*13%19
+      rect(x,y,20,13,'#16122c');rect(x,y,19,2,j%2?grass:cloud)
+      for(let k=0;k<4;k++)rect(x+2+k*4,y+4,2,3+((k+j)%5),light)
+    }
+    if(art==='weather')for(let i=0;i<42;i++){
+      const x=wrap(i*29-t*14,W),y=wrap(i*57+t*(zone==='ice'?25:76),H)
+      rect(x,y,zone==='ice'?2:1,zone==='ice'?2:5,'#dcf6ff99')
+    }
+    if(art==='particles')for(let i=0;i<24;i++)draw('sparkle',wrap(77*i+Math.sin(i+t)*4,W),wrap(21*i-t*13,H),3+i%5)
     if(sky){
       rect(0,0,320,200,'#28164229')
       for(let i=0;i<20;i++)rect(wrap(71*i-t*(20+i),323),((43*i+10)%197),3,1,'#ffe9fa9a')
@@ -124,8 +175,9 @@ function cartridge(canvas, build, trial, kit, audio) {
     [30,210,120,21,215,116], [8,173,81,48,184,121],
     [52,230,149,67,211,149], [14,223,105,6,166,81], [60,182,117,43,176,99]
   ]
-  const ledges=[[0,180,320],...layouts[layout].map((x,i)=>[x,[143,143,109,75,75,43][i],i===5?90:78])]
-  const shifts=[[0,0,0],[-13,21,-13],[23,-11,23],[-15,0,22],[22,0,-15]][layout]
+  const level=remix?layouts[layout].map(x=>Math.max(4,Math.min(238,x+roll(21)-10))):layouts[layout]
+  const ledges=[[0,180,320],...level.map((x,i)=>[x,[143,143,109,75,75,43][i],i===5?90:78])]
+  const shifts=remix?Array.from({length:3},()=>roll(47)-23):[[0,0,0],[-13,21,-13],[23,-11,23],[-15,0,22],[22,0,-15]][layout]
   const tokens=ledges.slice(1).map(([x,y,w],i)=>({x:x+w/2,y:y-14,ready:0,idx:i}))
   tokens.push({x:40,y:165,ready:0},{x:269,y:165,ready:0})
   const cells=Array.from({length:9},(_,i)=>({x:160+(i%3-1)*65+shifts[Math.floor(i/3)],y:84+(Math.floor(i/3))*42,stage:0,wait:0}))
@@ -137,6 +189,9 @@ function cartridge(canvas, build, trial, kit, audio) {
   function award(x,y){
     let points=gold()?2:1
     n++
+    if(mechanic==='combo'&&time-lastCatch<=1.5)points++
+    if(mechanic==='procedural'&&n===1)points+=2
+    if(mechanic==='craft'&&n%4===0){points+=3;burst(x,y,'#85defd',24)}
     if(patch('rush')&&n%4===0)points+=2
     if(patch('lucky')&&n<=5)points++
     if(patch('streak')&&time-lastCatch<=2)points++
@@ -160,11 +215,86 @@ function cartridge(canvas, build, trial, kit, audio) {
       case 3:c.stage=0;award(c.x,c.y);break
     }
   }
+  const tiles=[item,...['gem','heart','coin','star'].filter(id=>id!==item)].slice(0,perk('prism')?3:4)
+  let seed=remix?1+roll(2147483645):324+layout*177
+  const nextTile=()=>{
+    seed=(seed*16807)%2147483647
+    return seed%tiles.length
+  }
+  const grid=Array.from({length:20},nextTile)
+  grid[1]=grid[0]
+  let cursor=0,cool=0,life=8,enemy=5,stage=1,turn=0,charge=0
+  const phase=remix?Array.from({length:7},()=>roll(3)):[]
+  const danger=()=>((turn+layout+(phase[stage%7]||0))%3===2)
+  function clearGroup(i){
+    if(cool>0||i<0||i>=20)return
+    cursor=i
+    const group=new Set([i])
+    for(const j of group){
+      for(const k of [j-5,j+5,j-1,j+1]){
+        if(Math.abs(k%5-j%5)>1||grid[k]!==grid[i])continue
+        group.add(k)
+      }
+    }
+    if(group.size<2){audio.play('tap');return}
+    const x=80+i%5*40,y=40+Math.floor(i/5)*40
+    award(x,y)
+    score+=group.size-1+(perk('chain')&&group.size>2?2:0)+(patch('turbo')?1:0)
+    for(let x=0;x<5;x++){
+      const left=[]
+      for(let j=x;j<20;j+=5)if(!group.has(j))left.push(grid[j])
+      for(let j=x+15;j>=0;j-=5)grid[j]=left.length?left.pop():nextTile()
+    }
+    if(!grid.some((v,j)=>grid[j+5]===v||(j%5!==4&&grid[j+1]===v)))grid[1]=grid[0]
+    cool=.18
+  }
+  function duel(action){
+    if(cool>0)return
+    cool=.48/turbo
+    if(action===0){
+      enemy-=2+Number(perk('power'))+charge
+      charge=0
+      burst(238,100,'#ffe074')
+    }else if(action===1){
+      charge=Math.min(6,charge+(danger()?5:2))
+      audio.play('tap')
+    }else{
+      life=Math.min(8,life+(perk('mend')?7:4))
+      audio.play('plant')
+    }
+    if(enemy<=0){
+      award(230,81)
+      score+=2
+      stage++
+      enemy=5+Math.min(stage-1,5)
+      life=Math.min(8,life+2)
+    }else if(action!==1){
+      life-=danger()?5:1
+      if(life<=0){
+        life=8;hits++;score=Math.max(0,score-2);cool=1.2
+        audio.play('hit');burst(68,95,'#fd7978')
+      }
+    }
+    turn++
+  }
+  function label(msg,x,y,color='#fff9de'){
+    ctx.font='bold 12px Jam, monospace'
+    ctx.textAlign='center'
+    ctx.fillStyle=color
+    ctx.fillText(msg,x,y)
+  }
   function input(key,down){
     if(!down){keys.delete(key);return}
     if(keys.has(key))return
     keys.add(key)
-    if(farm){
+    if(puzzle){
+      if(key==='space')clearGroup(cursor)
+      else cursor=wrap(cursor+({left:-1,right:1,up:-5,down:5}[key]||0),20)
+    }else if(quest){
+      const action=['left','up','right'].indexOf(key)
+      if(action>=0||key==='space')duel(Math.max(0,action))
+    }else if(dodge)return
+    else if(farm){
       if(key==='space')plant(selected)
       if(key==='left'||key==='right')selected=selected-selected%3+wrap(selected%3+(key==='right'?1:-1),3)
       if(key==='up'||key==='down')selected=wrap(selected+(key==='up'?-3:3),9)
@@ -175,14 +305,19 @@ function cartridge(canvas, build, trial, kit, audio) {
     }
   }
   function tap(x,y){
-    if(farm){
+    if(puzzle){
+      if(x>=60&&x<260&&y>=20&&y<180)clearGroup(Math.floor((y-20)/40)*5+Math.floor((x-60)/40))
+    }else if(quest){
+      if(y>142)duel(Math.min(2,Math.floor(x/107)))
+    }else if(dodge)player.x=Math.max(12,Math.min(308,x))
+    else if(farm){
       const i=cells.findIndex(c=>Math.abs(c.x-x)<31&&Math.abs(c.y-y)<21)
       if(i>=0)plant(i)
     } else if(!sky) {input('space',true);input('space',false)}
     else player.y=Math.max(14,Math.min(186,y))
   }
   let spawn=.32
-  const lanes=[0,-1,1,2,1,-1,0,-2,-1,1,0,-2,2,1,-1,0,1,-1,2,1,0]
+  const lanes=remix?Array.from({length:38},()=>roll(5)-2):[0,-1,1,2,1,-1,0,-2,-1,1,0,-2,2,1,-1,0,1,-1,2,1,0]
   if(sky){player.y=96;player.x=62}
   function step(dt){
     time+=dt
@@ -191,7 +326,31 @@ function cartridge(canvas, build, trial, kit, audio) {
       q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=112*dt;q.dur-=dt
       if(q.dur<0)sparks.splice(j,1)
     }
-    if(farm){
+    cool=Math.max(0,cool-dt)
+    if(puzzle||quest)return
+    if(dodge){
+      player.x=Math.max(12,Math.min(308,player.x+(keys.has('right')-keys.has('left'))*179*turbo*dt))
+      invincible-=dt;spawn-=dt
+      if(spawn<=0){
+        const i=Math.floor(time/.85)+layout*3
+        const x=160+lanes[i%lanes.length]*56
+        objects.push({x,y:-10,bad:false},{x:wrap(x+70,288)+16,y:-10,bad:true})
+        if(i%2)objects.push({x:wrap(x+155,288)+16,y:-38,bad:true})
+        spawn+=.85
+      }
+      for(let i=objects.length-1;i>=0;i--){
+        const v=objects[i]
+        v.y+=dt*(88+time*1.6)
+        if(v.y>215){objects.splice(i,1);continue}
+        if(Math.hypot(v.x-player.x,v.y-172)>(v.bad?16:perk('magnet')?38:20))continue
+        objects.splice(i,1)
+        if(!v.bad)award(v.x,172)
+        else if(invincible<=0){
+          if(!shield){hits++;score=Math.max(0,score-2)}
+          invincible=1;shield=false;burst(v.x,172,'#ff8480');audio.play('hit')
+        }
+      }
+    }else if(farm){
       for(const c of cells)if(c.stage===2&&(c.wait-=dt)<=0){c.stage=3;burst(c.x,c.y,'#ffe461',4)}
     }else if(sky){
       player.y=Math.min(186,Math.max(14,player.y+(keys.has('down')-keys.has('up'))*155*turbo*dt))
@@ -240,7 +399,38 @@ function cartridge(canvas, build, trial, kit, audio) {
   }
   function paint(idle=false,t=time){
     scenery(t)
-    if(farm){
+    if(puzzle){
+      rect(57,17,206,166,'#1b103ce0')
+      for(let i=0;i<20;i++){
+        const x=80+i%5*40,y=40+Math.floor(i/5)*40
+        rect(x-19,y-19,38,38,cursor===i?'#ffe671':'#776395')
+        rect(x-17,y-17,34,34,'#322352')
+        draw(tiles[grid[i]],x,y,25)
+      }
+      draw(hero,29,116+Math.sin(t*4)*3,34)
+    }else if(quest){
+      turf(0,124,320,78)
+      rect(9,8,302,43,'#1a1438ec')
+      label('HP '+life+'/8',48,25)
+      label('Lv. '+stage,160,25,'#ffe863')
+      label('Rival '+enemy,265,25)
+      rect(18,33,life*8,6,'#70ffbe');rect(232,33,enemy*7,6,'#ff709a')
+      label(danger()?'Guard now!':'Charge +'+charge,160,43,danger()?'#ff8b89':'#afeeff')
+      draw(hero,70+cool*26,101,46)
+      draw(['slime','ghost','bot','dino'][(stage-1+layout)%4],246,99+Math.sin(t*4)*3,47,true)
+      draw(item,160,88+Math.sin(t*3)*6,19)
+      ;['Cast','Guard','Heal'].forEach((a,i)=>{
+        rect(7+i*104,146,97,46,'#201839')
+        rect(10+i*104,149,91,40,cool>0?'#372c50':danger()&&i===1?'#658731':'#5c408e')
+        label(a,55+i*104,173)
+      })
+    }else if(dodge){
+      turf(0,183,320,17)
+      const list=idle?[{x:160,y:94},{x:87,y:66,bad:true},{x:225,y:32,bad:true},{x:42,y:124}]:objects
+      for(const v of list)draw(v.bad?'meteor':item,v.x,v.y,v.bad?24:17)
+      if(shield)disk(player.x|0,170,18,'#95fff56f')
+      if(invincible<=0||Math.floor(t*14)%2)draw(hero,player.x,171,24)
+    }else if(farm){
       turf(0,51,320,150)
       rect(0,55,320,148,leaf)
       for(let j=0;j<129;j++){
@@ -303,6 +493,10 @@ function cartridge(canvas, build, trial, kit, audio) {
       const walking=keys.has('left')||keys.has('right')
       draw(hero,player.x,py-(walking&&player.air===0?Math.abs(Math.sin(t*17))*2:0),19,player.flip)
     }
+    if(mechanic==='craft'){
+      rect(4,4,36,13,'#1b143bd4');draw('gem',11,10,10)
+      for(let i=0;i<4;i++)rect(18+i*5,8,4,5,i<n%4?'#4ef7f9':'#7268a6')
+    }
     for(const s of sparks)rect(s.x,s.y,s.dur*6,s.dur*6,s.c)
   }
   return {input,tap,paint,step,target,duration,keys,get stats(){
@@ -354,17 +548,25 @@ function playArcade(panel,build,trial,kit,audio,onFinish,onExit){
   bindFullscreen(get('gameFull'),kit,events.signal)
   mount('sfx',audio.on?'sound':'mute')
   listen(get('sfx'),'click',()=>{audio.mute();mount('sfx',audio.on?'sound':'mute')})
-  const mission=farm?
+  const mission=build.kind==='puzzle'?'Tap connected groups of two or more matching tiles. Larger groups score more.':
+    build.kind==='survival'?'Catch the loot! Dodge falling meteors or lose two points.':
+    build.kind==='rpg'?'Cast to defeat each rival. Guard heavy hits to power your next cast. Heal before your HP runs out.':
+    farm?
     'Tap a plot to plant.'+(build.perks.includes('rain')?' Rain waters it.':' Tap the cloud to water.')+' Tap ripe crops to harvest.':
     sky?'Steer up and down to collect the loot. Each meteor hit costs one point.':
     'Jump up through platforms and grab the loot. It grows back after 6 seconds!'
-  const hint=farm?'Tap plots or use arrows and Space':sky?'Drag to fly or use up / down':'Arrows or A / D to move. Space to jump'
-  const perkLabels={jump:'Double jump',speed:'Fast growth',rain:'Auto water',clock:'+8 seconds',shield:'Block first hit',magnet:'Item magnet',gold:'Every third pickup scores double'}
+  const hint=build.kind==='puzzle'?'Tap a group or use arrows and Space':
+    build.kind==='survival'?'Drag or use left / right':
+    build.kind==='rpg'?'Tap a move or use Left, Up, Right':
+    farm?'Tap plots or use arrows and Space':sky?'Drag to fly or use up / down':'Arrows or A / D to move. Space to jump'
+  const perkLabels={prism:'3 colors',chain:'+2 for groups of 3+',power:'+1 cast power',mend:'+7 healing',jump:'Double jump',speed:'Fast growth',rain:'Auto water',clock:'+8 seconds',shield:'Block first hit',magnet:'Item magnet',gold:'Every third pickup scores double'}
   const patchLabels={tour:'Twilight tour',rush:'4th pickup +2',time:'+6s',turbo:'Turbo',frost:'Frost festival',lucky:'First 5 +1',streak:'2s combos',tourFinal:'Neon nights',overtime:'Time warp'}
   const cues=[...build.perks.map(id=>perkLabels[id]),...(build.updates||[]).map(id=>patchLabels[id])].join('  +  ')
-  get('tips').textContent=cues
-  const buttons=farm?[]:sky?[['up','Up'],['down','Down']]:[['left','Left'],['right','Right'],['space','Jump']]
-  if(farm)ctrl.textContent=hint
+  const modeName={combo:'Quick combos +1',craft:'Craft 4 into +3',procedural:'New layout +2',aurora:'Northern lights',weather:'Weather',particles:'Stardust'}
+  get('tips').textContent=[cues,modeName[build.mechanic],modeName[build.art]].filter(Boolean).join('  +  ')
+  const direct=farm||['puzzle','rpg'].includes(build.kind)
+  const buttons=direct?[]:build.kind==='survival'?[['left','Left'],['right','Right']]:sky?[['up','Up'],['down','Down']]:[['left','Left'],['right','Right'],['space','Jump']]
+  if(direct)ctrl.textContent=hint
   const code={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'space'}
   let game, mode, frame=0, prev=0
   const status=()=>{
@@ -452,7 +654,7 @@ function playArcade(panel,build,trial,kit,audio,onFinish,onExit){
     game.tap((e.clientX-box.x)*320/box.width,(e.clientY-box.y)*200/box.height)
   }
   listen(canvas,'pointerdown',e=>{canvas.setPointerCapture(e.pointerId);point(e)})
-  listen(canvas,'pointermove',e=>{if(sky&&canvas.hasPointerCapture(e.pointerId))point(e)})
+  listen(canvas,'pointermove',e=>{if((sky||build.kind==='survival')&&canvas.hasPointerCapture(e.pointerId))point(e)})
   listen(get('go'),'click',play)
   listen(get('leave'),'click',()=>{stop();onExit()})
   listen(get('pause'),'click',pause)

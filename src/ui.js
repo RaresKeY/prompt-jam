@@ -51,7 +51,7 @@ function resizeRoom(){
   const w=Math.max(area.width,area.height*2.15)
   const h=Math.min(w/2.25,area.height*1.20)
   $('scene').style.width=w+'px'
-  $('scene').style.height=Math.max(h,area.height*1.07)+'px'
+  $('scene').style.height=Math.max(h,area.height*1.07,w/3.15)+'px'
 }
 new ResizeObserver(resizeRoom).observe($('room'))
 resizeRoom()

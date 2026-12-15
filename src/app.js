@@ -46,7 +46,9 @@ const hosted=location.protocol!=='file:'
 const safariSteps='In Safari, tap Share → Add to Home Screen. Turn on Open as Web App if shown, then tap Add.'
 
 // Version 1 links use stable option numbers. Only the fragment contains free text.
-const genres=['platform','racer','farm']
+const genres=['platform','racer','farm','puzzle','survival','rpg']
+const engines=['','combo','craft','procedural']
+const effects=['','weather','particles','aurora']
 function gameURL(build){
   const {kind,hero,zone,item,layout,perks,updates=[],title}=build
   if(typeof title!=='string'||!title.trim()||title.length>24||!Number.isInteger(layout)||layout<0||layout>4||
@@ -54,6 +56,10 @@ function gameURL(build){
   const skills=powers[kind].concat('gold')
   const digits=[1,genres.indexOf(kind),heroes.indexOf(hero),zones.indexOf(zone),loot.indexOf(item),
     layout,...perks.map(p=>skills.indexOf(p)),...updates.map((p,i)=>patches[i]?.findIndex(x=>x[0]===p)??-1)]
+  if(build.art||build.mechanic||genres.indexOf(kind)>2||zones.indexOf(zone)>4){
+    digits[0]=2
+    digits.splice(8,0,engines.indexOf(build.mechanic||''),effects.indexOf(build.art||''))
+  }
   const url=new URL(location.pathname,location.href)
   url.searchParams.set('play',digits.join(''))
   url.hash=encodeURIComponent(title)
@@ -61,10 +67,12 @@ function gameURL(build){
 }
 function readGameURL(url){
   const code=url.searchParams.get('play')
-  if(!/^1[0-2][0-5][0-4][0-4][0-4][0-2][0-3][0-2]{0,3}$/.test(code)||code[6]===code[7])return null
+  const v2=/^2[0-5][0-5][0-8][0-4][0-4][0-2][0-3][0-3][0-3][0-2]{0,3}$/.test(code)
+  if((!v2&&!/^1[0-2][0-5][0-4][0-4][0-4][0-2][0-3][0-2]{0,3}$/.test(code))||code[6]===code[7])return null
   const [,genre,hero,zone,item,layout,a,b,...ids]=Array.from(code,Number)
   const kind=genres[genre],skills=powers[kind].concat('gold')
-  const build={kind,hero:heroes[hero],zone:zones[zone],item:loot[item],layout,
+  const extra=v2?{mechanic:engines[ids.shift()],art:effects[ids.shift()]}:{}
+  const build={...extra,kind,hero:heroes[hero],zone:zones[zone],item:loot[item],layout,
     perks:[skills[a],skills[b]],updates:ids.map((n,i)=>patches[i][n][0])}
   try{build.title=url.hash?decodeURIComponent(url.hash.slice(1)):makeName(build)}catch{return null}
   return build.title.trim()&&build.title.length<=24?build:null
@@ -75,11 +83,12 @@ function exportURL(text){
   if(!data)return null
   try{return gameURL(JSON.parse(data[1]))}catch{return null}
 }
-function openSaveMenu(){
-  const url=gameURL(state)
-  $('saveHero').replaceChildren(icon(state.hero))
-  $('saveTitle').textContent=state.title
-  $('saveVersion').textContent='v1.'+state.updates.length+'  /  '+nameOf(state.kind)
+function openSaveMenu(build=state){
+  const url=gameURL(build)
+  $('exportGame').onclick=()=>{$('saveMenu').close();saveGame(build)}
+  $('saveHero').replaceChildren(icon(build.hero))
+  $('saveTitle').textContent=build.title
+  $('saveVersion').textContent='v1.'+build.updates.length+'  /  '+nameOf(build.kind)
   $('manualCopy').hidden=$('copyStatus').hidden=true
   $('gameLinks').hidden=!hosted||!url
   $('studioInstall').hidden=!hosted||standalone

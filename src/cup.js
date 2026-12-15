@@ -1,19 +1,19 @@
-$('keep').onclick=openSaveMenu
+$('keep').onclick=()=>openSaveMenu()
 const stages=['Opening day','Indie expo','Arcade night','Grand final']
 const patches=[
   [
-    ['tour','moon','Twilight tour','New map, sunset and gems'],
+    ['tour','moon','Twilight tour','Remix the map with gems'],
     ['rush','star','Star rush','+2 on every 4th pickup'],
     ['time','clock','Encore','Six more seconds to play']
   ],
   [
     ['turbo','speed','Turbo mode','Faster movement and crops'],
-    ['frost','gem','Frost festival','New map, icy world and hearts'],
+    ['frost','gem','Frost festival','Remix the map with hearts'],
     ['lucky','coin','Lucky start','+1 on your first 5 pickups']
   ],
   [
     ['streak','heart','Hot streak','+1 for pickups within 2s'],
-    ['tourFinal','city','Neon nights','New map, city lights and coins'],
+    ['tourFinal','city','Neon nights','Remix the map with coins'],
     ['overtime','clock','Time warp','+1s per 3 pickups, up to 8s']
   ]
 ]
@@ -27,10 +27,12 @@ const field=[
 function enterCup(build){
   let seed=0
   for(const char of build.title+build.hero+build.kind)seed=(seed*31+char.charCodeAt(0))>>>0
-  return {seed,rounds:[],choice:0}
+  return {seed,rounds:[],choice:0,pitch:pitchFor(build)}
 }
 function roundGoal(build,index){
-  return (build.kind==='farm'?16:12)+index*(build.kind==='farm'?4:2)
+  const targets={farm:[16,4],puzzle:[30,9],rpg:[12,3],survival:[10,2]}
+  const [start,rise]=targets[build.kind]||[12,2]
+  return start+index*rise
 }
 function promotions(target){
   return [
@@ -49,7 +51,7 @@ function updated(build,choice){
   const scenery={tour:['dusk','gem'],frost:['ice','heart'],tourFinal:['city','coin']}[id]
   if(scenery){
     next.layout=(build.layout+i+1)%5
-    next.zone=scenery[0]
+    if(zones.indexOf(build.zone)<5)next.zone=scenery[0]
     next.item=scenery[1]
   }
   return next
@@ -60,7 +62,10 @@ function fansFor(build,result,choice){
   const promo=result.score>=goal?reward:0
   const demo=20+Math.round(64*Math.min(1.5,result.score/result.target))
   const trend=i>0&&build.updates[i-1]===patches[i-1][requestIndex(build.cup,i-1)][0]?20:0
-  return {demo,promo,trend,campaign,score:result.score,goal:result.target,gain:demo+promo+trend}
+  const pitch=build.cup.pitch
+  const audience=pitch?Math.round(demo*pitch.factor*eventOf(build).boost):demo
+  const extra=pitch?pitch.ads+pitch.studio+pitch.sequel:0
+  return {demo,promo,trend,audience,extra,campaign,score:result.score,goal:result.target,gain:audience+promo+trend+extra}
 }
 function completeRound(build,result){
   if(build.cup.rounds.length>=stages.length||build.updates.length!==build.cup.rounds.length)return build
@@ -70,9 +75,12 @@ function completeRound(build,result){
 }
 function ladder(build){
   const {rounds,seed}=build.cup
-  const rows=field.map(([sprite,name,gains],i)=>{
+  const rivals=field.slice()
+  if(build.event>=2)rivals.push(['bot','Midnight Club',[170,146,160,144]])
+  if(build.event>=3)rivals.push(['bunny','Sky Garden',[165,147,178,180]])
+  const rows=rivals.map(([sprite,name,gains],i)=>{
     const tally=gains.slice(0,rounds.length).map((fans,j)=>fans+((seed>>>(2*i+4*j))%17)-8)
-    return {sprite,name,fans:tally.reduce((a,b)=>a+b,0),gain:tally.at(-1)||0}
+    return {sprite,name,fans:Math.round(tally.reduce((a,b)=>a+b,0)*eventOf(build).difficulty),gain:Math.round((tally.at(-1)||0)*eventOf(build).difficulty)}
   })
   rows.unshift({sprite:build.hero,name:build.title,player:true,fans:rounds.reduce((sum,r)=>sum+r.gain,0),gain:rounds.at(-1)?.gain||0})
   rows.sort((a,b)=>b.fans-a.fans)
@@ -107,8 +115,8 @@ function showStandings(build){
     const result=document.createElement('em')
     result.textContent='Round '+n+'  +'+last.gain+' fans!'
     const detail=document.createElement('div')
-    detail.textContent=last.score+'/'+last.goal+' points earned '+last.demo+' fans. '+last.campaign+' +'+last.promo+'.'+
-      (last.trend?' Request +20.':'')
+    detail.textContent=last.score+'/'+last.goal+' points earned '+(last.audience??last.demo)+' fans. '+last.campaign+' +'+last.promo+'.'+
+      (last.trend?' Request +20.':'')+(last.extra?' Boosts +'+last.extra+'.':'')
     $('report').replaceChildren(result,' '+position,detail)
   }else{
     $('report').innerHTML='<em>Win the most fans!</em><div>Play four demos against simulated rivals. Pick a promotion before each round and ship updates in between.</div>'
@@ -127,7 +135,10 @@ function renderCup(){
   const target=roundGoal(state,n)
   const i=Math.min(stages.length-1,n)
   const me=showStandings(state)
-  $('back').hidden=n!==0
+  $('jamName').textContent=eventOf(state).name
+  $('jam').setAttribute('aria-label',eventOf(state).name)
+  renderPayout()
+  $('back').hidden=n!==0||!!state.cup.practice
   $('stage').textContent=finished?'Final standings':'Round '+(i+1)+' / 4'
   $('entryTitle').textContent=state.title
   $('keep').hidden=finished
@@ -154,14 +165,14 @@ function renderCup(){
   cupPreview(state)
   if(finished){
     $('aim').textContent=me.fans+' fans  /  Best '+state.best
-    $('stageTitle').textContent=me.rank===1?'#1  Jam champion!':'Finished #'+me.rank+' of 5'
+    $('stageTitle').textContent=me.rank===1?'#1  Jam champion!':'Finished #'+me.rank+' of '+$('standings').children.length
     action('play','Play again','Try your final build',()=>launch(false))
-    action('gem','Save game','Install, copy a link or export',openSaveMenu)
-    action('cup','Rematch','Play a new season',()=>{
-      state={...historyStack.at(-1),day:8,updates:[],cup:enterCup(state),best:state.best}
+    action('gem','Save game','Install, copy a link or export',()=>openSaveMenu())
+    action('cup','Rematch','Practice without rewards',()=>{
+      state={...historyStack.at(-1),day:8,updates:[],cup:{...state.cup,practice:true,rounds:[],choice:0},best:state.best}
       remember();render()
     })
-    $('proceed').textContent='Make a new game'
+    $('proceed').textContent='Next season'
     $('proceed').onclick=restart
     return
   }
@@ -191,7 +202,7 @@ function renderCup(){
   options.forEach((option,index)=>{
     if(patching){
       const [id,sprite,label,subtitle]=option
-      const description=id==='turbo'?(state.kind==='farm'?'Crops grow 30% faster':'Move 25% faster'):subtitle
+      const description=id==='turbo'?({farm:'Crops grow 30% faster',puzzle:'Extra point per group',rpg:'Act 25% faster'}[state.kind]||'Move 25% faster'):subtitle
       const card=action(sprite,label,description,()=>select(index))
       if(wanted===index)card.querySelector('b').append(icon('heart','favorite'))
     }else{

@@ -11,11 +11,11 @@ def read(name):
     return Path('src',name).read_text()
 
 def build():
-    css=read('style.css')+'\n'+read('cup.css')
+    css='\n'.join(read(name+'.css') for name in ['style','cup','career'])
     for name in ['Jam','JamBold']:
         css=css.replace(name+'.woff2',url(name+'.woff2','font/woff2'))
     page=read('shell.html').replace('STYLES',css).replace('STUDIO_PNG',url('studio.png','image/png'))
-    scripts=['sprites','app','arcade','ui','cup','story']
+    scripts=['sprites','app','arcade','ui','cup','career','desk','story']
     for name in scripts:
         page=page.replace('/*'+name+'*/',read(name+'.js'))
     page=page.replace('/*APP_MANIFEST*/{}',Path('manifest.webmanifest').read_text().strip())

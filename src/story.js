@@ -1,4 +1,15 @@
 const catalog={
+  puzzle:['gem','Puzzle',/puzz|match|cluster/],
+  survival:['meteor','Survival',/surviv|dodge rain/],
+  rpg:['shield','RPG',/rpg|role.?play|quest/],
+  cyber:['city','Cyberpunk',/cyber|synthwave/],
+  castle:['block','Fantasy',/fantasy|castle|medieval|kingdom/],
+  reef:['rain','Underwater',/underwater|sea\b|ocean|reef|coral/],
+  haunt:['ghost','Horror',/horror|haunt|grave|scary/],
+  prism:['gem','Prism',/prism|three colo/],
+  chain:['star','Chain',/chain|link/],
+  power:['star','Power',/power|strong/],
+  mend:['heart','Healing',/heal|mend/],
   platform:['block','Platformer',/platform|jump|hop|climb|run|parkour|side.scroll|adventure/],
   racer:['ship','Space Racer',/space|rocket|pilot|fly|flight|ship|alien|galax|planet|starship|\brac|driv|meteor|asteroid|dodge|car\b/],
   farm:['crop','Cozy Farm',/farm|harvest|plant|gard|grow|crop|veg|cozy|cosy|seed|apple|carrot|fruit|flower/],
@@ -25,28 +36,31 @@ const catalog={
   gold:['star','Bonus Loot',/bonus|gold|double|points|score|reward/],
 }
 const heroes=['cat','dino','ghost','bot','slime','bunny']
-const zones=['city','dusk','ice','night','day']
+const zones=['city','dusk','ice','night','day','cyber','castle','reef','haunt']
 const loot=['gem','coin','heart','crop','star']
-const powers={platform:['jump','magnet','clock'],racer:['shield','magnet','clock'],farm:['rain','speed','clock']}
+const powers={platform:['jump','magnet','clock'],racer:['shield','magnet','clock'],farm:['rain','speed','clock'],
+  puzzle:['prism','chain','clock'],survival:['shield','magnet','clock'],rpg:['power','mend','clock']}
 const nameOf=id=>catalog[id][1]
 function initial(){
-  return {day:1,layout:0,kind:'platform',hero:'cat',zone:'day',item:'star',perks:[],wish:'',title:'',test:null,final:null,best:0}
+  return {day:1,layout:0,mechanic:'',art:'',kind:'platform',hero:'cat',zone:'day',item:'star',perks:[],wish:'',title:'',test:null,final:null,best:0}
 }
 let state=initial(),historyStack=[],draft=null,showing=false
 const SAVE='promptJam/v1'
 function findWord(list,text){
   return list.find(id=>text.includes(nameOf(id).toLowerCase()))||
+    list.find(id=>text.split(/\W+/).includes(id))||
     list.find(id=>catalog[id][2].test(text))
 }
 function parse(s,text){
   const words=text.toLowerCase(), changes={}
   if(s.day===1){
-    const kind=findWord(['farm','racer','platform'],words)||'platform'
+    const kind=findWord(['puzzle','survival','rpg','farm','racer','platform'],words)||'platform'
     Object.assign(changes,{kind,hero:kind==='racer'?'bot':kind==='farm'?'bunny':'cat',zone:kind==='racer'?'night':'day',item:kind==='farm'?'crop':'star'})
+    if(sourceGame()&&kind===s.kind)Object.assign(changes,{hero:s.hero,zone:s.zone,item:s.item,wish:s.wish})
   }
   const opts=powers[changes.kind||s.kind]
   const choices=s.day===6?[...opts,'gold'].filter(id=>!s.perks.includes(id)):opts
-  for(const [field,options] of Object.entries({hero:heroes,zone:zones,item:loot,wish:choices})){
+  for(const [field,options] of Object.entries({hero:heroes,zone:[...zones.slice(5),...zones.slice(0,5)],item:loot,wish:choices})){
     const id=findWord(options,words)
     if(id)changes[field]=id
   }
@@ -57,7 +71,11 @@ function prioritise(favorite,defaults){
   return [...new Set([favorite,...defaults].filter(Boolean))].slice(0,3)
 }
 function remember(){
-  try{localStorage.setItem(SAVE,JSON.stringify({state,historyStack}))}catch{ /* Local storage is optional. */ }
+  try{
+    localStorage.setItem(SAVE,JSON.stringify({state,historyStack,career,planning}))
+    storageError=false
+  }catch{storageError=true}
+  $('saveWarning').hidden=!storageError
 }
 function commit(changes){
   historyStack.push(state)
@@ -66,13 +84,16 @@ function commit(changes){
   render()
 }
 function goBack(){
-  if(!historyStack.length||state.cup?.rounds.length)return
+  if(inspecting){inspecting=false;render();return}
+  if(!planning&&state.day===1){restart();return}
+  if(!historyStack.length||state.cup?.rounds.length||state.cup?.practice)return
   state=historyStack.pop()
   audio.play('tap')
   remember()
   render()
 }
 function restart(){
+  planning=true;inspecting=false;tab='Jams';notice=''
   state=initial();historyStack=[]
   remember();render()
 }
@@ -84,18 +105,27 @@ function next(changes){
     updated.perks=[...state.perks,changes.wish]
     updated.wish=''
   }
-  if(state.day===6)updated.title=makeName(updated)
+  if(state.day===6)updated.title=sourceGame()?sequelTitle(sourceGame().build.title):makeName(updated)
   audio.play('type')
   commit(updated)
+}
+function sequelTitle(title){
+  const suffix=/ (II|III|IV|V|VI|VII|VIII|IX|X)$/
+  const numbers=['','II','III','IV','V','VI','VII','VIII','IX','X']
+  const next=numbers[numbers.indexOf(title.match(suffix)?.[1]||'')+1]||'XI'
+  return title.replace(suffix,'').slice(0,19).replace(/[\uD800-\uDBFF]$/,'')+' '+next
 }
 function makeName(s){
   const names={
     platform:['Pocket','Super','Sky','Bounce','Lucky','Pixel'],
     racer:['Cosmic','Turbo','Orbit','Hyper','Rocket','Galaxy'],
-    farm:['Little','Sprout','Cozy','Happy','Harvest','Pocket']
+    farm:['Little','Sprout','Cozy','Happy','Harvest','Pocket'],
+    puzzle:['Neon','Blush','Snow','Lunar','Green'],survival:['Pulse','Red','Frost','Dark','Wild'],
+    rpg:['Chrome','Dawn','Ice','Moon','Leaf']
   }
-  const end={platform:'Hop',racer:'Rush',farm:'Acres'}
-  return names[s.kind][zones.indexOf(s.zone)]+' '+({cat:'Cat',ghost:'Boo',dino:'Rex',bunny:'Bun',slime:'Jelly',bot:'Bot'}[s.hero])+' '+end[s.kind]
+  const end={platform:'Hop',racer:'Rush',farm:'Acres',puzzle:'Pop',survival:'Escape',rpg:'Quest'}
+  const prefix=names[s.kind][zones.indexOf(s.zone)]||({cyber:'Laser',castle:'Royal',reef:'Ocean',haunt:'Ghost'})[s.zone]
+  return prefix+' '+({cat:'Cat',ghost:'Boo',dino:'Rex',bunny:'Bun',slime:'Jelly',bot:'Bot'}[s.hero])+' '+end[s.kind]
 }
 function launch(trial){
   showing=true
@@ -183,6 +213,8 @@ function submit(e){
   }
   if(!text)return announce(prompts[day])
   const changes=parse(state,text)
+  const locked=[changes.kind,changes.zone].find(id=>id&&!trained(id))
+  if(locked)return announce('Train '+nameOf(locked)+' in the Lab before joining a jam.')
   if(day===5){
     if(changes.wish){changes.perks=[changes.wish];changes.wish=''}
     const edits=Object.keys(changes).filter(k=>['hero','zone','item','perks','layout'].includes(k))
@@ -201,18 +233,38 @@ $('prompt').onsubmit=submit
 function render(){
   const {day,kind,hero,zone,item,perks,test}=state
   document.activeElement?.blur()
-  const competition=day===8
+  settle()
+  const hub=planning||inspecting
+  const competition=day===8&&!hub
+  $('studio').classList.toggle('atDesk',hub)
+  $('desk').hidden=!hub
+  $('office').hidden=planning
+  $('office').textContent=inspecting?'Return':'Studio'
+  $('wallet').hidden=!hub
+  $('options').hidden=true
+  drawRoom()
   $('studio').classList.toggle('competition',competition)
   $('jam').hidden=!competition
-  $('date').hidden=competition
-  $('dialog').hidden=competition
+  $('date').hidden=competition||hub
+  $('dialog').hidden=competition||hub
+  if(hub){
+    draft=null
+    $('deskBody').scrollTop=0
+    $('back').hidden=true
+    $('screen').hidden=true
+    $('blink').hidden=false
+    renderDesk()
+    return
+  }
+  $('screen').hidden=true
+  $('blink').hidden=false
   if(competition){
     renderCup()
     $('studio').scrollTop=0
     return
   }
   $('day').textContent=day
-  $('back').hidden=day===1
+  $('back').hidden=false
   $('response').hidden=true
   $('sendText').textContent=day===7?'Enter jam':day===5?'Edit':'Send'
   const input=$('idea')
@@ -223,23 +275,26 @@ function render(){
   let dialogue='',hint=''
   const genre=nameOf(kind)
   if(day===1){
-    dialogue="I'm your <strong>AI teammate</strong>! What should we build for the jam in <em>7 days</em>?"
+    const theme=themeFor(state.event)
+    dialogue='<strong>'+eventOf(state).name+'</strong> loves <em>'+nameOf(theme)+'</em>! '+(sourceGame()?'Let’s make a sequel.':'What should we build in 7 days?')
     hint='Or type your own game idea...'
-    options(['platform','racer','farm'],'kind')
+    options(prioritise(sourceGame()?kind:'',genres.filter(trained)),'kind')
+    showPickerButton('kind')
   }else if(day===2){
-    dialogue='I started a <strong>'+genre+'</strong>! Who should '+({racer:'pilot our ship',farm:'tend our farm',platform:'hop across these islands'}[kind])+'?'
+    dialogue='I started a <strong>'+genre+'</strong>! Who should '+({racer:'pilot our ship',farm:'tend our farm',platform:'hop across these islands',puzzle:'clear the board',survival:'dodge the meteors',rpg:'lead our quest'}[kind])+'?'
     hint='Or try a robot, slime, bunny...'
     options(prioritise(hero,['cat','dino','ghost']),'hero')
   }else if(day===3){
-    dialogue='<strong>'+nameOf(hero)+'</strong> is in! Which world should I draw for our game?'
+    dialogue='<em>'+nameOf(hero)+'</em> is in! Pick a theme. <strong>'+nameOf(themeFor(state.event))+'</strong> earns a jam bonus.'
     hint='Or try a snowy peak, sunset...'
-    options(prioritise(zone,['day','city','night']),'zone')
+    options(prioritise(zone,[themeFor(state.event),...trends().slice(0,2),'day','city','night'].filter(trained)),'zone')
+    showPickerButton('zone')
   }else if(day===4){
-    dialogue='<strong>'+nameOf(zone)+'</strong> looks great! What power should I give <em>'+nameOf(hero)+'</em>?'
+    dialogue='<strong>'+nameOf(zone)+'</strong> has <em>'+market(kind,zone,state.event).factor.toFixed(2)+'x</em> appeal. Pick a power for '+nameOf(hero)+'.'
     hint='Or prompt me to add an ability...'
     options(prioritise(state.wish,powers[kind]),'wish')
   }else if(day===5){
-    dialogue='First build ready! '+(kind==='farm'?'Harvest':'Collect')+' <em>'+nameOf(item)+'</em> for <strong>6 points</strong>. Want to test it?'
+    dialogue='First build ready! '+({farm:'Harvest crops',puzzle:'Clear groups',survival:'Avoid meteors',rpg:'Win duels'}[kind]||'Collect '+nameOf(item))+' for <strong>6 points</strong>. Want to test it?'
     hint='Or edit the build, e.g. “swap to gems”'
     const tweak=changes=>{
       state={...state,...changes}
@@ -257,7 +312,7 @@ function render(){
     hint='Bonus Loot doubles every third pickup.'
     options(prioritise(test.score>=test.target?'gold':test.hits&&upgrades.includes('shield')?'shield':upgrades[0],upgrades),'wish')
   }else if(day===7){
-    dialogue='Name your game and enter the <em>Sunset Jam</em>! Win fans over <strong>4 rounds</strong>.'
+    dialogue='Name your game for <em>'+eventOf(state).name+'</em>! <strong>'+market(kind,zone,state.event).factor.toFixed(2)+'x appeal</strong> over 4 rounds.'
     hint='Name your game...'
     const summary=document.createElement('div')
     summary.className='summary'
@@ -290,9 +345,8 @@ function celebrate(){
   $('studio').append(container)
   setTimeout(()=>container.remove(),4200)
 }
-function savedHTML(){
-  const {title,kind,hero,zone,layout,item,perks,updates}=state
-  const config=JSON.stringify({title,kind,hero,zone,layout,item,perks,updates}).replaceAll('<','\\u003c')
+function savedHTML(build=state){
+  const config=JSON.stringify(baseGame(build)).replaceAll('<','\\u003c')
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Prompt Jam game</title><style>${document.querySelector('style').textContent}</style>
     <body><main id="arcade"></main><script>
     'use strict'
@@ -306,10 +360,10 @@ function savedHTML(){
     playArcade(document.getElementById('arcade'),build,false,artKit(),soundKit())
     <\/script></body></html>`
 }
-function saveGame(){
-  const url=URL.createObjectURL(new Blob([savedHTML()],{type:'text/html'}))
+function saveGame(build){
+  const url=URL.createObjectURL(new Blob([savedHTML(build)],{type:'text/html'}))
   const link=document.createElement('a')
-  link.download=(state.title.replace(/[^\w -]/g,'').trim()||'My Game')+'.html'
+  link.download=(build.title.replace(/[^\w -]/g,'').trim()||'My Game')+'.html'
   link.href=url
   link.click()
   setTimeout(()=>URL.revokeObjectURL(url),20000)
@@ -318,7 +372,6 @@ function saveGame(){
   audio.play('happy')
 }
 $('exportGame').prepend(icon('download'))
-$('exportGame').onclick=()=>{$('saveMenu').close();saveGame()}
 $('dismissSave').onclick=()=>$('saveMenu').close()
 $('studioInstall').onclick=()=>{
   $('saveMenu').close()
@@ -345,6 +398,12 @@ $('gameFile').onchange=async e=>{
 }
 globalThis.addEventListener('keydown',e=>{
   if(showing||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
+  if(planning||inspecting){
+    if(e.key==='Escape'&&inspecting)goBack()
+    if(e.key.toLowerCase()==='m')$('sound').click()
+    if(e.key==='?')$('help').click()
+    return
+  }
   if(e.target===$('idea')){
     if(e.key==='Escape')e.target.blur()
     return
@@ -369,6 +428,12 @@ function startStudio(){
     const saved=JSON.parse(localStorage.getItem(SAVE))
     if(saved&&saved.historyStack.length===saved.state.day-1&&saved.state.day<=8){
       state=saved.state;historyStack=saved.historyStack
+      career={...makeCareer(),...saved.career}
+      planning=saved.planning??(state.day===1)
+      if(!planning){
+        state.event??=0
+        historyStack.forEach(s=>s.event??=0)
+      }
       if(state.day===8&&!state.cup){
         const previous={...state,cup:enterCup(state),updates:[]}
         state=completeRound(previous,state.final)

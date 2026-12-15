@@ -22,7 +22,7 @@
     }
     const pick=i=>$('actions').querySelectorAll('button')[i].click()
     for(const [index,kind] of ['platform','racer','farm'].entries()){
-      restart()
+      restart();beginJam(0)
       pick(index)
       assert(state.kind===kind,'Genre button '+kind)
       for(let i=0;i<3;i++)pick(0)
@@ -47,7 +47,7 @@
       $('leave').click()
       assert(!$('studio').hidden&&$('arcade').hidden&&state.day===5,'Back to studio '+kind)
     }
-    restart()
+    restart();beginJam(0)
     type('a ghost flying through a neon city to collect hearts')
     assert(state.hero==='ghost'&&state.zone==='city'&&state.kind==='racer'&&state.item==='heart','Compound prompt')
     type('please use a robot')
@@ -218,6 +218,149 @@
     step(flight,25.1)
     assert(flight.stats.seconds===0,'Timeout')
     restart()
+    assert(career.games.length===1&&career.games[0].build.title==='Ice Patrol','Archive after the final')
+    const first=career.games[0]
+    const balance=career.money
+    assert(balance===160+first.money&&career.fame===first.fame,'Credit release exactly once')
+    const oldURL=gameURL(first.build)
+    assert(readGameURL(oldURL).kind==='racer'&&oldURL.search.startsWith('?play=1'),'Legacy URL compatibility')
+    assert(market('racer','ice').fatigue===40&&market('racer','ice').innovation===0,'Recent hit fatigue')
+    assert(market('racer','ice').influence===12,'A hit influences demand')
+    assert(market('farm','castle').synergy>0&&market('puzzle','day').innovation>0,'Pairing and discovery bonuses')
+    assert(trends(1)[0]!==trends(2)[0]&&market('farm','day',0).themeBonus===0,'Season rotation')
+    career=makeCareer()
+    restart()
+    assert(!$('desk').hidden&&planning&&daysLeft()===3&&career.money===160,'Starting resources')
+    beginJam(2)
+    assert(planning&&document.querySelectorAll('.eventCard:disabled').length===1,'Fame gates')
+    assert(!train('rpg')&&career.money===160,'Cannot overdraw')
+    changeTab('Lab')
+    document.querySelector('[data-lesson=cyber]').click()
+    assert(trained('cyber')&&!train('cyber')&&daysLeft()===2&&career.money===60,'Research cost and permanence')
+    changeTab('Jams')
+    document.querySelector('.eventCard').click()
+    assert(!planning&&!train('weather'),'Research locked during jam')
+    type('a fantasy rpg')
+    assert(state.day===1&&!$('response').hidden,'Prompt respects research')
+    type('a cyberpunk racer')
+    assert(state.kind==='racer'&&state.zone==='cyber','Researched prompt')
+    pick(0);pick(0);pick(0)
+    commit({test:result(0,6)})
+    pick(0);type('Cloud Route')
+    function endSeason(score){
+      for(let i=0;i<4;i++){
+        state=completeRound(state,result(score,roundGoal(state,i)))
+        render()
+        if(i<3)$('proceed').click()
+      }
+    }
+    endSeason(0)
+    const loss=career.games[0]
+    assert(loss.rank===5&&loss.money>=150&&loss.fame>0&&career.grant,'Last place pays and unlocks aid')
+    assert(loss.build.zone==='cyber'&&loss.build.updates.length===3,'Updates preserve learned theme')
+    const grant=lesson(career.grant)
+    assert(price(grant)===grant[4]-75&&daysLeft()===3,'Research grant and renewed days')
+    render();settle()
+    assert(career.money===60+loss.money&&career.games.length===1,'Render cannot duplicate payout')
+    strategy(2);goBack()
+    assert(state.day===8&&state.cup.practice,'Practice cannot enter a ranked jam')
+    endSeason(30)
+    assert(career.games.length===1,'Practice does not pay')
+    $('proceed').click()
+    changeTab('Library')
+    const snapshot=JSON.stringify(career)
+    document.querySelector('.libraryActions button').click()
+    assert(showing&&$('headline').textContent==='Cloud Route','Play from library')
+    $('leave').click()
+    assert(!showing&&JSON.stringify(career)===snapshot,'Library replay preserves career')
+    document.querySelector('.libraryActions button:last-child').click()
+    assert(career.sequel===1&&tab==='Jams','Plan sequel')
+    beginJam(1)
+    pick(0);pick(0);pick(0);pick(0)
+    commit({test:result(7,6)});pick(0)
+    assert(state.kind==='racer'&&state.title==='Cloud Route II','Sequel inherits concept')
+    type('Cloud Route II')
+    assert(state.cup.pitch.sequel===15,'Sequel fans')
+    endSeason(80)
+    assert(career.games[1].parent===1&&!career.sequel&&career.games[0].build.title==='Cloud Route','Library lineage')
+    restart()
+    career.money=6000;career.fame=170
+    assert(train('rpg')&&!train('weather')&&daysLeft()===0,'Prep day limit')
+    assert(buyGear('cpu')&&daysLeft()===1&&!buyGear('cpu'),'Hardware upgrade')
+    assert(train('weather')&&career.art==='weather','Equipped art')
+    assert(buyGear('server')&&price(lesson('puzzle'))===135,'Hardware discount')
+    assert(buyGear('sign')&&buyGear('booth'),'Studio equipment')
+    changeTab('Studio')
+    document.querySelector('.offer button').click()
+    assert(career.ads,'Ad reservation')
+    document.querySelectorAll('.offers')[1].children[1].lastChild.click()
+    assert(career.sponsor===1,'Sponsor contract')
+    beginJam(3)
+    $('options').click()
+    $('pickList').lastChild.click()
+    assert(state.kind==='rpg','Genre picker')
+    pick(0)
+    $('options').click()
+    $('pickList').lastChild.click()
+    assert(state.zone==='cyber','Theme picker')
+    pick(0);commit({test:result(12,6)});pick(0);type('Pulse Quest')
+    assert(ladder(state).length===7&&state.cup.pitch.art===5,'Elite competitors and art appeal')
+    assert(fansFor(state,result(10),0).extra===75,'Campaign and gear fan bonuses')
+    endSeason(80)
+    assert(!career.ads&&career.games[2].sponsor.includes('120'),'Sponsor payout and ad expiration')
+    const snapshotSave=JSON.parse(localStorage.getItem(SAVE))
+    assert(snapshotSave.career.games.length===3&&snapshotSave.state.receipt===3,'Save financial and gameplay state together')
+    assert(!savedHTML().includes('Cloud Route')&&!savedHTML().includes('sponsor'),'Portable exports omit career')
+    for(const [kind,zone,mechanic,art] of [['puzzle','haunt','craft','particles'],['survival','reef','combo','weather'],['rpg','castle','procedural','aurora']]){
+      const version={...initial(),kind,zone,mechanic,art,perks:[powers[kind][0],'gold'],updates:['rush','lucky','streak'],title:'Tiny Test'}
+      const link=gameURL(version)
+      const shared=readGameURL(link)
+      assert(shared.zone===zone&&shared.kind===kind&&shared.art===art&&shared.mechanic===mechanic&&shared.updates[2]==='streak','Career game URL '+kind)
+      assert(exportURL(savedHTML(version)).href===link.href,'Career file '+kind)
+      play(shared).paint(true,2)
+    }
+    const puzzleTiles=[]
+    const puzzle=play({kind:'puzzle',perks:['prism']},false,{draw(_c,id,x,y){
+      if(x>=80&&x<=240&&x%40===0&&y>=40&&y<=160&&y%40===0&&['gem','star','heart'].includes(id))puzzleTiles[(y/40-1)*5+x/40-2]=id
+    }})
+    for(let i=0;i<19;i++){
+      puzzle.paint()
+      const j=puzzleTiles.findIndex((v,j)=>puzzleTiles[j+5]===v||(j%5!==4&&puzzleTiles[j+1]===v))
+      assert(j>=0,'A match remains available')
+      puzzle.tap(80+j%5*40,40+Math.floor(j/5)*40)
+      step(puzzle,1)
+    }
+    const rpg=play({kind:'rpg',perks:['power']})
+    for(let i=0;i<30;i++){rpg.tap(i%3===2?156:40,160);step(rpg,1)}
+    let desiredX=0,nearest=0
+    const survival=play({kind:'survival',perks:['magnet']},false,{draw(_c,id,x,y){
+      if(id==='star'&&y>nearest&&y<=173){nearest=y;desiredX=x}
+    }})
+    for(let i=0;i<300;i++){
+      nearest=0;survival.paint();survival.tap(desiredX,170);step(survival,.1)
+    }
+    for(const [kind,game] of Object.entries({survival,rpg,puzzle})){
+      scores.push([kind,game.stats.score,game.stats.hits])
+      assert(game.stats.score>=roundGoal({kind},3),'Reach the final target in '+kind+': '+game.stats.score)
+    }
+    for(const mechanic of ['craft','combo']){
+      const game=play({kind:'farm',perks:['rain'],mechanic})
+      for(const pos of plots)game.tap(...pos)
+      step(game,3.4)
+      for(const pos of plots)game.tap(...pos)
+      assert(game.stats.score===7,'Scoring mechanic '+mechanic)
+    }
+    restart()
+    const oldAppeal=market('rpg','castle').factor
+    const oldMoney=career.money
+    const fee=tuition('rpg')
+    assert(specialize('rpg')&&daysLeft()===2&&career.money===oldMoney-fee,'Mastery consumes money and days')
+    assert(Math.abs(market('rpg','castle').factor-oldAppeal-.04)<.001,'Specialist appeal')
+    assert(!specialize('survival')&&tuition('rpg')>fee,'Research prerequisite and escalating cost')
+    for(let i=0;i<5;i++)career.games.push({...career.games[2],goals:4})
+    assert(skillEstimate('rpg')>skillEstimate('racer'),'Byte learns from demo results')
+    assert(bestPitch(0).expected>0&&knowsMarket(),'Prediction from the local library')
+    career=makeCareer();restart()
     return JSON.stringify({passed:true,checks,scores})
   }catch(error){return JSON.stringify({error:error.message,stack:error.stack,checks})}
 })()

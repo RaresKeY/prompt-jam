@@ -8,6 +8,21 @@ function artKit() {
     v:"#9062ff", V:"#643fb5", n:"#e9adff", m:"#e88342", u:"#efddec"
   };
   const sprites = {
+    lock:`
+....kkkkk....
+...klllllk...
+..klwkkkwlk..
+..kwlk.klwk..
+..kwlk.klwk..
+.kkkkkkkkkkk.
+klwwwwwwwwwlk
+kllIIIIIIIllk
+kllIIkkkIIllk
+kllIIIkIIIllk
+kllIIIkIIIllk
+kiiiiiiiiiiik
+.kkkkkkkkkkk.
+`,
     block: `
 .......................
 ..............kk.......

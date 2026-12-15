@@ -1,7 +1,8 @@
 # Prompt Jam
 
-Open `index.html` in a browser. This local seven-day game jam pairs you with Byte, a simulated AI collaborator. Choose or describe a concept, lead character, backdrop and ability. Play a short test, add an upgrade, then enter four rounds of the Sunset Jam, release updates and save your arcade game. A game link carries one playable release. The jam history and prompts stay on the device.
+Open `index.html` in a browser to run a game development studio with Byte, a simulated AI collaborator. Train Byte, choose a jam, build a playable game in seven days and compete in four rounds. Reinvest the proceeds between seasons. A game link carries one playable release. The jam history and prompts stay on the device.
 
+- [Career and market](career.md)
 - [Design and runtime](game.md)
 - [Studio illustration](art.md)
 
