@@ -14,7 +14,7 @@ Playtest on day five, choose an upgrade, then name your entry on day seven. Win 
 - **Play your creation.** Your score earns fans. Check the standings and your fan breakdown after each round.
 - **Release updates.** Choose one of three upgrades between rounds. Look for the heart marking a fan request. Fulfilling it earns 20 extra fans in your next demo.
 
-Use the download button beside your entry to save the current release as a standalone HTML game. After the final, replay your updated version, start a rematch or build a new entry.
+Tap **Save** beside your entry or **Save game** after the final. Choose **Open game page** to play that release outside the jam. **Copy game link** keeps its current upgrades, even if you start a new game. **Export HTML file** saves a separate file for a computer browser.
 
 | Game | Goal | Controls |
 | --- | --- | --- |
@@ -26,11 +26,15 @@ Use the on-screen controls on a phone. Press **F** for native fullscreen where s
 
 ## Install and play offline
 
-Open the game online once. The **?** menu shows **Ready offline** after the game is cached. Choose **Install app** if shown, or use your browser's install menu. On iPhone, use **Share → Add to Home Screen** in Safari.
+To install the studio, open [Prompt Jam](https://rareskey.github.io/prompt-jam/). To install an individual game, open its game page first. On iPhone, paste the game link into Safari if you started inside another app. Tap **Share → Add to Home Screen**, turn on **Open as Web App** if shown, then tap **Add**. In other browsers, choose **Install app** if shown or use the browser's install menu.
+
+Already downloaded a game? [Open a saved HTML game](https://rareskey.github.io/prompt-jam/?open) in Safari and select your file. Prompt Jam reads the game settings locally. Once the game's title appears, follow the same Home Screen steps.
+
+Launch the installed app online once to let it cache the game. The **?** menu in the studio shows **Ready offline** when caching finishes.
 
 You can also download [index.html](https://raw.githubusercontent.com/RaresKeY/prompt-jam/main/index.html) with **Save page as** and open the file in a browser.
 
-Byte is a simulated AI that matches your words to built-in options. The game processes prompts locally, saves your choices and progress in browser storage when available, and uses no analytics or AI service. GitHub Pages serves the game files.
+Byte is a simulated AI that matches your words to built-in options. The game processes prompts locally, saves your choices and progress in browser storage when available, and uses no analytics or AI service. GitHub Pages serves the game files. A game link includes a numeric code for the gameplay choices and the game title after `#`. Anyone with the link can see the title and play that version. Your prompts and standings stay on your device.
 
 ## Build and test
 

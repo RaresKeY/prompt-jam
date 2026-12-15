@@ -314,11 +314,37 @@ function saveGame(){
   link.click()
   setTimeout(()=>URL.revokeObjectURL(url),20000)
   $('jamFeedback').hidden=false
-  $('jamFeedback').textContent='v1.'+state.updates.length+' saved. Open the HTML file to play offline.'
+  $('jamFeedback').textContent='HTML export requested. Open the file in a computer browser.'
   audio.play('happy')
 }
+$('exportGame').prepend(icon('download'))
+$('exportGame').onclick=()=>{$('saveMenu').close();saveGame()}
+$('dismissSave').onclick=()=>$('saveMenu').close()
+$('studioInstall').onclick=()=>{
+  $('saveMenu').close()
+  $('help').click()
+  $('installBox').scrollIntoView({block:'center'})
+}
+$('openExport').onclick=()=>{
+  $('guide').close()
+  $('openError').hidden=true
+  $('importMenu').showModal()
+}
+$('cancelImport').onclick=()=>$('importMenu').close()
+$('chooseFile').onclick=()=>$('gameFile').click()
+$('gameFile').onchange=async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  e.target.value=''
+  try{
+    const url=file.size<=512*1024&&exportURL(await file.text())
+    if(url){location.assign(url.href);return}
+  }catch{ /* The picker can lose access to a file. */ }
+  $('openError').textContent='Choose an HTML game exported from Prompt Jam.'
+  $('openError').hidden=false
+}
 globalThis.addEventListener('keydown',e=>{
-  if(showing||$('guide').open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
+  if(showing||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
   if(e.target===$('idea')){
     if(e.key==='Escape')e.target.blur()
     return
@@ -338,16 +364,42 @@ globalThis.addEventListener('keydown',e=>{
   else if(/^[123]$/.test(e.key))$('actions').querySelectorAll('button')[Number(e.key)-1]?.click()
   else if(e.key==='Enter'&&state.day===7&&e.target.tagName!=='BUTTON')$('prompt').requestSubmit()
 })
-try{
-  const saved=JSON.parse(localStorage.getItem(SAVE))
-  if(saved&&saved.historyStack.length===saved.state.day-1&&saved.state.day<=8){
-    state=saved.state;historyStack=saved.historyStack
-    if(state.day===8&&!state.cup){
-      const previous={...state,cup:enterCup(state),updates:[]}
-      state=completeRound(previous,state.final)
-      remember()
+function startStudio(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(SAVE))
+    if(saved&&saved.historyStack.length===saved.state.day-1&&saved.state.day<=8){
+      state=saved.state;historyStack=saved.historyStack
+      if(state.day===8&&!state.cup){
+        const previous={...state,cup:enterCup(state),updates:[]}
+        state=completeRound(previous,state.final)
+        remember()
+      }
     }
+  }catch{ /* Local storage is optional. */ }
+  render()
+  requestAnimationFrame(animate)
+}
+const pageURL=new URL(location.href)
+const release=readGameURL(pageURL)
+setupApp(release)
+if(release){
+  showing=true
+  $('studio').hidden=true
+  playArcade($('arcade'),release,false,kit,audio)
+  const back=document.createElement('button')
+  back.id='toStudio'
+  back.textContent='Back to Prompt Jam'
+  back.onclick=()=>location.assign(location.pathname)
+  $('arcade').querySelector('.cabinet').append($('installBox'),back)
+}else{
+  startStudio()
+  if(pageURL.searchParams.has('play')||pageURL.searchParams.has('open')){
+    $('importMenu').showModal()
+    if(pageURL.searchParams.has('play')){
+      $('openError').textContent='This game link is incomplete. Copy it again or open a saved file.'
+      $('openError').hidden=false
+    }
+    // Keep the import link intact when an in-app browser hands it off to Safari.
+    $('importMenu').addEventListener('close',()=>history.replaceState(null,'',location.pathname),{once:true})
   }
-}catch{ /* Local storage is optional. */ }
-render()
-requestAnimationFrame(animate)
+}

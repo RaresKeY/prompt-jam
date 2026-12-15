@@ -7,9 +7,11 @@
 <title>Prompt Jam</title>
 <meta name="description" content="Make and play a tiny arcade game with Byte, a simulated AI teammate. Release updates and win fans across four rounds of the Sunset Jam.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23251e43'/%3E%3Cpath fill='%2368ffce' d='M4 4h2v4H4zM10 4h2v4h-2zM5 10h6v1h-1v1H6v-1H5z'/%3E%3C/svg%3E">
-<link rel="manifest" href="./manifest.webmanifest">
+<link id="manifest" rel="manifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prompt Jam">
 <style>@font-face{font-family:Jam;src:url(data:font/woff2;base64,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) format("woff2");font-weight:400}
 @font-face{font-family:Jam;src:url(data:font/woff2;base64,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) format("woff2");font-weight:700}
 :root{
@@ -397,8 +399,35 @@ header{top:max(env(safe-area-inset-top),clamp(12px,3.4dvh,50px));z-index:2}
   .strategy{min-height:48px;gap:9px;padding:8px 10px}
   #tips{font-size:14px}
 }
-#keep{width:1.9em;height:1.9em;align-self:start}
-#keep canvas{width:47%}
+#keep{min-height:44px;font-size:max(16px,.85em);padding:0 .72em;color:var(--mint);font-weight:700}
+#saveMenu,#importMenu{width:min(94vw,480px)}
+#saveMenu .sheet,#importMenu .sheet{font-size:clamp(17px,2.1vmin,21px);padding:1.2em}
+#importTitle{color:var(--mint);font-size:1.3em}
+#importMenu #chooseFile{width:100%;margin-bottom:.55em}
+#saveHeading{display:grid;grid-template-columns:2.4em 1fr auto;align-items:center;gap:.7em}
+#saveHeading canvas{width:100%}
+#saveHeading h2{color:var(--mint);font-size:1.2em;overflow-wrap:anywhere}
+#saveVersion{font-weight:400;font-size:.86em}
+#saveMenu #dismissSave{font-size:24px;width:44px;min-height:44px}
+#saveMenu section{border-top:2px dashed #665487;margin-top:1em;padding-top:.85em}
+#saveMenu h3{margin:0;color:var(--gold);font-size:1.07em}
+#saveMenu p{margin:.5em 0;color:#e3daf7}
+#saveMenu .tile,#saveMenu .gold,#openExport{width:100%;font-size:inherit;text-align:center}
+#saveMenu #openGame,#openExport{margin-bottom:.55em}
+#exportGame canvas{width:1.1em}
+#manualCopy{width:100%;padding:.45em;background:var(--night);font-size:16px;margin-top:.6em}
+#saveMenu #copyStatus,#openError{color:var(--mint)}
+#saveMenu #studioInstall,#importMenu #cancelImport,#toStudio{display:block;color:var(--mint);text-decoration:underline;text-underline-offset:.2em;
+  margin:0 auto;min-height:44px;font-size:17px}
+#arcade #installBox{margin:0 auto;width:min(100%,560px);font-size:17px}
+#arcade #installBox>div{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.cabinet:has(#cover[hidden]) :is(#installBox,#toStudio){display:none}
+.cabinet:has(#toStudio):has(#cover:not([hidden])) #ctrl{display:none}
+@media(min-height:561px){
+  .cabinet:has(#installBox:not([hidden])):has(#cover:not([hidden])){
+    width:min(94vw,calc((100dvh - 321px) * 1.6),1030px)
+  }
+}
 @media(max-width:370px){
   #standings li{font-size:15px}
   #gameCard{grid-template-columns:22% minmax(0,1fr) auto}
@@ -455,7 +484,7 @@ header{top:max(env(safe-area-inset-top),clamp(12px,3.4dvh,50px));z-index:2}
         <div id="gameCard">
           <canvas width="320" height="200" id="demo"></canvas>
           <div><h3 id="entryTitle"></h3><div id="version"></div><div id="aim"></div></div>
-          <button class="frame" id="keep" aria-label="Save released version" title="Save released version"></button>
+          <button class="frame" id="keep" aria-label="Save or install this game" title="Save or install this game">Save</button>
         </div>
         <h3 id="stageTitle"></h3>
         <div id="strategies"></div>
@@ -473,11 +502,45 @@ header{top:max(env(safe-area-inset-top),clamp(12px,3.4dvh,50px));z-index:2}
     <p>Each demo earns 20 fans plus up to 96 for your score. Keep your promotion promise for more. Fan requests earn an extra 20. Updates last all jam.</p>
     <p>Press <strong>F</strong> for fullscreen where supported, <strong>P</strong> to pause and <strong>M</strong> for studio sound.</p>
     <section id="installBox">
-      <div><em>Install Prompt Jam</em> <strong id="offline"></strong></div>
-      <p id="installNote">Choose Install or Add to Home Screen in your browser menu. On iPhone, use Share in Safari.</p>
+      <div><em id="installTitle">Install Prompt Jam</em> <strong id="offline"></strong></div>
+      <p id="installNote"></p>
       <button class="frame tile" id="install" hidden>Install app</button>
     </section>
+    <button class="frame tile" id="openExport">Open saved HTML game</button>
     <div class="row"><button id="reset" class="frame tile">Restart jam</button><button id="close" class="frame gold">Got it!</button></div>
+  </div>
+</dialog>
+<dialog id="importMenu" class="modal" aria-labelledby="importTitle">
+  <div class="frame sheet">
+    <h2 id="importTitle">Open saved game</h2>
+    <p>Choose the <em>.html</em> file you saved from Prompt Jam. Your game will open on its own page.</p>
+    <p>On iPhone, look in <strong>Files → Downloads</strong>. Open this page in Safari to add the game to your Home Screen.</p>
+    <p id="openError" role="alert" hidden></p>
+    <button class="frame gold" id="chooseFile">Choose HTML file</button>
+    <input id="gameFile" type="file" accept=".html,text/html" hidden>
+    <button id="cancelImport">Back to Prompt Jam</button>
+  </div>
+</dialog>
+<dialog id="saveMenu" class="modal" aria-labelledby="saveTitle">
+  <div class="frame sheet">
+    <div id="saveHeading">
+      <span id="saveHero"></span>
+      <div><h2 id="saveTitle"></h2><strong id="saveVersion"></strong></div>
+      <button class="frame" id="dismissSave" aria-label="Close save menu">×</button>
+    </div>
+    <section id="gameLinks">
+      <h3>Add to Home Screen</h3>
+      <p id="saveHint"></p>
+      <button class="frame gold" id="openGame">Open game page</button>
+      <button class="frame tile" id="copyGame">Copy game link</button>
+      <input id="manualCopy" readonly aria-label="Game link" hidden>
+      <p id="copyStatus" role="status" hidden></p>
+    </section>
+    <section>
+      <button class="frame tile" id="exportGame">Export HTML file</button>
+      <p>For a computer browser. iPhone may only show a file preview.</p>
+    </section>
+    <button id="studioInstall">Install Prompt Jam</button>
   </div>
 </dialog>
 <section id="arcade" hidden aria-label="Your game"></section>
@@ -1137,14 +1200,111 @@ function bindFullscreen(button,kit,signal){
   sync()
 }
 
-function setupApp(){
+const onIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||
+  (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+const standalone=matchMedia('(display-mode: standalone)').matches||!!navigator.standalone
+const hosted=location.protocol!=='file:'
+const safariSteps='In Safari, tap Share → Add to Home Screen. Turn on Open as Web App if shown, then tap Add.'
+
+// Version 1 links use stable option numbers. Only the fragment contains free text.
+const genres=['platform','racer','farm']
+function gameURL(build){
+  const {kind,hero,zone,item,layout,perks,updates=[],title}=build
+  if(typeof title!=='string'||!title.trim()||title.length>24||!Number.isInteger(layout)||layout<0||layout>4||
+     !genres.includes(kind)||!Array.isArray(perks)||perks.length!==2||!Array.isArray(updates))return null
+  const skills=powers[kind].concat('gold')
+  const digits=[1,genres.indexOf(kind),heroes.indexOf(hero),zones.indexOf(zone),loot.indexOf(item),
+    layout,...perks.map(p=>skills.indexOf(p)),...updates.map((p,i)=>patches[i]?.findIndex(x=>x[0]===p)??-1)]
+  const url=new URL(location.pathname,location.href)
+  url.searchParams.set('play',digits.join(''))
+  url.hash=encodeURIComponent(title)
+  return readGameURL(url)?url:null
+}
+function readGameURL(url){
+  const code=url.searchParams.get('play')
+  if(!/^1[0-2][0-5][0-4][0-4][0-4][0-2][0-3][0-2]{0,3}$/.test(code)||code[6]===code[7])return null
+  const [,genre,hero,zone,item,layout,a,b,...ids]=Array.from(code,Number)
+  const kind=genres[genre],skills=powers[kind].concat('gold')
+  const build={kind,hero:heroes[hero],zone:zones[zone],item:loot[item],layout,
+    perks:[skills[a],skills[b]],updates:ids.map((n,i)=>patches[i][n][0])}
+  try{build.title=url.hash?decodeURIComponent(url.hash.slice(1)):makeName(build)}catch{return null}
+  return build.title.trim()&&build.title.length<=24?build:null
+}
+function exportURL(text){
+  // Read only the JSON literal from an exported cartridge, never its scripts or markup.
+  const data=text.match(/\n\s*const build=(\{[^\n]*\})\s+document\.title=build\.title/)
+  if(!data)return null
+  try{return gameURL(JSON.parse(data[1]))}catch{return null}
+}
+function openSaveMenu(){
+  const url=gameURL(state)
+  $('saveHero').replaceChildren(icon(state.hero))
+  $('saveTitle').textContent=state.title
+  $('saveVersion').textContent='v1.'+state.updates.length+'  /  '+nameOf(state.kind)
+  $('manualCopy').hidden=$('copyStatus').hidden=true
+  $('gameLinks').hidden=!hosted||!url
+  $('studioInstall').hidden=!hosted||standalone
+  $('saveHint').textContent=onIOS?
+    'Open the game page in Safari, then tap Share → Add to Home Screen. In another app? Copy the link into Safari.':
+    'Open this version on its own page, then use your browser’s install menu. On iPhone, copy the link into Safari.'
+  $('openGame').onclick=()=>location.assign(url.href)
+  $('copyGame').onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(url.href)
+      $('copyStatus').textContent='Game link copied!'
+    }catch{
+      const input=$('manualCopy')
+      input.value=url.href
+      input.hidden=false
+      input.focus()
+      input.select()
+      $('copyStatus').textContent='Copy the selected link.'
+    }
+    $('copyStatus').hidden=false
+  }
+  $('saveMenu').showModal()
+}
+function setupApp(build){
   const install=$('install')
   const note=$('installNote')
-  const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone
-  if(location.protocol==='file:'){
+  const appName=build?build.title:'Prompt Jam'
+  if(build){
+    document.title=appName
+    document.querySelector('[name="apple-mobile-web-app-title"]').content=appName
+    const manifest={
+  "id": "./",
+  "name": "Prompt Jam",
+  "short_name": "Prompt Jam",
+  "description": "Build an arcade game, release updates and win fans in the Sunset Jam.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#18122c",
+  "theme_color": "#18122c",
+  "categories": ["games"],
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
+    const url=gameURL(build)
+    manifest.name=manifest.short_name=appName
+    manifest.start_url=url.href
+    url.hash=''
+    manifest.id=url.href
+    manifest.scope=new URL('./',url).href
+    manifest.description='Play '+appName+' from Prompt Jam.'
+    for(const icon of manifest.icons)icon.src=new URL(icon.src,url).href
+    $('manifest').href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(manifest))
+    $('installTitle').textContent='Add to Home Screen'
+  }else $('manifest').href='./manifest.webmanifest'
+  if(!hosted){
     note.textContent='Open the hosted game to install the app.'
     return
   }
+  note.textContent=onIOS?safariSteps:'Choose Install or Add to Home Screen in your browser menu. On iPhone, use Share in Safari.'
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(()=>{
       navigator.serviceWorker.ready.then(()=>{$('offline').textContent='Ready offline'})
@@ -1152,9 +1312,10 @@ function setupApp(){
   }
   const done=()=>{
     install.hidden=true
-    note.textContent='Prompt Jam is installed.'
+    note.textContent=appName+' is installed.'
+    if(build)$('installBox').hidden=true
   }
-  if(installed){done();return}
+  if(standalone){done();return}
   globalThis.addEventListener('appinstalled',done)
   globalThis.addEventListener('beforeinstallprompt',event=>{
     event.preventDefault()
@@ -1706,7 +1867,6 @@ new ResizeObserver(resizeRoom).observe($('room'))
 resizeRoom()
 drawLogo()
 bindFullscreen($('fullscreen'),kit)
-setupApp()
 $('trophy').append(icon('cup'))
 $('fanIcon').append(icon('heart'))
 for(const [id,sprite] of Object.entries({byte:'face',calendar:'calendar',help:'help',back:'prev',arrow:'arrow',terminal:'terminal'})){
@@ -1773,8 +1933,7 @@ function soundKit(){
   }}
 }
 
-$('keep').append(icon('download'))
-$('keep').onclick=()=>saveGame()
+$('keep').onclick=openSaveMenu
 const stages=['Opening day','Indie expo','Arcade night','Grand final']
 const patches=[
   [
@@ -1932,7 +2091,7 @@ function renderCup(){
     $('aim').textContent=me.fans+' fans  /  Best '+state.best
     $('stageTitle').textContent=me.rank===1?'#1  Jam champion!':'Finished #'+me.rank+' of 5'
     action('play','Play again','Try your final build',()=>launch(false))
-    action('gem','Save game','Download your final version',saveGame)
+    action('gem','Save game','Install, copy a link or export',openSaveMenu)
     action('cup','Rematch','Play a new season',()=>{
       state={...historyStack.at(-1),day:8,updates:[],cup:enterCup(state),best:state.best}
       remember();render()
@@ -2303,11 +2462,37 @@ function saveGame(){
   link.click()
   setTimeout(()=>URL.revokeObjectURL(url),20000)
   $('jamFeedback').hidden=false
-  $('jamFeedback').textContent='v1.'+state.updates.length+' saved. Open the HTML file to play offline.'
+  $('jamFeedback').textContent='HTML export requested. Open the file in a computer browser.'
   audio.play('happy')
 }
+$('exportGame').prepend(icon('download'))
+$('exportGame').onclick=()=>{$('saveMenu').close();saveGame()}
+$('dismissSave').onclick=()=>$('saveMenu').close()
+$('studioInstall').onclick=()=>{
+  $('saveMenu').close()
+  $('help').click()
+  $('installBox').scrollIntoView({block:'center'})
+}
+$('openExport').onclick=()=>{
+  $('guide').close()
+  $('openError').hidden=true
+  $('importMenu').showModal()
+}
+$('cancelImport').onclick=()=>$('importMenu').close()
+$('chooseFile').onclick=()=>$('gameFile').click()
+$('gameFile').onchange=async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  e.target.value=''
+  try{
+    const url=file.size<=512*1024&&exportURL(await file.text())
+    if(url){location.assign(url.href);return}
+  }catch{ /* The picker can lose access to a file. */ }
+  $('openError').textContent='Choose an HTML game exported from Prompt Jam.'
+  $('openError').hidden=false
+}
 globalThis.addEventListener('keydown',e=>{
-  if(showing||$('guide').open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
+  if(showing||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
   if(e.target===$('idea')){
     if(e.key==='Escape')e.target.blur()
     return
@@ -2327,19 +2512,45 @@ globalThis.addEventListener('keydown',e=>{
   else if(/^[123]$/.test(e.key))$('actions').querySelectorAll('button')[Number(e.key)-1]?.click()
   else if(e.key==='Enter'&&state.day===7&&e.target.tagName!=='BUTTON')$('prompt').requestSubmit()
 })
-try{
-  const saved=JSON.parse(localStorage.getItem(SAVE))
-  if(saved&&saved.historyStack.length===saved.state.day-1&&saved.state.day<=8){
-    state=saved.state;historyStack=saved.historyStack
-    if(state.day===8&&!state.cup){
-      const previous={...state,cup:enterCup(state),updates:[]}
-      state=completeRound(previous,state.final)
-      remember()
+function startStudio(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(SAVE))
+    if(saved&&saved.historyStack.length===saved.state.day-1&&saved.state.day<=8){
+      state=saved.state;historyStack=saved.historyStack
+      if(state.day===8&&!state.cup){
+        const previous={...state,cup:enterCup(state),updates:[]}
+        state=completeRound(previous,state.final)
+        remember()
+      }
     }
+  }catch{ /* Local storage is optional. */ }
+  render()
+  requestAnimationFrame(animate)
+}
+const pageURL=new URL(location.href)
+const release=readGameURL(pageURL)
+setupApp(release)
+if(release){
+  showing=true
+  $('studio').hidden=true
+  playArcade($('arcade'),release,false,kit,audio)
+  const back=document.createElement('button')
+  back.id='toStudio'
+  back.textContent='Back to Prompt Jam'
+  back.onclick=()=>location.assign(location.pathname)
+  $('arcade').querySelector('.cabinet').append($('installBox'),back)
+}else{
+  startStudio()
+  if(pageURL.searchParams.has('play')||pageURL.searchParams.has('open')){
+    $('importMenu').showModal()
+    if(pageURL.searchParams.has('play')){
+      $('openError').textContent='This game link is incomplete. Copy it again or open a saved file.'
+      $('openError').hidden=false
+    }
+    // Keep the import link intact when an in-app browser hands it off to Safari.
+    $('importMenu').addEventListener('close',()=>history.replaceState(null,'',location.pathname),{once:true})
   }
-}catch{ /* Local storage is optional. */ }
-render()
-requestAnimationFrame(animate)
+}
 
 </script>
 </body>

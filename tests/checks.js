@@ -67,6 +67,12 @@
     assert(state.perks.join()==='shield,clock','Clock prompt')
     type('Ice Patrol')
     assert(state.day===8&&!$('jam').hidden&&state.title==='Ice Patrol','Enter competition')
+    $('keep').click()
+    assert($('saveMenu').open&&$('saveTitle').textContent===state.title,'Save opens options first')
+    dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))
+    assert(state.day===8,'Save menu shields the jam from shortcuts')
+    $('dismissSave').click()
+    assert(!$('saveMenu').open,'Close save menu')
     assert($('standings').children.length===5&&state.cup.rounds.length===0,'Launch roster')
     goBack()
     assert(state.day===7&&$('idea').value==='Ice Patrol','Edit before posting')
@@ -118,6 +124,36 @@
     assert(completeRound(state,result(30))===state,'Closed standings')
     assert(JSON.parse(localStorage.getItem(SAVE)).state.cup.rounds.length===4,'Persistent competition')
     assert(!savedHTML().includes('"rounds":')&&savedHTML().includes('"updates":'),'Export keeps game rules only')
+    strategy(1)
+    assert($('saveMenu').open&&$('saveVersion').textContent.startsWith('v1.3'),'Save final version')
+    $('dismissSave').click()
+    const url=gameURL(state)
+    assert(url.search.match(/^\?play=\d+$/)&&decodeURIComponent(url.hash.slice(1))===state.title,'Only fixed options in query')
+    const build=readGameURL(url)
+    assert(!build.cup&&!build.best&&!build.test&&build.updates.join()===state.updates.join(),'Share only released game')
+    assert(exportURL(savedHTML()).href===url.href,'Recover exported game')
+    const legacy={...state,updates:undefined}
+    const oldFile='\n    const build='+JSON.stringify(legacy)+'\n    document.title=build.title'
+    assert(exportURL(oldFile).href===gameURL(legacy).href,'Open pre-jam exports without history')
+    assert(!exportURL('<html>Example</html>')&&!exportURL(oldFile.replace('racer','unknown')),'Reject unrecognized files')
+    url.hash=''
+    assert(readGameURL(url).title===makeName(state),'Play after title fragment is removed')
+    for(const bad of ['','1','10000000','10000031','19999313','100000123','100000120001']){
+      url.searchParams.set('play',bad)
+      assert(!readGameURL(url),'Reject invalid game code '+bad)
+    }
+    for(const kind of genres){
+      for(let i=0;i<5;i++){
+        let version={...initial(),kind,hero:heroes[i],zone:zones[i],item:loot[i],layout:i,
+          perks:[powers[kind][i%3],'gold'],updates:[],title:'Glacé #1 🌙 <3 %'}
+        for(let j=0;j<=3;j++){
+          const decoded=readGameURL(gameURL(version))
+          assert(Object.keys(decoded).every(k=>JSON.stringify(decoded[k])===JSON.stringify(version[k])),
+            'Restore '+kind+' layout '+i+' update '+j)
+          if(j<3)version=updated(version,(j+i)%3)
+        }
+      }
+    }
     strategy(0)
     assert($('go').textContent==='Play!','Free play after finals')
     $('leave').click()

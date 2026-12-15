@@ -20,8 +20,14 @@ After rounds one to three, release one permanent update per round. Each update c
 
 The manifest and service worker use project-relative paths. The worker preloads the game, manifest and icons, limits caching to those paths and uses the network first for navigation. Build hashes rotate the cache without clearing progress. Generate icons with `python tools/icons.py` before rebuilding if the design changes. The fullscreen button and F key request browser fullscreen on the document, including during arcade play and in exported games.
 
+Save opens a choice of a dedicated game page, a link to that page or an explicit HTML export. The hosted studio uses the static manifest. Each game page derives a standalone manifest from the same template with the release URL as its launch target. The title appears in the fragment and falls back to a generated name if removed. The page runs independently of the studio save. Installation requires the browser's own controls, including Share and Add to Home Screen on iPhone.
+
+The `play` query carries a version digit (1), then one digit each for genre, hero, zone, loot, layout and both powers, followed by up to three update indices in round order. Keep the option order stable when adding content. The query contains only preset choices. `?open` or the help menu opens the HTML file picker. Treat the file as text, recognize the embedded build JSON, and validate the same fields as a link. Never run imported markup or scripts. Opening a release leaves the current jam intact.
+
 Play using the on-screen controls or keys. A and D or left and right move the platformer character. Space jumps. Steer the racer with up and down or drag on the board. Tap plots on the farm or select with arrows and use Space. P or Escape pauses a round. M mutes the studio. The sound button works in both views.
 
 ## Verification
 
 Run `python tests/check.py` with PySide6 QtWebEngine installed to exercise the generated HTML in an isolated offscreen browser. The checks cover prompts, all three routes, layout changes, playtest navigation, pause, scoring, timers, campaign rewards, standings, upgrades, exports and rematches. Lint the scripts as a single browser program with `cat src/{sprites,app,arcade,ui,cup,story}.js | deno lint -`. For visual review, inspect the studio at phone and desktop sizes and the game preview on the CRT. Complete a jam and open its exported file locally.
+
+Check both Save controls, game link round trips, malformed codes and HTML import. On a hosted build, open a release with empty storage, check the manifest launch URL, start play, reload offline and return to the studio. Verify the original jam still has its progress.

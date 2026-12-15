@@ -124,8 +124,35 @@ header{top:max(env(safe-area-inset-top),clamp(12px,3.4dvh,50px));z-index:2}
   .strategy{min-height:48px;gap:9px;padding:8px 10px}
   #tips{font-size:14px}
 }
-#keep{width:1.9em;height:1.9em;align-self:start}
-#keep canvas{width:47%}
+#keep{min-height:44px;font-size:max(16px,.85em);padding:0 .72em;color:var(--mint);font-weight:700}
+#saveMenu,#importMenu{width:min(94vw,480px)}
+#saveMenu .sheet,#importMenu .sheet{font-size:clamp(17px,2.1vmin,21px);padding:1.2em}
+#importTitle{color:var(--mint);font-size:1.3em}
+#importMenu #chooseFile{width:100%;margin-bottom:.55em}
+#saveHeading{display:grid;grid-template-columns:2.4em 1fr auto;align-items:center;gap:.7em}
+#saveHeading canvas{width:100%}
+#saveHeading h2{color:var(--mint);font-size:1.2em;overflow-wrap:anywhere}
+#saveVersion{font-weight:400;font-size:.86em}
+#saveMenu #dismissSave{font-size:24px;width:44px;min-height:44px}
+#saveMenu section{border-top:2px dashed #665487;margin-top:1em;padding-top:.85em}
+#saveMenu h3{margin:0;color:var(--gold);font-size:1.07em}
+#saveMenu p{margin:.5em 0;color:#e3daf7}
+#saveMenu .tile,#saveMenu .gold,#openExport{width:100%;font-size:inherit;text-align:center}
+#saveMenu #openGame,#openExport{margin-bottom:.55em}
+#exportGame canvas{width:1.1em}
+#manualCopy{width:100%;padding:.45em;background:var(--night);font-size:16px;margin-top:.6em}
+#saveMenu #copyStatus,#openError{color:var(--mint)}
+#saveMenu #studioInstall,#importMenu #cancelImport,#toStudio{display:block;color:var(--mint);text-decoration:underline;text-underline-offset:.2em;
+  margin:0 auto;min-height:44px;font-size:17px}
+#arcade #installBox{margin:0 auto;width:min(100%,560px);font-size:17px}
+#arcade #installBox>div{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.cabinet:has(#cover[hidden]) :is(#installBox,#toStudio){display:none}
+.cabinet:has(#toStudio):has(#cover:not([hidden])) #ctrl{display:none}
+@media(min-height:561px){
+  .cabinet:has(#installBox:not([hidden])):has(#cover:not([hidden])){
+    width:min(94vw,calc((100dvh - 321px) * 1.6),1030px)
+  }
+}
 @media(max-width:370px){
   #standings li{font-size:15px}
   #gameCard{grid-template-columns:22% minmax(0,1fr) auto}

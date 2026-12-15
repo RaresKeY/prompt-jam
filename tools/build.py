@@ -18,6 +18,7 @@ def build():
     scripts=['sprites','app','arcade','ui','cup','story']
     for name in scripts:
         page=page.replace('/*'+name+'*/',read(name+'.js'))
+    page=page.replace('/*APP_MANIFEST*/{}',Path('manifest.webmanifest').read_text().strip())
     Path('index.html').write_text(page)
     files=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','maskable-512.png']
     worker=read('worker.js').replace('ASSETS',json.dumps(files))

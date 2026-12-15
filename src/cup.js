@@ -1,5 +1,4 @@
-$('keep').append(icon('download'))
-$('keep').onclick=()=>saveGame()
+$('keep').onclick=openSaveMenu
 const stages=['Opening day','Indie expo','Arcade night','Grand final']
 const patches=[
   [
@@ -157,7 +156,7 @@ function renderCup(){
     $('aim').textContent=me.fans+' fans  /  Best '+state.best
     $('stageTitle').textContent=me.rank===1?'#1  Jam champion!':'Finished #'+me.rank+' of 5'
     action('play','Play again','Try your final build',()=>launch(false))
-    action('gem','Save game','Download your final version',saveGame)
+    action('gem','Save game','Install, copy a link or export',openSaveMenu)
     action('cup','Rematch','Play a new season',()=>{
       state={...historyStack.at(-1),day:8,updates:[],cup:enterCup(state),best:state.best}
       remember();render()

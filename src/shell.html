@@ -7,9 +7,11 @@
 <title>Prompt Jam</title>
 <meta name="description" content="Make and play a tiny arcade game with Byte, a simulated AI teammate. Release updates and win fans across four rounds of the Sunset Jam.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23251e43'/%3E%3Cpath fill='%2368ffce' d='M4 4h2v4H4zM10 4h2v4h-2zM5 10h6v1h-1v1H6v-1H5z'/%3E%3C/svg%3E">
-<link rel="manifest" href="./manifest.webmanifest">
+<link id="manifest" rel="manifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prompt Jam">
 <style>STYLES</style>
 </head>
 <body>
@@ -56,7 +58,7 @@
         <div id="gameCard">
           <canvas width="320" height="200" id="demo"></canvas>
           <div><h3 id="entryTitle"></h3><div id="version"></div><div id="aim"></div></div>
-          <button class="frame" id="keep" aria-label="Save released version" title="Save released version"></button>
+          <button class="frame" id="keep" aria-label="Save or install this game" title="Save or install this game">Save</button>
         </div>
         <h3 id="stageTitle"></h3>
         <div id="strategies"></div>
@@ -74,11 +76,45 @@
     <p>Each demo earns 20 fans plus up to 96 for your score. Keep your promotion promise for more. Fan requests earn an extra 20. Updates last all jam.</p>
     <p>Press <strong>F</strong> for fullscreen where supported, <strong>P</strong> to pause and <strong>M</strong> for studio sound.</p>
     <section id="installBox">
-      <div><em>Install Prompt Jam</em> <strong id="offline"></strong></div>
-      <p id="installNote">Choose Install or Add to Home Screen in your browser menu. On iPhone, use Share in Safari.</p>
+      <div><em id="installTitle">Install Prompt Jam</em> <strong id="offline"></strong></div>
+      <p id="installNote"></p>
       <button class="frame tile" id="install" hidden>Install app</button>
     </section>
+    <button class="frame tile" id="openExport">Open saved HTML game</button>
     <div class="row"><button id="reset" class="frame tile">Restart jam</button><button id="close" class="frame gold">Got it!</button></div>
+  </div>
+</dialog>
+<dialog id="importMenu" class="modal" aria-labelledby="importTitle">
+  <div class="frame sheet">
+    <h2 id="importTitle">Open saved game</h2>
+    <p>Choose the <em>.html</em> file you saved from Prompt Jam. Your game will open on its own page.</p>
+    <p>On iPhone, look in <strong>Files → Downloads</strong>. Open this page in Safari to add the game to your Home Screen.</p>
+    <p id="openError" role="alert" hidden></p>
+    <button class="frame gold" id="chooseFile">Choose HTML file</button>
+    <input id="gameFile" type="file" accept=".html,text/html" hidden>
+    <button id="cancelImport">Back to Prompt Jam</button>
+  </div>
+</dialog>
+<dialog id="saveMenu" class="modal" aria-labelledby="saveTitle">
+  <div class="frame sheet">
+    <div id="saveHeading">
+      <span id="saveHero"></span>
+      <div><h2 id="saveTitle"></h2><strong id="saveVersion"></strong></div>
+      <button class="frame" id="dismissSave" aria-label="Close save menu">×</button>
+    </div>
+    <section id="gameLinks">
+      <h3>Add to Home Screen</h3>
+      <p id="saveHint"></p>
+      <button class="frame gold" id="openGame">Open game page</button>
+      <button class="frame tile" id="copyGame">Copy game link</button>
+      <input id="manualCopy" readonly aria-label="Game link" hidden>
+      <p id="copyStatus" role="status" hidden></p>
+    </section>
+    <section>
+      <button class="frame tile" id="exportGame">Export HTML file</button>
+      <p>For a computer browser. iPhone may only show a file preview.</p>
+    </section>
+    <button id="studioInstall">Install Prompt Jam</button>
   </div>
 </dialog>
 <section id="arcade" hidden aria-label="Your game"></section>
