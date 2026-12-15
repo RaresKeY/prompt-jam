@@ -13,7 +13,7 @@ header{top:max(env(safe-area-inset-top),clamp(12px,3.4dvh,50px));z-index:2}
   display:block;overflow:auto;min-height:0;
   padding:max(76px,10.6dvh,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom));
 }
-.competition #room{position:fixed;inset:0;filter:brightness(.38) saturate(.78)}
+.competition #room{position:fixed;filter:brightness(.38) saturate(.78)}
 .competition #room:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#29174755,#241334a1 80%,#160d34)}
 .competition #pet{visibility:hidden}
 .competition header{top:max(14px,2.6dvh,env(safe-area-inset-top))}

@@ -125,7 +125,7 @@ function showStandings(build){
 }
 function cupPreview(build){
   draft=cartridge($('demo'),build,false,kit,audio)
-  draft.paint(true,performance.now()/1000)
+  refreshPreview()
 }
 function renderCup(){
   const {rounds}=state.cup
@@ -138,6 +138,20 @@ function renderCup(){
   $('jamName').textContent=eventOf(state).name
   $('jam').setAttribute('aria-label',eventOf(state).name)
   renderPayout()
+  const toggle=$('rankToggle')
+  const result=career.games[state.receipt-1]
+  function rankings(open){
+    toggle.setAttribute('aria-expanded',String(open))
+    const summary=result?cash(result.money)+'  /  +'+result.fame+' fame':me.fans+' fans'
+    toggle.textContent=open?'Back to game':(n?'#'+me.rank+'  /  '+summary+'  /  ':'')+'View rankings'
+  }
+  rankings(false)
+  $('boardPanel').scrollTop=0
+  toggle.onclick=()=>{
+    rankings(toggle.getAttribute('aria-expanded')!=='true')
+    $('studio').scrollTop=0
+    refreshPreview()
+  }
   $('back').hidden=n!==0||!!state.cup.practice
   $('stage').textContent=finished?'Final standings':'Round '+(i+1)+' / 4'
   $('entryTitle').textContent=state.title
@@ -162,7 +176,7 @@ function renderCup(){
     $('strategies').append(button)
     return button
   }
-  cupPreview(state)
+  if(!patching)cupPreview(state)
   if(finished){
     $('aim').textContent=me.fans+' fans  /  Best '+state.best
     $('stageTitle').textContent=me.rank===1?'#1  Jam champion!':'Finished #'+me.rank+' of '+$('standings').children.length

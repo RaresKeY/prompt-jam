@@ -2,6 +2,8 @@
 
 The campaign uses local currency, simulated opponents and in-game time. Start with $160, zero fame and three prep days. Every season offers free competitions, a seven-day build and four scored rounds. The next season starts after a ranked final. Restarts keep purchases, booked advertising and spent days. Joining a jam fixes the loadout. Visiting Studio during a jam permits inspection and library play.
 
+The room and monitor keep the same framing across menus at a given viewport size. Desk tabs and page controls stay in place while the contents can scroll on short screens. Previous, Next and the left and right arrows navigate pages. Each desk section and Lab category remembers its page during the session. The library draws only the visible page, newest first. Portrait phones can switch between round actions and rankings. Visiting the studio preserves unfinished prompt text.
+
 ## Research and studio
 
 Byte knows Platformer, Space Racer, Cozy Farm and the original five environments. The Lab adds Puzzle, Survival, RPG, Cyberpunk, Fantasy, Underwater and Horror. A game can use one learned mechanic and one art effect at a time. Combos reward quick consecutive pickups, crafting adds three points for every fourth pickup, and procedural levels roll a layout per play with a first-pickup bonus. Weather, Stardust and Northern Lights add animated effects and 5%, 8% or 12% appeal.

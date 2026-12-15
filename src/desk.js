@@ -119,6 +119,50 @@ function panorama(index){
   for(const [x,y] of [[37,12],[113,19],[121,9]])kit.draw(p,'sparkle',x,y,5)
   return canvas
 }
+const deskPages=new Map()
+const compact=matchMedia('(max-width:800px) and (orientation:portrait)')
+const shortDesk=matchMedia('(max-height:540px) and (orientation:landscape)')
+const pageKey=()=>tab==='Lab'?study:tab
+function pageIndex(count){
+  const key=pageKey()
+  const index=Math.min(deskPages.get(key)||0,count-1)
+  deskPages.set(key,index)
+  $('pager').hidden=count<=1
+  $('pageCount').textContent=(index+1)+' / '+count
+  for(const [id,delta] of [['prevPage',-1],['nextPage',1]]){
+    const target=index+delta
+    $(id).disabled=target<0||target>=count
+    $(id).onclick=()=>{
+      deskPages.set(key,target)
+      notice=''
+      renderDesk()
+      audio.play('tap')
+      if($(id).disabled)$(delta===1?'prevPage':'nextPage').focus({preventScroll:true})
+    }
+  }
+  return index
+}
+function pageLists(main){
+  const size=compact.matches||shortDesk.matches?2:4
+  const pages=[]
+  for(const list of main.querySelectorAll('.offers,.trends')){
+    const rows=[...list.children]
+    const heading=list.previousElementSibling?.tagName==='H3'?list.previousElementSibling:null
+    for(let i=0;i<rows.length;i+=size)pages.push({list,heading,rows:rows.slice(i,i+size)})
+    list.hidden=true
+    if(heading)heading.hidden=true
+  }
+  const extras=main.querySelector('.advice')
+  if(extras){pages.push({list:extras});extras.hidden=true}
+  if(!pages.length)return
+  const {list,heading,rows}=pages[pageIndex(pages.length)]
+  list.hidden=false
+  if(rows)list.replaceChildren(...rows)
+  if(heading)heading.hidden=false
+}
+for(const query of [compact,shortDesk])query.addEventListener('change',()=>{
+  if(!$('desk').hidden)renderDesk()
+})
 function changeTab(next){
   tab=next;notice=''
   if(tab==='Lab'&&career.grant)study=lesson(career.grant)[1]
@@ -134,11 +178,12 @@ function renderDesk(){
   const main=$('workspace')
   const active=!planning
   $('desk').dataset.tab=tab
-  $('tabs').replaceChildren(...sections.map(([key,sprite])=>{
-    const b=button(key,()=>changeTab(key),'tab',sprite)
-    b.setAttribute('aria-pressed',String(tab===key))
-    return b
-  }))
+  if(!$('tabs').childElementCount){
+    for(const [key,sprite] of sections)$('tabs').append(button(key,()=>changeTab(key),'tab',sprite))
+  }
+  for(const [i,b] of [...$('tabs').children].entries())b.setAttribute('aria-pressed',String(tab===sections[i][0]))
+  $('pager').hidden=true
+  $('deskBody').scrollTop=0
   const titles={Jams:active?'Current jam':'Choose a jam',Market:'Market trends',Lab:'Train Byte',Studio:studioName(),Library:'Game library'}
   const title=node('h2','',titles[tab])
   const meta=node('span','meta',active?eventOf(state).name:'Season '+season()+'  /  '+daysLeft()+' prep day'+(daysLeft()===1?'':'s'))
@@ -147,11 +192,15 @@ function renderDesk(){
   $('bulletin').textContent=notice
   main.replaceChildren()
   ;({Jams:jamDesk,Market:marketDesk,Lab:labDesk,Studio:studioDesk,Library:libraryDesk})[tab](main)
+  pageLists(main)
 }
+let officeDraft=''
 $('office').onclick=()=>{
+  if(!inspecting)officeDraft=$('idea').value
   inspecting=!inspecting
   if(inspecting){tab=state.receipt?'Library':'Market';marketKind=state.kind;notice=''}
   render()
+  if(!inspecting&&state.day<8)$('idea').value=officeDraft
 }
 function tip(text){
   return box('coach',icon('face'),node('span','',text))
@@ -182,7 +231,7 @@ function jamDesk(main){
   })
   main.append(grid)
   const hit=career.games.reduce((best,g)=>!best||g.fans>best.fans?g:best,null)
-  const best=bestPitch(0)
+  const best=knowsMarket()?bestPitch(0):null
   const advice=knowsMarket()?'Try '+nameOf(best.zone)+' + '+nameOf(best.kind)+' at Sunset Jam for '+best.factor.toFixed(2)+'x appeal.':
     'I’m Byte! Train me in the Lab or join a free jam. Every finish pays!'
   const memory=hit?'“'+hit.build.title+'” drew '+hit.fans+' fans. ':''
@@ -205,7 +254,7 @@ function marketDesk(main){
   main.append(tip(nameOf(hot)+' is hot (+35%). '+nameOf(rising)+' is rising (+20%).'+
     (canPredict()?' Next up is '+nameOf(trends(season()+1)[0])+'.':' Train Forecast to see next season.')))
   main.append(selector(list.map(nameOf),nameOf(marketKind),label=>{
-    marketKind=list.find(id=>nameOf(id)===label);renderDesk()
+    marketKind=list.find(id=>nameOf(id)===label);deskPages.delete(tab);renderDesk()
   }))
   const rows=box('trends')
   const sorted=zones.map(zone=>({zone,...market(marketKind,zone,event)})).sort((a,b)=>b.factor-a.factor)
@@ -216,14 +265,17 @@ function marketDesk(main){
     rows.append(row)
   }
   main.append(rows)
+  if(!knowsMarket())return
+  const advice=box('advice')
+  main.append(advice)
   if(career.games.length>=6){
     const games=career.games.filter(g=>g.build.kind===marketKind).slice(-5)
-    if(games.length)main.append(tip('I remember '+games.reduce((sum,g)=>sum+g.goals,0)+' goals met in your last '+(games.length*4)+' '+nameOf(marketKind)+' demos. I use that record when choosing a pitch.'))
+    if(games.length)advice.append(tip('I remember '+games.reduce((sum,g)=>sum+g.goals,0)+' goals met in your last '+(games.length*4)+' '+nameOf(marketKind)+' demos. I use that record when choosing a pitch.'))
   }
-  if(knowsMarket())for(const [i,e] of circuits.entries()){
+  for(const [i,e] of circuits.entries()){
     if(e.fame>career.fame)continue
     const pick=bestPitch(i)
-    main.append(node('p','loadout',e.name+'  /  '+nameOf(pick.kind)+' + '+nameOf(pick.zone)+'  /  '+pick.factor.toFixed(2)+'x'))
+    advice.append(node('p','loadout',e.name+'  /  '+nameOf(pick.kind)+' + '+nameOf(pick.zone)+'  /  '+pick.factor.toFixed(2)+'x'))
   }
 }
 function offer(sprite,title,description,label,run,disabled,selected=false){
@@ -233,7 +285,7 @@ function offer(sprite,title,description,label,run,disabled,selected=false){
 }
 function labDesk(main){
   main.append(selector(['Themes','Genres','Mechanics','Art','Byte'],study,s=>{study=s;notice='';renderDesk()}))
-  if(!notice)main.append(tip(planning?'Byte Lv. '+byteLevel()+'  /  Training spends prep days instantly. Unlocks last forever.':'Training resumes after the final. Your loadout is fixed for this jam.'))
+  if(!notice&&!shortDesk.matches&&innerHeight>=710)main.append(tip(planning?'Byte Lv. '+byteLevel()+'  /  Training spends prep days instantly. Unlocks last forever.':'Training resumes after the final. Your loadout is fixed for this jam.'))
   const list=box('offers')
   for(const entry of lessons.filter(x=>x[1]===study)){
     const [id,group,sprite,title,,days,desc]=entry
@@ -254,7 +306,7 @@ function labDesk(main){
   main.append(list)
   if(study==='Genres'){
     if(level()===2){
-      main.append(node('h3','','Genre mastery'),node('p','loadout','Each level adds 4% appeal for that genre. Max level 5.'))
+      main.append(node('h3','','Mastery  /  +4% per level'))
       const ranks=box('offers')
       for(const kind of genres.filter(trained)){
         const rank=mastery(kind)
@@ -267,11 +319,11 @@ function labDesk(main){
       main.append(ranks)
     }else main.append(node('p','loadout','Genre mastery unlocks at 160 fame.'))
   }
-  if(planning)main.append(button('Choose a jam',()=>changeTab('Jams'),'deskButton gold nextTab'))
+
 }
 function studioDesk(main){
   const sold=career.games.reduce((a,g)=>a+g.money,0)
-  main.append(tip('Byte Lv. '+byteLevel()+'  /  '+career.games.length+(career.games.length===1?' release':' releases')+'  /  '+cash(sold)+' lifetime revenue. '+
+  if(!notice)main.append(tip('Byte Lv. '+byteLevel()+'  /  '+career.games.length+(career.games.length===1?' release':' releases')+'  /  '+cash(sold)+' lifetime revenue. '+
     (level()===2?'You’re on the world stage!':'Next studio at '+(level()?160:45)+' fame.')))
   const list=box('offers')
   list.append(offer('sound','Ad campaign','+'+(hasGear('booth')?60:30)+' fans each round for one season.',career.ads?'Booked':'$95',()=>{
@@ -301,7 +353,10 @@ function libraryDesk(main){
   }
   main.append(node('p','loadout',career.games.length+(career.games.length===1?' release':' releases')+'  /  '+cash(career.games.reduce((sum,g)=>sum+g.money,0))+' lifetime revenue'))
   const list=box('releases')
-  career.games.forEach((game,i)=>{
+  const size=compact.matches||shortDesk.matches?1:2
+  const end=career.games.length-pageIndex(Math.ceil(career.games.length/size))*size
+  for(let i=end-1;i>=Math.max(0,end-size);i--){
+    const game=career.games[i]
     const b=game.build
     const preview=node('canvas','cartridge')
     preview.width=320;preview.height=200
@@ -316,14 +371,14 @@ function libraryDesk(main){
       career.sequel=i+1
       restart()
     }))
-    list.prepend(box('record',preview,details,review,actions))
-  })
+    list.append(box('record',preview,details,review,actions))
+  }
   main.append(list)
 }
 function playFromLibrary(build){
   showing=true
   $('studio').hidden=true
-  const leave=()=>{showing=false;$('studio').hidden=false;updateAudio();render()}
+  const leave=()=>{showing=false;$('studio').hidden=false;updateAudio()}
   playArcade($('arcade'),build,false,kit,audio,leave,leave)
 }
 function renderPayout(){

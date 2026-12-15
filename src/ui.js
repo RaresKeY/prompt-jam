@@ -46,15 +46,6 @@ function drawLogo(){
     kit.draw(pen,'sparkle',u,v,w)
   }
 }
-function resizeRoom(){
-  const area=$('room').getBoundingClientRect()
-  const w=Math.max(area.width,area.height*2.15)
-  const h=Math.min(w/2.25,area.height*1.20)
-  $('scene').style.width=w+'px'
-  $('scene').style.height=Math.max(h,area.height*1.07,w/3.15)+'px'
-}
-new ResizeObserver(resizeRoom).observe($('room'))
-resizeRoom()
 drawLogo()
 bindFullscreen($('fullscreen'),kit)
 $('trophy').append(icon('cup'))
@@ -104,6 +95,7 @@ $('eraseCareer').onclick=()=>{
   $('careerConfirm').close()
   $('guide').close()
   career=makeCareer()
+  deskPages.clear()
   study='Themes';marketKind='platform'
   restart()
   $('idea').value=''

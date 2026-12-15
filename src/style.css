@@ -26,7 +26,7 @@ canvas{image-rendering:pixelated;display:block}
 }
 #studio:before{content:"";position:absolute;inset:50% 0 0;z-index:-3;
   background:repeating-linear-gradient(0deg,#61305033 0 3px,transparent 3px 23px,#170e2820 23px 26px,transparent 26px 49px)}
-#room{width:100%;flex:1;position:relative;z-index:-1;pointer-events:none}
+#room{width:100%;position:absolute;top:0;left:0;height:var(--room-height);z-index:-1;pointer-events:none}
 #scene{position:absolute;left:50%;transform:translateX(-50%);width:100%;height:100%;bottom:-7%;isolation:isolate}
 #art{display:block;width:100%;height:100%;user-select:none}
 #scene:after{content:"";position:absolute;left:0;top:97%;width:100%;height:75%;background:linear-gradient(to bottom,#4b2038 0 2%,#692e45 2% 5%,#44203b 5% 7%,#261633 7% 9%,#1d122f 9%,#170e2b 82%);}

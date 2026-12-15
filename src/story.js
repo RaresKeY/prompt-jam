@@ -84,7 +84,7 @@ function commit(changes){
   render()
 }
 function goBack(){
-  if(inspecting){inspecting=false;render();return}
+  if(inspecting){$('office').click();return}
   if(!planning&&state.day===1){restart();return}
   if(!historyStack.length||state.cup?.rounds.length||state.cup?.practice)return
   state=historyStack.pop()
@@ -93,7 +93,7 @@ function goBack(){
   render()
 }
 function restart(){
-  planning=true;inspecting=false;tab='Jams';notice=''
+  planning=true;inspecting=false;tab='Jams';notice='';officeDraft=''
   state=initial();historyStack=[]
   remember();render()
 }
@@ -179,15 +179,21 @@ function preview(build){
   $('screen').hidden=build.day===1||build.day===8
   $('blink').hidden=!$('screen').hidden
   draft=$('screen').hidden?null:cartridge($('screen'),build,false,kit,audio)
-  if(draft)draft.paint(true,performance.now()/1000)
+  refreshPreview()
 }
-let lastPreview=0
-function animate(now){
-  if(draft&&!showing&&now-lastPreview>50&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    draft.paint(true,now/1000);lastPreview=now
-  }
-  requestAnimationFrame(animate)
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+let previewTimer
+function refreshPreview(){
+  clearTimeout(previewTimer)
+  if(!draft||showing||document.hidden||document.querySelector('dialog[open]'))return
+  if(state.day===8&&!$('demo').offsetWidth)return
+  draft.paint(true,performance.now()/1000)
+  if(!reduceMotion.matches)previewTimer=setTimeout(refreshPreview,60)
 }
+new ResizeObserver(()=>{if(state.day===8)refreshPreview()}).observe($('demo'))
+reduceMotion.addEventListener('change',refreshPreview)
+document.addEventListener('visibilitychange',refreshPreview)
+document.addEventListener('close',refreshPreview,true)
 function announce(message){
   $('response').textContent=message
   $('response').hidden=false
@@ -247,8 +253,11 @@ function render(){
   $('jam').hidden=!competition
   $('date').hidden=competition||hub
   $('dialog').hidden=competition||hub
-  if(hub){
+  if(hub||competition){
     draft=null
+    clearTimeout(previewTimer)
+  }
+  if(hub){
     $('deskBody').scrollTop=0
     $('back').hidden=true
     $('screen').hidden=true
@@ -399,6 +408,10 @@ $('gameFile').onchange=async e=>{
 globalThis.addEventListener('keydown',e=>{
   if(showing||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
   if(planning||inspecting){
+    if(!$('pager').hidden&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){
+      e.preventDefault()
+      $(e.key==='ArrowRight'?'nextPage':'prevPage').click()
+    }
     if(e.key==='Escape'&&inspecting)goBack()
     if(e.key.toLowerCase()==='m')$('sound').click()
     if(e.key==='?')$('help').click()
@@ -406,6 +419,10 @@ globalThis.addEventListener('keydown',e=>{
   }
   if(e.target===$('idea')){
     if(e.key==='Escape')e.target.blur()
+    return
+  }
+  if(state.day===8&&$('rankToggle').offsetWidth&&$('rankToggle').getAttribute('aria-expanded')==='true'){
+    if(e.key==='Escape')$('rankToggle').click()
     return
   }
   if(state.day===8&&/^[123]$/.test(e.key)){
@@ -442,7 +459,6 @@ function startStudio(){
     }
   }catch{ /* Local storage is optional. */ }
   render()
-  requestAnimationFrame(animate)
 }
 const pageURL=new URL(location.href)
 const release=readGameURL(pageURL)

@@ -47,6 +47,11 @@
       <div id="bulletin" role="status" hidden></div>
       <div id="workspace"></div>
     </div>
+    <nav id="pager" aria-label="Page navigation" hidden>
+      <button class="frame" id="prevPage">Previous</button>
+      <span id="pageCount" aria-live="polite"></span>
+      <button class="frame" id="nextPage">Next</button>
+    </nav>
   </section>
   <section class="frame" id="dialog" aria-label="Game jam">
     <div class="nameplate frame" id="nameplate"><span id="byte"></span>Byte</div>
@@ -61,6 +66,7 @@
   </section>
   <section id="jam" hidden aria-label="Sunset Jam">
     <div id="cupBanner"><span id="trophy"></span><h2 id="jamName">Sunset Jam</h2><span id="stage"></span></div>
+    <button class="frame" id="rankToggle" aria-controls="boardPanel" aria-expanded="false"></button>
     <div id="cupGrid">
       <section id="boardPanel" class="frame pane">
         <h3>Fan rankings <span id="fanIcon"></span></h3>

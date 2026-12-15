@@ -182,6 +182,7 @@ function settle(){
   const game=rateRelease(state)
   const before=career.fame
   career.games.push(game)
+  deskPages.delete('Library')
   career.money+=game.money
   career.fame+=game.fame
   game.unlocks=[...circuits.map(x=>[x.name,x.fame]),...contracts].filter(([,gate])=>before<gate&&career.fame>=gate).map(([name])=>name)

@@ -1,5 +1,5 @@
 const prefix='prompt-jam:'+self.registration.scope+':'
-const cacheName=prefix+'22cc109f44605f0d'
+const cacheName=prefix+'4ae470a1ea309654'
 const files=["index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png", "maskable-512.png"]
 const url=path=>new URL(path,self.registration.scope).href
 const home=url('index.html')

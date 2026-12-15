@@ -18,7 +18,7 @@
 .tab{padding:.68em .2em;gap:.62em;font-size:1.02em;color:#d9ceff;--base:#392e59;--bevel:#584577;--low:#2b2047;--rim:#65568b;font-weight:bold}
 .tab canvas{width:1.35em}
 .tab[aria-pressed=true]{color:#362041;--base:#ffd364;--rim:#fff599;--bevel:#ffe88b;--low:#e19753}
-#deskBody{padding:.95em 1.3em 1.12em;max-height:calc(65dvh - 4em);overflow:auto;overscroll-behavior:contain;scrollbar-color:#8269b5 #180f30}
+#deskBody{padding:.95em 1.3em 1.12em;overflow:auto;overscroll-behavior:contain;scrollbar-color:#8269b5 #180f30}
 #deskHead,.line,.selector,.libraryActions{display:flex;align-items:center;justify-content:space-between;gap:.65em;flex-wrap:wrap}
 #deskHead{margin-bottom:.8em}
 #deskHead h2,#workspace h3{font-size:1.24em;color:var(--white);margin:0}
@@ -82,7 +82,7 @@ button:disabled{cursor:default}
 @media(max-width:800px){
   .trends,.offers,.releases{grid-template-columns:1fr}
   #desk{width:95%;font-size:17px}
-  #deskBody{padding:.85em;max-height:calc(69dvh - 4.7em)}
+  #deskBody{padding:.85em;}
   .tab{font-size:.88em;gap:.36em}
   #wallet{padding:0 .6em;gap:.65em}
   #office{padding:0 .6em}
@@ -95,7 +95,7 @@ button:disabled{cursor:default}
   #office{font-size:14px;padding:0 .55em}
   #wallet{font-size:14px;position:absolute;right:0;top:calc(100% + 6px);height:34px}
   #desk{width:96%;font-size:16px}
-  #deskBody{padding:12px;max-height:calc(66dvh - 66px)}
+  #deskBody{padding:12px;}
   #deskHead{gap:4px}
   #deskHead h2{font-size:17px}
   #deskHead .meta{font-size:13px}
@@ -131,14 +131,13 @@ button:disabled{cursor:default}
 }
 @media(max-height:540px) and (orientation:landscape){
   #desk{width:96%;font-size:16px}
-  #deskBody{max-height:calc(100dvh - 133px)}
   .tab{padding:.46em}
   #options{min-height:30px;font-size:14px}
 }
 #scene{top:50%;bottom:auto;transform:translate(-50%,-49%)}
 .atDesk #room{width:100%}
 @media(min-aspect-ratio: 9/5) and (max-height:540px){
-  #studio.atDesk #scene{transform:translate(-50%,-45%);filter:brightness(.63)}
+  #studio.atDesk #scene{filter:brightness(.63)}
 }
 @media(max-width:610px){
   #desk[data-tab=Lab] .selector{gap:2px}
@@ -146,9 +145,6 @@ button:disabled{cursor:default}
 }
 @media(max-width:374px){
   #desk[data-tab=Lab] .chip{flex:1}
-}
-@media(min-width:1000px){
-  #deskBody{max-height:calc(67dvh - 4em)}
 }
 @media(max-width:700px) and (max-height:650px){
   #wallet{height:30px;font-size:13px;top:calc(100% + 1px)}
@@ -158,7 +154,6 @@ button:disabled{cursor:default}
 @media(max-height:500px) and (orientation:landscape){
   #studio.atDesk header{top:5px}
   #studio.atDesk #wallet{position:static}
-  #studio.atDesk #deskBody{max-height:calc(100dvh - 121px)}
 }
 #guide #resetCareer{display:block;color:#ffadc4;text-decoration:underline;text-underline-offset:.2em;margin:.6em auto 0}
 #careerConfirm{width:min(94vw,480px)}
@@ -166,3 +161,142 @@ button:disabled{cursor:default}
 #careerConfirm #eraseCareer{--base:#802948;--rim:#ff9eb2;--low:#531d39;--bevel:#a84161}
 #careerConfirm #eraseCareer:is(:hover,:focus-visible){--rim:white;--base:#a43453}
 #resetTitle,#resetError{color:#ffadc4}
+
+/* Menu content must never change the camera. */
+#studio{--room-height:40svh;--room-width:max(100vw,calc(var(--room-height)*2.15))}
+#scene{
+  width:var(--room-width);
+  height:max(calc(var(--room-height)*1.07),calc(var(--room-width)/3.15),min(calc(var(--room-width)/2.25),calc(var(--room-height)*1.2)));
+}
+#dialog{margin-block:auto;max-width:96vw}
+#studio:not(.competition):not(.atDesk){overflow-y:auto}
+#studio:not(.competition) #dialog{flex:none}
+#studio.atDesk header{top:max(env(safe-area-inset-top),12px)}
+.advice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:.35em}
+.advice .coach{grid-column:1/-1}
+#desk .record{gap:.52em;padding:.6em}
+#desk .record canvas{max-height:10svh;object-fit:contain}
+#desk .trend{padding:.49em .6em}
+#studio:not(.competition):not(.atDesk){padding-top:var(--room-height)}
+#desk{margin-top:var(--room-height);flex:1;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:start}
+#deskBody{flex:1;min-height:0;overflow-x:hidden;overflow-anchor:none;scrollbar-width:thin;padding:.75em 1em}
+#tabs,#pager{flex:none}
+#deskHead{margin-bottom:.55em}
+#workspace{gap:.52em;grid-template-columns:minmax(0,1fr)}
+#workspace .offer,#workspace .trend{padding:.62em}
+#pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:.3em .6em;background:#1a1533;gap:.45em}
+#pager button{font-size:.92em;min-height:42px;width:min(100%,9em);color:var(--mint)}
+#pager button:disabled{opacity:.42}
+#nextPage{justify-self:end}
+#pageCount{color:var(--gold);font-size:.9em}
+#workspace .coach,#workspace .loadout{padding:.48em .7em}
+#rankToggle{display:none}
+@media(max-width:800px){
+  #studio{--room-height:36svh}
+  #deskBody{padding:10px}
+  #desk .chip{font-size:14px;padding:.42em}
+  #workspace .details{gap:.18em}
+}
+@media(max-width:760px) and (orientation:portrait){
+  #rankToggle{display:flex;width:100%;margin-bottom:4px;min-height:46px;color:var(--mint);font-size:16px;padding:8px;gap:8px}
+  #rankToggle[aria-expanded=false] + #cupGrid #boardPanel,
+  #rankToggle[aria-expanded=true] + #cupGrid #release{display:none}
+  #gameCard{min-height:75px}
+}
+@media(max-width:610px){
+  #studio{--room-height:37svh}
+  #desk[data-tab=Market] .chip{font-size:13px;flex:auto;padding:.45em .35em}
+  #desk .selector{gap:3px}
+  #desk .eventCard{padding:8px}
+  #desk .panorama{height:56px}
+  #desk .jamList:has(:nth-child(4)) .panorama{height:48px}
+}
+@media(max-height:650px) and (orientation:portrait){
+  #studio{--room-height:31svh}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #studio{--room-height:23svh}
+  #deskBody{padding:.5em .8em}
+  #desk .eventCard{grid-template-columns:1fr auto;gap:.35em}
+  #desk .eventCopy{text-align:left;font-size:.88em}
+  #desk .join{font-size:.78em;padding:.5em}
+  #desk .panorama{height:40px}
+  #desk .tab{flex-direction:row}
+  #desk .offers,#desk .trends{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #desk .offer,#desk .trend{font-size:.91em;gap:.4em}
+}
+@media(min-width:1000px){
+  #studio.competition{padding-top:max(72px,9dvh,env(safe-area-inset-top))}
+  #cupBanner{margin-bottom:.55em}
+  #cupBanner h2{font-size:1.55em}
+  .competition .pane{gap:.57em;padding:.92em}
+}
+@media(max-width:760px) and (orientation:portrait){
+  #studio.competition{padding-top:max(calc(env(safe-area-inset-top) + 60px),calc(var(--room-height) - 48px))}
+  .competition #room{filter:none}
+  .competition #room:after{top:72%;bottom:-22%;background:linear-gradient(transparent,#18102e 72%)}
+  #cupBanner{padding:.36em;background:#211a3ced;margin-bottom:4px}
+  .competition #pet{visibility:visible}
+  #release{gap:6px;padding:12px}
+  .strategy{min-height:51px}
+  #stageTitle{font-size:16px}
+}
+@media(max-height:700px) and (orientation:portrait){
+  #deskBody{padding:7px}
+  #desk .tab{padding:4px 2px}
+  #desk .eventCard{padding:6px}
+  #desk .panorama{height:46px}
+  #desk .offer,#desk .trend{gap:6px;padding:8px;grid-template-columns:1fr auto}
+  #desk :is(.offer,.trend)>canvas{display:none}
+  #desk .coach,#desk .loadout{font-size:13px}
+  #desk .chip{min-height:36px}
+  #desk .selector{gap:1px}
+  #desk .record{font-size:14px}
+  #desk .details small{font-size:13px}
+  #studio.competition{padding-top:max(calc(env(safe-area-inset-top) + 55px),calc(var(--room-height) - 70px))}
+  #release .strategy{min-height:44px;padding:6px 9px}
+  #release #gameCard{min-height:60px}
+  #gameCard #demo{max-height:54px;object-fit:cover}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #desk .releases{grid-template-columns:1fr}
+  #desk .record{grid-template-columns:14% 1fr auto;gap:.45em;font-size:15px}
+  #desk .record canvas{grid-row:span 2;max-height:65px}
+  #desk .review{grid-column:2}
+  #desk .libraryActions{grid-column:3;grid-row:1/3}
+  #workspace .trend{padding:.4em}
+  #studio.atDesk{padding-bottom:6px}
+  #deskBody{padding:.3em .6em}
+  #deskHead{margin-bottom:.3em}
+  #desk .coach,#desk .loadout{padding:.25em .6em}
+  #desk .chip{padding:.3em .5em;min-height:36px}
+}
+@media(max-width:365px) and (orientation:portrait){
+  #gameCard{grid-template-columns:1fr auto}
+  #gameCard #demo{display:none}
+  #release{font-size:16px;padding:9px}
+  #release .strategy{grid-template-columns:1fr auto}
+  #release .strategy>canvas{display:none}
+  #release .strategy small{font-size:14px}
+  #deskBody #workspace{gap:2px}
+  #workspace .trend,#workspace .offer{padding:5px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #studio.competition{padding-top:calc(50px + env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .competition #jam{max-width:1180px;width:95%;font-size:16px}
+  #cupBanner{margin-bottom:6px}
+  #cupBanner h2{font-size:18px}
+  #trophy canvas{width:22px}
+  .competition #cupGrid{grid-template-columns:1fr 1.16fr;gap:10px}
+  .competition .pane{padding:9px;gap:5px}
+  #boardPanel{height:0;min-height:100%;overflow:auto;scrollbar-width:thin}
+  #standings{gap:4px}
+  #standings li{padding:4px 8px}
+  #gameCard{grid-template-columns:17% 1fr auto}
+  #gameCard #demo{max-height:46px;object-fit:cover}
+  #version,#aim{display:inline-block;font-size:13px;margin-right:6px}
+  #strategies{gap:4px}
+  #release .strategy{min-height:44px;padding:4px 8px}
+  .strategy small{font-size:14px;line-height:1.1;margin:0}
+  #proceed{min-height:42px}
+}
