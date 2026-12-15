@@ -56,6 +56,10 @@ function resizeRoom(){
 new ResizeObserver(resizeRoom).observe($('room'))
 resizeRoom()
 drawLogo()
+bindFullscreen($('fullscreen'),kit)
+setupApp()
+$('trophy').append(icon('cup'))
+$('fanIcon').append(icon('heart'))
 for(const [id,sprite] of Object.entries({byte:'face',calendar:'calendar',help:'help',back:'prev',arrow:'arrow',terminal:'terminal'})){
   $(id).append(icon(sprite))
 }

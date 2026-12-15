@@ -3,6 +3,9 @@ function cartridge(canvas, build, trial, kit, audio) {
   ctx.imageSmoothingEnabled=false
   const {kind, hero, zone, item, perks, layout=0}=build
   const perk=id=>perks.includes(id)
+  const patch=id=>build.updates?.includes(id)
+  const turbo=patch('turbo')?1.25:1
+  const growTime=(perk('speed')?1.2:3.3)*(patch('turbo')?.7:1)
   const farm=kind==='farm', sky=kind==='racer'
   const color={
     day:['#478de6','#affbff','#fff3b1','#fffafa','#9ad7d9','#53bcb9','#378c94','#c1ef57','#67b64c','#346342','#aa624a','#763e42'],
@@ -12,8 +15,8 @@ function cartridge(canvas, build, trial, kit, audio) {
     ice:['#335fcc','#d6ffff','#e8fafa','#fff','#b7ddf0','#7ca8df','#4c63a7','#fff','#a0e3ff','#548cd2','#6e7abe','#444f9c']
   }[zone]
   const [high,low,light,cloud,far,mid,near,grass,leaf,edge,dirt,shadow]=color
-  const W=320,H=200, target=trial?6:12
-  const duration=(trial?20:30)+(perk('clock')?8:0)
+  const W=320,H=200, target=trial?6:(build.goal||12)
+  const duration=(trial?20:30)+(perk('clock')?8:0)+(patch('time')?6:0)
   const rect=(x,y,w,h,c)=>{
     ctx.fillStyle=c
     ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h))
@@ -114,6 +117,7 @@ function cartridge(canvas, build, trial, kit, audio) {
     }
   }
   let time=0,score=0,n=0,hits=0,selected=4,invincible=0,shield=perk('shield')
+  let lastCatch=-10,extraTime=0
   const sparks=[], keys=new Set()
   const player={x:156,y:171,vy:0,flip:false,air:0}
   const layouts=[
@@ -131,8 +135,15 @@ function cartridge(canvas, build, trial, kit, audio) {
     for(let j=0;j<size;j++)sparks.push({x,y,vx:Math.cos(j*2.7)*44,vy:-30+Math.sin(j*2.7)*37,dur:.45,c})
   }
   function award(x,y){
-    score+=gold()?2:1;n++
-    burst(x,y,'#fff96b')
+    let points=gold()?2:1
+    n++
+    if(patch('rush')&&n%4===0)points+=2
+    if(patch('lucky')&&n<=5)points++
+    if(patch('streak')&&time-lastCatch<=2)points++
+    if(patch('overtime')&&n%3===0)extraTime=Math.min(8,extraTime+1)
+    lastCatch=time
+    score+=points
+    burst(x,y,points>1?'#6affe1':'#fff96b',points>1?17:10)
     audio.play('collect')
   }
   function plant(i){
@@ -142,7 +153,7 @@ function cartridge(canvas, build, trial, kit, audio) {
     switch(c.stage){
       case 0:
         c.stage=perk('rain')?2:1
-        c.wait=perk('speed')?1.2:3.3
+        c.wait=growTime
         audio.play('plant');burst(c.x,c.y,'#aafa39',5)
         break
       case 1:c.stage=2;audio.play('water');burst(c.x,c.y,'#88faff');break
@@ -183,7 +194,7 @@ function cartridge(canvas, build, trial, kit, audio) {
     if(farm){
       for(const c of cells)if(c.stage===2&&(c.wait-=dt)<=0){c.stage=3;burst(c.x,c.y,'#ffe461',4)}
     }else if(sky){
-      player.y=Math.min(186,Math.max(14,player.y+(keys.has('down')-keys.has('up'))*155*dt))
+      player.y=Math.min(186,Math.max(14,player.y+(keys.has('down')-keys.has('up'))*155*turbo*dt))
       invincible-=dt;spawn-=dt
       if(spawn<=0){
         const index=Math.floor(time/.94)+layout*4
@@ -210,7 +221,7 @@ function cartridge(canvas, build, trial, kit, audio) {
       }
     }else{
       const vx=keys.has('right')-keys.has('left')
-      player.x=Math.max(8,Math.min(312,player.x+vx*115*dt))
+      player.x=Math.max(8,Math.min(312,player.x+vx*115*turbo*dt))
       if(vx)player.flip=vx<0
       const bottom=player.y+9
       player.vy+=291*dt
@@ -262,7 +273,7 @@ function cartridge(canvas, build, trial, kit, audio) {
         if(stage===1)draw('rain',x,y,21)
         if(stage===2){
           rect(x-1,y-2,2,9,'#94ec69');rect(x-7,y-4,6,5,'#c9ff6f');rect(x+1,y-6,6,6,'#82e967')
-          rect(x-12,y+9,24,3,'#4e2837');rect(x-12,y+9,24*(1-wait/(perk('speed')?1.2:3.3)),3,'#9bffec')
+          rect(x-12,y+9,24,3,'#4e2837');rect(x-12,y+9,24*(1-wait/growTime),3,'#9bffec')
         }
         if(stage===3){
           draw(item,x,y-1+Math.sin(t*5+i),29)
@@ -295,7 +306,7 @@ function cartridge(canvas, build, trial, kit, audio) {
     for(const s of sparks)rect(s.x,s.y,s.dur*6,s.dur*6,s.c)
   }
   return {input,tap,paint,step,target,duration,keys,get stats(){
-    return {score,hits,seconds:Math.max(0,Math.ceil(duration-time-1e-8)),bonus:gold(),target}
+    return {score,hits,seconds:Math.max(0,Math.ceil(duration+extraTime-time-1e-8)),bonus:gold(),target}
   }}
 }
 
@@ -312,6 +323,7 @@ function playArcade(panel,build,trial,kit,audio,onFinish,onExit){
         <h2 id="ttl"></h2>
         <span class="meter" id="score"></span>
         <span class="meter" id="timer"></span>
+        <button id="gameFull" class="frame" aria-label="Fullscreen"></button>
         <button id="sfx" class="frame" aria-label="Toggle audio"></button>
         <button id="pause" class="frame" aria-label="Pause">II</button>
       </div>
@@ -339,6 +351,7 @@ function playArcade(panel,build,trial,kit,audio,onFinish,onExit){
     c.getContext('2d').drawImage(image,0,0)
     get(id).replaceChildren(c)
   }
+  bindFullscreen(get('gameFull'),kit,events.signal)
   mount('sfx',audio.on?'sound':'mute')
   listen(get('sfx'),'click',()=>{audio.mute();mount('sfx',audio.on?'sound':'mute')})
   const mission=farm?
@@ -347,7 +360,8 @@ function playArcade(panel,build,trial,kit,audio,onFinish,onExit){
     'Jump up through platforms and grab the loot. It grows back after 6 seconds!'
   const hint=farm?'Tap plots or use arrows and Space':sky?'Drag to fly or use up / down':'Arrows or A / D to move. Space to jump'
   const perkLabels={jump:'Double jump',speed:'Fast growth',rain:'Auto water',clock:'+8 seconds',shield:'Block first hit',magnet:'Item magnet',gold:'Every third pickup scores double'}
-  const cues=build.perks.map(id=>perkLabels[id]).join('  +  ')
+  const patchLabels={tour:'Twilight tour',rush:'4th pickup +2',time:'+6s',turbo:'Turbo',frost:'Frost festival',lucky:'First 5 +1',streak:'2s combos',tourFinal:'Neon nights',overtime:'Time warp'}
+  const cues=[...build.perks.map(id=>perkLabels[id]),...(build.updates||[]).map(id=>patchLabels[id])].join('  +  ')
   get('tips').textContent=cues
   const buttons=farm?[]:sky?[['up','Up'],['down','Down']]:[['left','Left'],['right','Right'],['space','Jump']]
   if(farm)ctrl.textContent=hint
@@ -370,6 +384,7 @@ function playArcade(panel,build,trial,kit,audio,onFinish,onExit){
     get('mission').textContent=words
     get('hint').textContent=detail
     get('leave').hidden=!own
+    get('leave').textContent=build.cup?'Jam':'Studio'
     get('go').textContent=label
     game.keys.clear()
   }
@@ -378,7 +393,9 @@ function playArcade(panel,build,trial,kit,audio,onFinish,onExit){
     mode='intro'
     game.paint()
     status()
-    cover(title,mission,hint+'. Aim for '+game.target+' points in '+game.duration+'s.',trial?'Test build':'Play!')
+    const round=build.cup?.rounds.length
+    const promo=build.goal&&build.cup.choice>0?' Bonus at '+(build.cup.choice===2?Math.ceil(game.target*1.4):game.target)+' points.':''
+    cover(title,mission,hint+'. Aim for '+game.target+' points in '+game.duration+'s.'+promo,trial?'Test build':build.goal?'Round '+(round+1):'Play!')
   }
   function play(){
     if(mode==='ended'){
@@ -442,7 +459,7 @@ function playArcade(panel,build,trial,kit,audio,onFinish,onExit){
   listen(document,'visibilitychange',()=>{if(document.hidden)pause()})
   listen(globalThis,'blur',pause)
   listen(globalThis,'keydown',e=>{
-    if(e.ctrlKey||e.altKey||e.metaKey)return
+    if(e.ctrlKey||e.altKey||e.metaKey||e.key==='Escape'&&document.fullscreenElement)return
     if(e.key==='Escape'||e.code==='KeyP'){
       if(!e.repeat){if(mode==='play')pause();else if(mode==='paused')play();else if(own){stop();onExit()}}
       return

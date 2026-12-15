@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Prompt Jam",
+  "short_name": "Prompt Jam",
+  "description": "Build an arcade game, release updates and win fans in the Sunset Jam.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#18122c",
+  "theme_color": "#18122c",
+  "categories": ["games"],
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

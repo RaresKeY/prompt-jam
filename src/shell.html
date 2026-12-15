@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18122c">
 <title>Prompt Jam</title>
-<meta name="description" content="Make and play a tiny arcade game with Byte, a simulated AI teammate. Remix your creation and save it to play offline.">
+<meta name="description" content="Make and play a tiny arcade game with Byte, a simulated AI teammate. Release updates and win fans across four rounds of the Sunset Jam.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23251e43'/%3E%3Cpath fill='%2368ffce' d='M4 4h2v4H4zM10 4h2v4h-2zM5 10h6v1h-1v1H6v-1H5z'/%3E%3C/svg%3E">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>STYLES</style>
 </head>
 <body>
@@ -26,6 +29,7 @@
     <div id="hud">
       <button class="frame square" id="back" aria-label="Go back one day" title="Previous day" hidden></button>
       <div class="frame" id="date"><span id="calendar"></span>Day <span id="day">1</span><span class="max-day">/ 7</span></div>
+      <button class="frame square" id="fullscreen" aria-label="Enter fullscreen"></button>
       <button class="frame square" id="sound" title="Sound" aria-label="Sound"></button>
       <button class="frame square" id="help" title="How to play" aria-label="How to play"></button>
     </div>
@@ -40,14 +44,40 @@
     </form>
     <div id="response" role="status" hidden></div>
   </section>
+  <section id="jam" hidden aria-label="Sunset Jam">
+    <div id="cupBanner"><span id="trophy"></span><h2>Sunset Jam</h2><span id="stage"></span></div>
+    <div id="cupGrid">
+      <section id="boardPanel" class="frame pane">
+        <h3>Fan rankings <span id="fanIcon"></span></h3>
+        <ol id="standings"></ol>
+        <div id="report" aria-live="polite"></div>
+      </section>
+      <section id="release" class="frame pane">
+        <div id="gameCard">
+          <canvas width="320" height="200" id="demo"></canvas>
+          <div><h3 id="entryTitle"></h3><div id="version"></div><div id="aim"></div></div>
+          <button class="frame" id="keep" aria-label="Save released version" title="Save released version"></button>
+        </div>
+        <h3 id="stageTitle"></h3>
+        <div id="strategies"></div>
+        <button id="proceed" class="frame gold"></button>
+        <div id="jamFeedback" role="status" hidden></div>
+      </section>
+    </div>
+  </section>
 </main>
 <dialog id="guide" class="modal">
   <div class="frame sheet">
     <h2>How to play</h2>
-    <p>You and Byte have <em>7 days</em> to make a tiny game. Each choice takes one day. Take as long as you like to decide.</p>
-    <p>Pick a card with a tap or keys <strong>1, 2, 3</strong>. You can also type a prompt. Try “A bunny collecting hearts in a moonlit city” or “A robot racing through space”.</p>
-    <p>Byte is a simulated AI. It matches words to built-in heroes, worlds and mechanics. Your prompts stay on this device.</p>
-    <p>Playtest on day 5, upgrade on day 6, then launch on day 7. Reach the target to earn the top medal. You can save the finished game as a separate file.</p>
+    <p>Build your game in <em>7 days</em>. Pick a card or press <strong>1, 2, 3</strong>. Byte is a simulated AI. Try “A bunny collecting hearts in a neon city”.</p>
+    <p>Playtest on day 5 and enter the <em>Sunset Jam</em> on day 7. Compete against four simulated rivals. Win by earning the most fans over four rounds. Ties share the rank.</p>
+    <p>Each demo earns 20 fans plus up to 96 for your score. Keep your promotion promise for more. Fan requests earn an extra 20. Updates last all jam.</p>
+    <p>Press <strong>F</strong> for fullscreen where supported, <strong>P</strong> to pause and <strong>M</strong> for studio sound.</p>
+    <section id="installBox">
+      <div><em>Install Prompt Jam</em> <strong id="offline"></strong></div>
+      <p id="installNote">Choose Install or Add to Home Screen in your browser menu. On iPhone, use Share in Safari.</p>
+      <button class="frame tile" id="install" hidden>Install app</button>
+    </section>
     <div class="row"><button id="reset" class="frame tile">Restart jam</button><button id="close" class="frame gold">Got it!</button></div>
   </div>
 </dialog>
@@ -55,8 +85,10 @@
 <script>
 'use strict'
 /*sprites*/
+/*app*/
 /*arcade*/
 /*ui*/
+/*cup*/
 /*story*/
 </script>
 </body>

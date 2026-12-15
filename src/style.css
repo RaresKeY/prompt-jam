@@ -210,11 +210,9 @@ button.gold:hover,button.gold:focus-visible{--base:#ffe578;--bevel:#ffec96;--rim
   .brief{font-size:16px;padding:13px;gap:6px}
   .brief button{min-height:36px}
 }
-#finished{color:var(--mint);font-size:1.28em;font-weight:700;margin-bottom:8px;overflow-wrap:anywhere}
 .summary{display:flex;justify-content:space-between;font-size:clamp(17px,calc(1.48 * var(--sz)),28px);width:100%;margin:12px auto;}
 .summary span{display:flex;align-items:center;gap:12px}
 .summary canvas{width:calc(3.2 * var(--sz))}
-#dialog[data-day="5"] .tile:first-child{--rim:var(--mint)}
 @media(max-width:700px){
   .summary{display:grid;grid-template-columns:1fr 1fr;gap:14px 6px;font-size:16px}
   .summary span{gap:6px}
@@ -222,8 +220,6 @@ button.gold:hover,button.gold:focus-visible{--base:#ffe578;--bevel:#ffec96;--rim
 
 #dialog[data-day="5"] .tile:first-child{--base:#395567;--low:#273857;--bevel:#4f7b84}
 #dialog[data-day="5"] .tile:first-child:hover{--base:#427288!important}
-#dialog[data-day="8"] #story{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#finished{width:100%;line-height:1.05;margin-bottom:0}
 #confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #confetti i{position:absolute;width:calc(2 * var(--p));height:calc(4 * var(--p));top:-30px;animation:confetti 2.8s linear both}
 @keyframes confetti{to{transform:translate(5vw,110dvh) rotate(540deg)}}

@@ -66,7 +66,7 @@ function commit(changes){
   render()
 }
 function goBack(){
-  if(!historyStack.length)return
+  if(!historyStack.length||state.cup?.rounds.length)return
   state=historyStack.pop()
   audio.play('tap')
   remember()
@@ -101,16 +101,22 @@ function launch(trial){
   showing=true
   $('studio').hidden=true
   document.activeElement?.blur()
-  playArcade($('arcade'),state,trial,kit,audio,(result)=>{
+  const playingRound=state.day===8&&state.cup.rounds.length<stages.length
+  const build=playingRound?{...state,goal:roundGoal(state,state.cup.rounds.length)}:state
+  playArcade($('arcade'),build,trial,kit,audio,(result)=>{
     showing=false
     $('studio').hidden=false
-    const changes=trial?{test:result}:{final:result,best:Math.max(state.best,result.score)}
-    if(state.day===8){
-      state={...state,...changes};remember();render()
-    }else commit(changes)
-    if(!trial)celebrate()
+    updateAudio()
+    if(trial)commit({test:result})
+    else{
+      state=playingRound?completeRound(state,result):{...state,best:Math.max(state.best,result.score)}
+      remember()
+      render()
+      if(playingRound)celebrate()
+    }
   },()=>{
     showing=false;$('studio').hidden=false
+    updateAudio()
     render()
   })
 }
@@ -163,7 +169,8 @@ function submit(e){
   if(day===7){
     state.title=text||makeName(state)
     remember()
-    launch(false)
+    commit({cup:enterCup(state),updates:[]})
+    audio.play('happy')
     return
   }
   const prompts={
@@ -192,14 +199,22 @@ function submit(e){
 }
 $('prompt').onsubmit=submit
 function render(){
-  const {day,kind,hero,zone,item,perks,test,final}=state
+  const {day,kind,hero,zone,item,perks,test}=state
   document.activeElement?.blur()
-  $('day').textContent=Math.min(day,7)
+  const competition=day===8
+  $('studio').classList.toggle('competition',competition)
+  $('jam').hidden=!competition
+  $('date').hidden=competition
+  $('dialog').hidden=competition
+  if(competition){
+    renderCup()
+    $('studio').scrollTop=0
+    return
+  }
+  $('day').textContent=day
   $('back').hidden=day===1
   $('response').hidden=true
-  $('actions').hidden=day===7
-  $('prompt').hidden=day===8
-  $('sendText').textContent=day===7?'Launch':day===5?'Edit':'Send'
+  $('sendText').textContent=day===7?'Enter jam':day===5?'Edit':'Send'
   const input=$('idea')
   input.maxLength=day===7?24:96
   input.value=day===7?state.title:''
@@ -208,7 +223,7 @@ function render(){
   let dialogue='',hint=''
   const genre=nameOf(kind)
   if(day===1){
-    dialogue="Hey! I'm your <strong>AI teammate</strong>. What game should we build in <em>7 days</em>?"
+    dialogue="I'm your <strong>AI teammate</strong>! What should we build for the jam in <em>7 days</em>?"
     hint='Or type your own game idea...'
     options(['platform','racer','farm'],'kind')
   }else if(day===2){
@@ -242,7 +257,7 @@ function render(){
     hint='Bonus Loot doubles every third pickup.'
     options(prioritise(test.score>=test.target?'gold':test.hits&&upgrades.includes('shield')?'shield':upgrades[0],upgrades),'wish')
   }else if(day===7){
-    dialogue='It’s <em>launch day!</em> Name your game, then try for <strong>12 points</strong> in the final run.'
+    dialogue='Name your game and enter the <em>Sunset Jam</em>! Win fans over <strong>4 rounds</strong>.'
     hint='Name your game...'
     const summary=document.createElement('div')
     summary.className='summary'
@@ -251,24 +266,13 @@ function render(){
       cell.append(icon(catalog[id][0]),nameOf(id))
       summary.append(cell)
     }
-    $('actions').hidden=false
     $('actions').replaceChildren(summary)
-  }else{
-    const medal=final.score>=final.target?'Gold':final.score>=final.target*.6?'Silver':'Bronze'
-    dialogue='<em>'+medal+' medal!</em> <span>Score <strong>'+final.score+' / '+final.target+'</strong></span> <span>Best <strong>'+state.best+'</strong></span>'
-    choices([['play','Play again',()=>launch(false)],['gem','Save game',saveGame],['star','New jam',restart]])
   }
   const shortHints=['','Or type your idea...','Or type a hero...','Or type a world...','Or type a power...','Try “add hearts”','Or type an upgrade...']
   const resizeHint=()=>{input.placeholder=innerWidth<560?shortHints[day]||hint:hint}
   resizeHint()
   globalThis.onresize=resizeHint
   $('story').innerHTML=dialogue
-  if(day===8){
-    const title=document.createElement('div')
-    title.id='finished'
-    title.textContent=state.title
-    $('story').prepend(title)
-  }
   preview(state)
 }
 function celebrate(){
@@ -287,12 +291,14 @@ function celebrate(){
   setTimeout(()=>container.remove(),4200)
 }
 function savedHTML(){
-  const config=JSON.stringify(state).replaceAll('<','\\u003c')
+  const {title,kind,hero,zone,layout,item,perks,updates}=state
+  const config=JSON.stringify({title,kind,hero,zone,layout,item,perks,updates}).replaceAll('<','\\u003c')
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Prompt Jam game</title><style>${document.querySelector('style').textContent}</style>
     <body><main id="arcade"></main><script>
     'use strict'
     ${artKit}
     ${soundKit}
+    ${bindFullscreen}
     ${cartridge}
     ${playArcade}
     const build=${config}
@@ -307,7 +313,8 @@ function saveGame(){
   link.href=url
   link.click()
   setTimeout(()=>URL.revokeObjectURL(url),20000)
-  announce('Open the downloaded HTML file to play your game offline.')
+  $('jamFeedback').hidden=false
+  $('jamFeedback').textContent='v1.'+state.updates.length+' saved. Open the HTML file to play offline.'
   audio.play('happy')
 }
 globalThis.addEventListener('keydown',e=>{
@@ -316,7 +323,16 @@ globalThis.addEventListener('keydown',e=>{
     if(e.key==='Escape')e.target.blur()
     return
   }
-  if(e.key==='Escape')goBack()
+  if(state.day===8&&/^[123]$/.test(e.key)){
+    $('strategies').children[Number(e.key)-1]?.click()
+    return
+  }
+  if(e.key==='Enter'&&state.day===8&&e.target.tagName!=='BUTTON'&&state.cup.rounds.length<stages.length){
+    e.preventDefault()
+    $('proceed').click()
+    return
+  }
+  if(e.key==='Escape'&&!document.fullscreenElement)goBack()
   else if(e.key==='?'||e.key.toLowerCase()==='h')$('help').click()
   else if(e.key.toLowerCase()==='m')$('sound').click()
   else if(/^[123]$/.test(e.key))$('actions').querySelectorAll('button')[Number(e.key)-1]?.click()
@@ -326,6 +342,11 @@ try{
   const saved=JSON.parse(localStorage.getItem(SAVE))
   if(saved&&saved.historyStack.length===saved.state.day-1&&saved.state.day<=8){
     state=saved.state;historyStack=saved.historyStack
+    if(state.day===8&&!state.cup){
+      const previous={...state,cup:enterCup(state),updates:[]}
+      state=completeRound(previous,state.final)
+      remember()
+    }
   }
 }catch{ /* Local storage is optional. */ }
 render()

@@ -65,6 +65,84 @@
     goBack()
     type('8 More Secs')
     assert(state.perks.join()==='shield,clock','Clock prompt')
+    type('Ice Patrol')
+    assert(state.day===8&&!$('jam').hidden&&state.title==='Ice Patrol','Enter competition')
+    assert($('standings').children.length===5&&state.cup.rounds.length===0,'Launch roster')
+    goBack()
+    assert(state.day===7&&$('idea').value==='Ice Patrol','Edit before posting')
+    type('Ice Patrol')
+    const result=(score,target=12)=>({score,target,hits:0})
+    const ratings=[0,1,2].map(choice=>fansFor(state,result(12),choice))
+    assert(ratings.map(row=>row.promo).join()==='15,32,0','Promotion requirements')
+    assert(fansFor(state,result(17),2).promo===50,'Score challenge at threshold')
+    assert(fansFor(state,result(1000),1).demo===116,'Demo fans capped')
+    const strategy=i=>$('strategies').children[i].click()
+    strategy(2)
+    $('proceed').click()
+    assert($('go').textContent==='Round 1'&&$('hint').textContent.includes('17 points'),'Jam target')
+    $('leave').click()
+    assert(state.cup.choice===2&&state.cup.rounds.length===0,'Exit cancels the demo')
+    function runTimedRound(){
+      const original=globalThis.requestAnimationFrame
+      let pending
+      try{
+        globalThis.requestAnimationFrame=cb=>{pending=cb;return 0}
+        $('proceed').click()
+        $('go').click()
+        const start=performance.now()
+        for(let tick=1;tick<=210&&showing;tick++)pending(start+tick*250)
+        assert(!showing&&$('arcade').hidden,'Timed round completion')
+      }finally{globalThis.requestAnimationFrame=original}
+    }
+    runTimedRound()
+    assert(state.cup.rounds.length===1&&state.cup.rounds[0].promo===0,'Missed bonus')
+    goBack()
+    assert(state.day===8,'Published rankings cannot be rewound')
+    assert(completeRound(state,result(5))===state,'One score per release')
+    for(let i=1;i<4;i++){
+      assert($('proceed').textContent==='Release v1.'+i,'Version '+i)
+      const wanted=requestIndex(state.cup,i-1)
+      strategy(wanted)
+      $('proceed').click()
+      assert(state.updates.length===i&&state.updates[i-1]===patches[i-1][wanted][0],'Update persists')
+      const target=roundGoal(state,i)
+      strategy(2)
+      const next=completeRound(state,result(40,target))
+      assert(next.cup.rounds.at(-1).trend===20&&next.cup.rounds.at(-1).promo===50,'Round bonuses')
+      state=next
+      remember()
+      render()
+    }
+    const winner=ladder(state)[0]
+    assert(winner.player&&winner.fans===state.cup.rounds.reduce((sum,row)=>sum+row.gain,0),'Champion and totals')
+    assert(completeRound(state,result(30))===state,'Closed standings')
+    assert(JSON.parse(localStorage.getItem(SAVE)).state.cup.rounds.length===4,'Persistent competition')
+    assert(!savedHTML().includes('"rounds":')&&savedHTML().includes('"updates":'),'Export keeps game rules only')
+    strategy(0)
+    assert($('go').textContent==='Play!','Free play after finals')
+    $('leave').click()
+    strategy(2)
+    assert(state.cup.rounds.length===0&&!state.updates.length&&state.kind==='racer','Rematch')
+    for(const kind of ['platform','racer','farm']){
+      let build={...initial(),kind,updates:[]}
+      for(let i=0;i<3;i++){
+        build=updated(build,[0,1,1][i])
+        play(build).paint()
+        assert(build.layout!==0||i===2,'Level remix '+kind)
+      }
+    }
+    const bonusFarm=play({kind:'farm',perks:['rain'],updates:['rush','lucky','streak']})
+    const plots=[[95,84],[160,84],[225,84],[95,126]]
+    for(const pos of plots)bonusFarm.tap(...pos)
+    step(bonusFarm,3.4)
+    for(const pos of plots)bonusFarm.tap(...pos)
+    assert(bonusFarm.stats.score===13,'Stacked bonuses')
+    const turboFarm=play({kind:'farm',perks:['rain'],updates:['time','turbo','overtime']})
+    assert(turboFarm.duration===36,'Encore')
+    for(const pos of plots)turboFarm.tap(...pos)
+    step(turboFarm,2.4)
+    for(const pos of plots)turboFarm.tap(...pos)
+    assert(turboFarm.stats.score===4&&turboFarm.stats.seconds===35,'Faster growth and overtime')
     const plot=play({kind:'farm',perks:['rain','gold']})
     for(let i=0;i<3;i++)plot.tap(95+i*65,84)
     step(plot,3.4)
