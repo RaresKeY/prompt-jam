@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18122c">
 <title>Prompt Jam</title>
-<meta name="description" content="Make and play a tiny arcade game with Byte, a simulated AI teammate. Remix your creation and save it to play offline.">
+<meta name="description" content="Make and play a tiny arcade game with Byte, a simulated AI teammate. Release updates and win fans across four rounds of the Sunset Jam.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23251e43'/%3E%3Cpath fill='%2368ffce' d='M4 4h2v4H4zM10 4h2v4h-2zM5 10h6v1h-1v1H6v-1H5z'/%3E%3C/svg%3E">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>@font-face{font-family:Jam;src:url(data:font/woff2;base64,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) format("woff2");font-weight:400}
 @font-face{font-family:Jam;src:url(data:font/woff2;base64,d09GMgABAAAAAAcEAAoAAAAAOuAAAAa0AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAgVwK5mjTeAuBOgABNgIkA4JsBCAFgRAHhFsbBDBFpBgkoiiPksj5/5DADRlQn+rL4A1ELiIVyWWI0JoKqw51IuQVZaP2Dn3jqrU8GMMn4vWV300d+xfHke9p8fDP3Ot9SQrAce1YEct/ppBYAxtB5KZIsUM1VTka1avyY5A6Kv6tmvMBdz9h2amSJHw5dD7p4LkxRsVF8A1lnWeUhwKvSECerOMRi8iBhirS8bixjZpDEFEioAPOwgDC/3+X6r+P5o8t4J5Q1CK8NjuUYgEqnaKlguVErQrneDiAGo9VS5r9OepIxuIwjiz9pyZHIZFRTvX23IZZUpICYZEGLfjzVXdSW9ZS1jaOul/Mq/O61fAuiEO2dYkwYv/xO79FmixKniiSedF6hBQTzWqed6Un/o8Cngav1kXM9RIHjxph0c4k/T3dKKzaMLvPPPMtts8Bh9z23pfztrzrP3LC4TffQks1DSlvzTtfKeb/y9/8f/zl89LtAoIinBlzyRSy0TgXN/nZd5qxWZnieIVAcJhEMUESQc1wqDhOUTQNYAGAB2QFoK6PargJqKQA9UaVXq/W6VBR43DRaga9BlWqZFmBpt/KKWBQC/KBzVGrKKNWUp2sSpDLygC5yUSbO8gjgWYZjpNFVkhN8SU+J/TIO8niZwCv47MXkxsUFEJ1erTPIL5GkkiARJiuGW3o0UNBp1OgreM5AcMgsT1IuPosebSCh9yea/7BoFBv0rBNCLmm+0iASqPhJhiMK4x99pkRFCRAgCIy2J7vUyzOhY7nVwKCS0HOUXQFxmR3LsIU2IWbrepxdQJSswtABOIQ3hUQ0lHcBrqzvepNO0PxEZLwjtX9uRSdEcrhTqWy5hjBK0noFAaBl+97ooPZmxmqeCdPOOl0sl8r0OTkx3r/fU5X7vlKpkcivHZj1gCsnBYrMdulDxcqjnpPk0/yI6gPeZ3qg5OT/8WSzjxYz2KHh2ipnVfwgAEmKFqdAT2G6gAetvDW0jDnBsrRVw569QpTwj0y7NIbNBo5L25XAFF+bezRJ2592oX+0Z1ImOkTu3G+bxyJm1PEqMllY67yNMyFaQSRGlL6OKGmNuZxMf2I20BSOBcA6t9CiX/xbzYYoxDFc7i5kbrlIbICLdgSAY03jHgPID0JoVf+s8+fP9+rjt9bfuJ8UdveaXoFUrh8pAwYAtXn7ZGSMxlx1WjjaJlK6ShATuRnz9PbStmcPPzMjgaa/8gOqWXWLkH23VGLm+5YUnK89gyaHcYj0JIlyuz8zWm4McaQAW4YB042LNd3o8jdascc6yDdpjqNP0/P+sNBxPlzB/GCcjNmQnxhTdrwzDfkox+Eqzfml8DIM7CawhovCPcRXuLR3DhvNvyENbh7f6uNl++umVU3Ou1LRli4lOeSdZA90pWsZ1pZfUUo1R258DI9yipO3jZkjSbGRW9vvi/35zNf1rs5vmHJafStR9xwOmHcyvLeaDXzDyDbe71sElkrMrNwHNFvv24AWsoaEAEW5cWfx1LyPoA7mARVTJlXD/TVkqbrJXz+cuGGjOUi2iVzKrjXKfVErj+B2Rk2JaB4Q61WpZtQE4/k+l8H6fVHO5x+yT4fmfnNtor9AuJpRD56sfa5xmzygXWmWZ8TCvPrRgf16iomZluwOany65vGvdvv1bMYek7THxTevTPEeOlC5BBiFZbtx3zUROeFNvbv8XekWUpBFudmDNBcfUXotNsLwxeoZHxpPTDTLVjHCZr+Mej4JpmYDxFqBuLL2uckLA+Pi431ZeHbVF52m1OT2Nf9f2ZomDhUPhXicDIbJbJ4xay8nqb5Mq5+2ycRwd94WGAdpHiOicUDqqaH9XNbb/Xieqi/ev0/PnOb6042mwo/BZP2n/H/kl/JV6SSAw9+LXt5Xcrxo4PH+Rf/9ry4iEWT3AX1UXzqby8SE8SDqMftTDgeu3bzp0ejvTX1o6hHQ1IqjN3YpZZPhGSXGrrr9WLv5e4KnFpgi84vJB6dVmqV8DKU0LdkLbFsdaT43VRkZUL1zr6wZO2ss8TVYvG08I2/bXnwn7HaGxUstdEUm22wwjQrrbazf2WpbXluEyz432kkkUYWRVEcJVEaZVEeFVEZVVEdNVHLuCQrqqYbpmU7rucHYRQnaZYXZVU3bSf6YZzmZd3247zu5/0gGEExnCApmmE5XhAlWVE13TAt2wG8PAqznMW3AKQRg1nO4lcA0ojBLGfxFMst5YeqPUFUSxpZqyMRJYhqSSNrdSSyhAFfOmHxKQBpxGDb4KZdrpKcpa0RtK13EJNWUIa2S0BD3UhjyASrHYjqzMU2nZY8XAsAAAA=) format("woff2");font-weight:700}
 :root{
@@ -219,11 +222,9 @@ button.gold:hover,button.gold:focus-visible{--base:#ffe578;--bevel:#ffec96;--rim
   .brief{font-size:16px;padding:13px;gap:6px}
   .brief button{min-height:36px}
 }
-#finished{color:var(--mint);font-size:1.28em;font-weight:700;margin-bottom:8px;overflow-wrap:anywhere}
 .summary{display:flex;justify-content:space-between;font-size:clamp(17px,calc(1.48 * var(--sz)),28px);width:100%;margin:12px auto;}
 .summary span{display:flex;align-items:center;gap:12px}
 .summary canvas{width:calc(3.2 * var(--sz))}
-#dialog[data-day="5"] .tile:first-child{--rim:var(--mint)}
 @media(max-width:700px){
   .summary{display:grid;grid-template-columns:1fr 1fr;gap:14px 6px;font-size:16px}
   .summary span{gap:6px}
@@ -231,8 +232,6 @@ button.gold:hover,button.gold:focus-visible{--base:#ffe578;--bevel:#ffec96;--rim
 
 #dialog[data-day="5"] .tile:first-child{--base:#395567;--low:#273857;--bevel:#4f7b84}
 #dialog[data-day="5"] .tile:first-child:hover{--base:#427288!important}
-#dialog[data-day="8"] #story{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#finished{width:100%;line-height:1.05;margin-bottom:0}
 #confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #confetti i{position:absolute;width:calc(2 * var(--p));height:calc(4 * var(--p));top:-30px;animation:confetti 2.8s linear both}
 @keyframes confetti{to{transform:translate(5vw,110dvh) rotate(540deg)}}
@@ -271,6 +270,145 @@ button.gold:hover,button.gold:focus-visible{--base:#ffe578;--bevel:#ffec96;--rim
   #prompt{height:42px}
   #nameplate{font-size:17px;padding:4px 10px}
 }
+
+header{top:max(env(safe-area-inset-top),clamp(12px,3.4dvh,50px));z-index:2}
+#hud{padding-right:env(safe-area-inset-right)}
+#installBox{font-size:.87em;text-align:left;background:#18132f;padding:14px 18px;margin:12px 0}
+#installBox p{margin:6px 0;line-height:1.28}
+#offline{display:block;font-size:.92em}
+#install{width:100%;margin-top:12px}
+#guide{max-height:92dvh}
+#guide .sheet{font-size:clamp(17px,2.4vmin,22px)}
+#guide .sheet>p{margin:.75em 0}
+.fullscreen-notice{position:fixed;inset:auto 10% 12%;background:#160f2d;padding:15px;z-index:10;text-align:center;font-size:19px}
+#jam h3{margin:0;line-height:1.2}
+#studio.competition{
+  display:block;overflow:auto;min-height:0;
+  padding:max(76px,10.6dvh,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom));
+}
+.competition #room{position:fixed;inset:0;filter:brightness(.38) saturate(.78)}
+.competition #room:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#29174755,#241334a1 80%,#160d34)}
+.competition #pet{visibility:hidden}
+.competition header{top:max(14px,2.6dvh,env(safe-area-inset-top))}
+#jam{
+  position:relative;max-width:1180px;width:92%;margin:0 auto;
+  font-size:clamp(17px,min(1.71vw,2.8dvh),25px);text-shadow:0 2px #160f2d;
+}
+#cupBanner{display:flex;justify-content:center;align-items:center;gap:.65em;margin:0 auto .78em}
+#cupBanner h2{color:var(--gold);font-size:1.8em;letter-spacing:-.03em;text-shadow:0 .09em #813a59,0 .16em #180d2b}
+#trophy canvas{width:2.55em;filter:drop-shadow(0 3px #20102c)}
+#stage{font-size:1em;color:var(--mint);margin-left:.5em;white-space:nowrap}
+#cupGrid{display:grid;grid-template-columns:1fr 1.16fr;gap:1em}
+.pane{display:flex;align-items:stretch;justify-content:flex-start;flex-direction:column;min-width:0;
+  --base:#251e43;--bevel:#52416f;--low:#4a396e;padding:1.16em;gap:.78em;
+  background-image:linear-gradient(130deg,#65377139,transparent 58%)}
+#boardPanel h3{display:flex;gap:.55em;align-items:center;font-size:1.2em}
+#fanIcon canvas{width:1em}
+#standings{list-style:none;padding:0;display:grid;gap:.4em;margin:0;flex:1;min-width:0}
+#standings li{
+  position:relative;display:grid;grid-template-columns:1.7em 1.45em minmax(0,1fr) auto 2em;
+  align-items:center;gap:.54em;min-width:0;font-size:.91em;
+  padding:.55em .62em;background:#1a1533;line-height:1.2
+}
+#standings li:after{content:'';position:absolute;bottom:0;left:0;height:3px;background:#a483db;width:var(--share)}
+#standings .mine{background:#234651;outline:2px solid #61e7c7}
+#standings .mine:after{background:var(--mint)}
+#standings .mine .studioName{color:var(--mint)}
+#standings b{font-weight:400;color:#d4beff}
+#standings canvas{width:100%}
+#standings small{color:#ac9ecc}
+#standings strong{color:var(--gold);text-align:right}
+.studioName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#report{font-size:.88em;line-height:1.33;border-top:2px dashed #514476;padding-top:.82em}
+#report div{margin-top:.35em;color:#d7ccef}
+#gameCard{display:grid;grid-template-columns:31% minmax(0,1fr) auto;align-items:center;gap:.85em}
+#demo{width:100%;box-shadow:0 0 0 .14em #110c24,0 .18em #635084}
+#entryTitle{color:var(--mint);overflow-wrap:anywhere;line-height:1.12}
+#version,#aim{font-size:.82em;line-height:1.18;margin-top:.4em;color:#dfcfee}
+#aim{color:var(--gold)}
+#stageTitle{font-size:1em;margin-top:.1em!important}
+#strategies{display:flex;flex-direction:column;gap:.36em;flex:1}
+.strategy{
+  display:grid;grid-template-columns:1.6em 1fr .6em;gap:.8em;padding:.57em .8em;min-height:3.28em;flex:1 0 auto;
+  --base:#40335e;--rim:#826eac;--bevel:#5b4881;--low:#2d224a;
+  text-shadow:0 2px var(--night);text-align:left;
+}
+.strategy canvas{width:100%}
+.strategy[aria-pressed=true]{--base:#305361;--rim:var(--mint);--bevel:#48767d;--low:#22364d}
+.strategy[aria-pressed=true] b{color:var(--mint)}
+.strategy b{font-size:.92em}
+.strategy small{display:block;color:#dbd1ee;font-size:.77em;line-height:1.3;margin-top:.13em}
+.strategy[aria-pressed=true] small{color:#fffce2}
+.strategy[aria-pressed=false] .tail{visibility:hidden}
+#proceed{min-height:2.55em;font-size:1em}
+#jamFeedback{color:var(--mint);font-size:.82em}
+#arcade{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+@media(max-width:900px){
+  #jam{width:95%;font-size:17px}
+  .pane{padding:16px;gap:12px}
+  #cupGrid{gap:12px}
+}
+@media(max-width:760px){
+  #studio.competition{padding-top:calc(59px + env(safe-area-inset-top))}
+  #cupGrid{grid-template-columns:1fr;gap:8px}
+  #jam{max-width:540px;font-size:18px;width:93%}
+  #cupBanner{gap:9px;justify-content:center;margin-bottom:8px}
+  #cupBanner h2{font-size:1.34em}
+  #trophy canvas{width:1.7em}
+  #stage{font-size:.87em;margin:0}
+  #boardPanel h3{font-size:1em}
+  #standings{gap:3px}
+  #standings li{padding:5px 8px;grid-template-columns:1.6em 1.2em minmax(0,1fr) auto 2em}
+  #standings li:after{height:2px}
+  #report{padding-top:6px;font-size:15px}
+  #report div{margin-top:1px}
+  #gameCard{gap:9px;grid-template-columns:26% minmax(0,1fr) auto}
+  .pane{padding:14px 15px;gap:8px}
+  #entryTitle{font-size:1.08em}
+  #version,#aim{font-size:14px;margin-top:3px}
+  #strategies{gap:4px}
+  .strategy{padding:8px 11px;gap:9px;min-height:56px}
+  .strategy b{font-size:17px}
+  .strategy small{font-size:15px}
+  #proceed{min-height:48px}
+}
+@media(max-width:520px){
+  #studio:not(.competition) h1{width:min(37%,calc(94vw - 201px))}
+  #calendar{display:none}
+  #date{padding:0 9px}
+  #back:not([hidden]) ~ #date .max-day{display:none}
+  #cupBanner{gap:7px}
+}
+@media(max-width:365px){
+  #date .max-day{display:none}
+  #date{padding:0 6px}
+  #cupBanner h2{font-size:1.19em}
+  #stage{font-size:.78em}
+  .strategy b{font-size:15px}
+  #prompt .gold{font-size:16px}
+}
+@media(orientation:landscape) and (max-height:530px){
+  .competition #jam{font-size:16px;width:96%}
+  #studio.competition{padding-top:61px}
+  .competition #cupGrid{grid-template-columns:1fr 1.16fr}
+  #cupBanner{margin-top:0}
+  #gameCard{grid-template-columns:24% minmax(0,1fr) auto}
+  .pane{padding:12px}
+  .strategy{min-height:48px;gap:9px;padding:8px 10px}
+  #tips{font-size:14px}
+}
+#keep{width:1.9em;height:1.9em;align-self:start}
+#keep canvas{width:47%}
+@media(max-width:370px){
+  #standings li{font-size:15px}
+  #gameCard{grid-template-columns:22% minmax(0,1fr) auto}
+  #stage{font-size:13px}
+  .strategy{gap:7px;grid-template-columns:1.4em 1fr .4em}
+}
+#stageTitle{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.request{font-weight:400;font-size:.81em;color:#ffadc4}
+.strategy canvas.favorite{display:inline-block;width:.93em;margin-left:.5em;vertical-align:middle}
+@media(max-width:390px){#stageTitle{font-size:16px}.request{font-size:13px}}
 </style>
 </head>
 <body>
@@ -290,6 +428,7 @@ button.gold:hover,button.gold:focus-visible{--base:#ffe578;--bevel:#ffec96;--rim
     <div id="hud">
       <button class="frame square" id="back" aria-label="Go back one day" title="Previous day" hidden></button>
       <div class="frame" id="date"><span id="calendar"></span>Day <span id="day">1</span><span class="max-day">/ 7</span></div>
+      <button class="frame square" id="fullscreen" aria-label="Enter fullscreen"></button>
       <button class="frame square" id="sound" title="Sound" aria-label="Sound"></button>
       <button class="frame square" id="help" title="How to play" aria-label="How to play"></button>
     </div>
@@ -304,14 +443,40 @@ button.gold:hover,button.gold:focus-visible{--base:#ffe578;--bevel:#ffec96;--rim
     </form>
     <div id="response" role="status" hidden></div>
   </section>
+  <section id="jam" hidden aria-label="Sunset Jam">
+    <div id="cupBanner"><span id="trophy"></span><h2>Sunset Jam</h2><span id="stage"></span></div>
+    <div id="cupGrid">
+      <section id="boardPanel" class="frame pane">
+        <h3>Fan rankings <span id="fanIcon"></span></h3>
+        <ol id="standings"></ol>
+        <div id="report" aria-live="polite"></div>
+      </section>
+      <section id="release" class="frame pane">
+        <div id="gameCard">
+          <canvas width="320" height="200" id="demo"></canvas>
+          <div><h3 id="entryTitle"></h3><div id="version"></div><div id="aim"></div></div>
+          <button class="frame" id="keep" aria-label="Save released version" title="Save released version"></button>
+        </div>
+        <h3 id="stageTitle"></h3>
+        <div id="strategies"></div>
+        <button id="proceed" class="frame gold"></button>
+        <div id="jamFeedback" role="status" hidden></div>
+      </section>
+    </div>
+  </section>
 </main>
 <dialog id="guide" class="modal">
   <div class="frame sheet">
     <h2>How to play</h2>
-    <p>You and Byte have <em>7 days</em> to make a tiny game. Each choice takes one day. Take as long as you like to decide.</p>
-    <p>Pick a card with a tap or keys <strong>1, 2, 3</strong>. You can also type a prompt. Try “A bunny collecting hearts in a moonlit city” or “A robot racing through space”.</p>
-    <p>Byte is a simulated AI. It matches words to built-in heroes, worlds and mechanics. Your prompts stay on this device.</p>
-    <p>Playtest on day 5, upgrade on day 6, then launch on day 7. Reach the target to earn the top medal. You can save the finished game as a separate file.</p>
+    <p>Build your game in <em>7 days</em>. Pick a card or press <strong>1, 2, 3</strong>. Byte is a simulated AI. Try “A bunny collecting hearts in a neon city”.</p>
+    <p>Playtest on day 5 and enter the <em>Sunset Jam</em> on day 7. Compete against four simulated rivals. Win by earning the most fans over four rounds. Ties share the rank.</p>
+    <p>Each demo earns 20 fans plus up to 96 for your score. Keep your promotion promise for more. Fan requests earn an extra 20. Updates last all jam.</p>
+    <p>Press <strong>F</strong> for fullscreen where supported, <strong>P</strong> to pause and <strong>M</strong> for studio sound.</p>
+    <section id="installBox">
+      <div><em>Install Prompt Jam</em> <strong id="offline"></strong></div>
+      <p id="installNote">Choose Install or Add to Home Screen in your browser menu. On iPhone, use Share in Safari.</p>
+      <button class="frame tile" id="install" hidden>Install app</button>
+    </section>
     <div class="row"><button id="reset" class="frame tile">Restart jam</button><button id="close" class="frame gold">Got it!</button></div>
   </div>
 </dialog>
@@ -735,6 +900,66 @@ kk...........kk
 .k...........k.
 ..kkkkkkkkkkk..
 `,
+    download:`
+.....ww.....
+.....ww.....
+.....ww.....
+..w..ww..w..
+..ww.ww.ww..
+...wwwwww...
+....wwww....
+.....ww.....
+............
+ww........ww
+wwwwwwwwwwww
+wwwwwwwwwwww
+`,
+    cup:`
+...kkkkkkkkkkk...
+..kyYYYYYYYYYyk..
+kkyYYyyyyyyooyykk
+kykyyYyyyyyookyk.
+kokyyYyyyyyookok.
+.kkoyyyyyyookkk..
+..kkoyyyyookk....
+....koyyook......
+.....koyok.......
+......kyk........
+.....kyyok.......
+...kkYYYYykk.....
+..kSooooooohk....
+..khhyyyyyhhk....
+..kHHHHHHHHHk....
+..kkkkkkkkkkk....
+`,
+    expand:`
+wwww....wwww
+wwww....wwww
+ww........ww
+ww........ww
+............
+............
+............
+............
+ww........ww
+ww........ww
+wwww....wwww
+wwww....wwww
+`,
+    shrink:`
+..ww....ww..
+..ww....ww..
+wwww....wwww
+wwww....wwww
+............
+............
+............
+............
+wwww....wwww
+wwww....wwww
+..ww....ww..
+..ww....ww..
+`,
     sound:`
 .....ww.......
 ....www...w...
@@ -871,11 +1096,87 @@ YYyyYyyYY
   return {draw, get}
 }
 
+function bindFullscreen(button,kit,signal){
+  const root=document.documentElement
+  const enabled=document.fullscreenEnabled??document.webkitFullscreenEnabled
+  const current=()=>document.fullscreenElement||document.webkitFullscreenElement
+  function sync(){
+    const full=!!current()
+    const img=kit.get(full?'shrink':'expand')
+    const pic=document.createElement('canvas')
+    pic.width=img.width;pic.height=img.height
+    pic.getContext('2d').drawImage(img,0,0)
+    button.replaceChildren(pic)
+    button.title=full?'Exit fullscreen (F)':'Enter fullscreen (F)'
+    button.setAttribute('aria-label',button.title)
+    button.setAttribute('aria-pressed',String(full))
+  }
+  if(!enabled){button.hidden=true;return}
+  button.onclick=async()=>{
+    try{
+      if(current())await (document.exitFullscreen||document.webkitExitFullscreen).call(document)
+      else await (root.requestFullscreen||root.webkitRequestFullscreen).call(root)
+    }catch{
+      const notice=document.createElement('div')
+      notice.className='fullscreen-notice'
+      notice.setAttribute('role','status')
+      notice.textContent='Fullscreen is unavailable in this browser window.'
+      document.body.append(notice)
+      setTimeout(()=>notice.remove(),3300)
+    }
+  }
+  const opts=signal?{signal}:{}
+  for(const name of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(name,sync,opts)
+  document.addEventListener('keydown',e=>{
+    if(e.code==='KeyF'&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&button.offsetWidth&&
+       !e.target.isContentEditable&&e.target.tagName!=='INPUT'&&!document.querySelector('dialog[open]')){
+      e.preventDefault()
+      button.click()
+    }
+  },opts)
+  sync()
+}
+
+function setupApp(){
+  const install=$('install')
+  const note=$('installNote')
+  const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone
+  if(location.protocol==='file:'){
+    note.textContent='Open the hosted game to install the app.'
+    return
+  }
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(()=>{
+      navigator.serviceWorker.ready.then(()=>{$('offline').textContent='Ready offline'})
+    }).catch(()=>{$('offline').textContent='Offline storage unavailable'})
+  }
+  const done=()=>{
+    install.hidden=true
+    note.textContent='Prompt Jam is installed.'
+  }
+  if(installed){done();return}
+  globalThis.addEventListener('appinstalled',done)
+  globalThis.addEventListener('beforeinstallprompt',event=>{
+    event.preventDefault()
+    install.hidden=false
+    install.onclick=async()=>{
+      install.hidden=true
+      try{
+        await event.prompt()
+        if((await event.userChoice).outcome==='accepted')done()
+      }catch{ /* The browser menu remains available. */ }
+    }
+  })
+}
+
 function cartridge(canvas, build, trial, kit, audio) {
   const ctx=canvas.getContext('2d')
   ctx.imageSmoothingEnabled=false
   const {kind, hero, zone, item, perks, layout=0}=build
   const perk=id=>perks.includes(id)
+  const patch=id=>build.updates?.includes(id)
+  const turbo=patch('turbo')?1.25:1
+  const growTime=(perk('speed')?1.2:3.3)*(patch('turbo')?.7:1)
   const farm=kind==='farm', sky=kind==='racer'
   const color={
     day:['#478de6','#affbff','#fff3b1','#fffafa','#9ad7d9','#53bcb9','#378c94','#c1ef57','#67b64c','#346342','#aa624a','#763e42'],
@@ -885,8 +1186,8 @@ function cartridge(canvas, build, trial, kit, audio) {
     ice:['#335fcc','#d6ffff','#e8fafa','#fff','#b7ddf0','#7ca8df','#4c63a7','#fff','#a0e3ff','#548cd2','#6e7abe','#444f9c']
   }[zone]
   const [high,low,light,cloud,far,mid,near,grass,leaf,edge,dirt,shadow]=color
-  const W=320,H=200, target=trial?6:12
-  const duration=(trial?20:30)+(perk('clock')?8:0)
+  const W=320,H=200, target=trial?6:(build.goal||12)
+  const duration=(trial?20:30)+(perk('clock')?8:0)+(patch('time')?6:0)
   const rect=(x,y,w,h,c)=>{
     ctx.fillStyle=c
     ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h))
@@ -987,6 +1288,7 @@ function cartridge(canvas, build, trial, kit, audio) {
     }
   }
   let time=0,score=0,n=0,hits=0,selected=4,invincible=0,shield=perk('shield')
+  let lastCatch=-10,extraTime=0
   const sparks=[], keys=new Set()
   const player={x:156,y:171,vy:0,flip:false,air:0}
   const layouts=[
@@ -1004,8 +1306,15 @@ function cartridge(canvas, build, trial, kit, audio) {
     for(let j=0;j<size;j++)sparks.push({x,y,vx:Math.cos(j*2.7)*44,vy:-30+Math.sin(j*2.7)*37,dur:.45,c})
   }
   function award(x,y){
-    score+=gold()?2:1;n++
-    burst(x,y,'#fff96b')
+    let points=gold()?2:1
+    n++
+    if(patch('rush')&&n%4===0)points+=2
+    if(patch('lucky')&&n<=5)points++
+    if(patch('streak')&&time-lastCatch<=2)points++
+    if(patch('overtime')&&n%3===0)extraTime=Math.min(8,extraTime+1)
+    lastCatch=time
+    score+=points
+    burst(x,y,points>1?'#6affe1':'#fff96b',points>1?17:10)
     audio.play('collect')
   }
   function plant(i){
@@ -1015,7 +1324,7 @@ function cartridge(canvas, build, trial, kit, audio) {
     switch(c.stage){
       case 0:
         c.stage=perk('rain')?2:1
-        c.wait=perk('speed')?1.2:3.3
+        c.wait=growTime
         audio.play('plant');burst(c.x,c.y,'#aafa39',5)
         break
       case 1:c.stage=2;audio.play('water');burst(c.x,c.y,'#88faff');break
@@ -1056,7 +1365,7 @@ function cartridge(canvas, build, trial, kit, audio) {
     if(farm){
       for(const c of cells)if(c.stage===2&&(c.wait-=dt)<=0){c.stage=3;burst(c.x,c.y,'#ffe461',4)}
     }else if(sky){
-      player.y=Math.min(186,Math.max(14,player.y+(keys.has('down')-keys.has('up'))*155*dt))
+      player.y=Math.min(186,Math.max(14,player.y+(keys.has('down')-keys.has('up'))*155*turbo*dt))
       invincible-=dt;spawn-=dt
       if(spawn<=0){
         const index=Math.floor(time/.94)+layout*4
@@ -1083,7 +1392,7 @@ function cartridge(canvas, build, trial, kit, audio) {
       }
     }else{
       const vx=keys.has('right')-keys.has('left')
-      player.x=Math.max(8,Math.min(312,player.x+vx*115*dt))
+      player.x=Math.max(8,Math.min(312,player.x+vx*115*turbo*dt))
       if(vx)player.flip=vx<0
       const bottom=player.y+9
       player.vy+=291*dt
@@ -1135,7 +1444,7 @@ function cartridge(canvas, build, trial, kit, audio) {
         if(stage===1)draw('rain',x,y,21)
         if(stage===2){
           rect(x-1,y-2,2,9,'#94ec69');rect(x-7,y-4,6,5,'#c9ff6f');rect(x+1,y-6,6,6,'#82e967')
-          rect(x-12,y+9,24,3,'#4e2837');rect(x-12,y+9,24*(1-wait/(perk('speed')?1.2:3.3)),3,'#9bffec')
+          rect(x-12,y+9,24,3,'#4e2837');rect(x-12,y+9,24*(1-wait/growTime),3,'#9bffec')
         }
         if(stage===3){
           draw(item,x,y-1+Math.sin(t*5+i),29)
@@ -1168,7 +1477,7 @@ function cartridge(canvas, build, trial, kit, audio) {
     for(const s of sparks)rect(s.x,s.y,s.dur*6,s.dur*6,s.c)
   }
   return {input,tap,paint,step,target,duration,keys,get stats(){
-    return {score,hits,seconds:Math.max(0,Math.ceil(duration-time-1e-8)),bonus:gold(),target}
+    return {score,hits,seconds:Math.max(0,Math.ceil(duration+extraTime-time-1e-8)),bonus:gold(),target}
   }}
 }
 
@@ -1185,6 +1494,7 @@ function playArcade(panel,build,trial,kit,audio,onFinish,onExit){
         <h2 id="ttl"></h2>
         <span class="meter" id="score"></span>
         <span class="meter" id="timer"></span>
+        <button id="gameFull" class="frame" aria-label="Fullscreen"></button>
         <button id="sfx" class="frame" aria-label="Toggle audio"></button>
         <button id="pause" class="frame" aria-label="Pause">II</button>
       </div>
@@ -1212,6 +1522,7 @@ function playArcade(panel,build,trial,kit,audio,onFinish,onExit){
     c.getContext('2d').drawImage(image,0,0)
     get(id).replaceChildren(c)
   }
+  bindFullscreen(get('gameFull'),kit,events.signal)
   mount('sfx',audio.on?'sound':'mute')
   listen(get('sfx'),'click',()=>{audio.mute();mount('sfx',audio.on?'sound':'mute')})
   const mission=farm?
@@ -1220,7 +1531,8 @@ function playArcade(panel,build,trial,kit,audio,onFinish,onExit){
     'Jump up through platforms and grab the loot. It grows back after 6 seconds!'
   const hint=farm?'Tap plots or use arrows and Space':sky?'Drag to fly or use up / down':'Arrows or A / D to move. Space to jump'
   const perkLabels={jump:'Double jump',speed:'Fast growth',rain:'Auto water',clock:'+8 seconds',shield:'Block first hit',magnet:'Item magnet',gold:'Every third pickup scores double'}
-  const cues=build.perks.map(id=>perkLabels[id]).join('  +  ')
+  const patchLabels={tour:'Twilight tour',rush:'4th pickup +2',time:'+6s',turbo:'Turbo',frost:'Frost festival',lucky:'First 5 +1',streak:'2s combos',tourFinal:'Neon nights',overtime:'Time warp'}
+  const cues=[...build.perks.map(id=>perkLabels[id]),...(build.updates||[]).map(id=>patchLabels[id])].join('  +  ')
   get('tips').textContent=cues
   const buttons=farm?[]:sky?[['up','Up'],['down','Down']]:[['left','Left'],['right','Right'],['space','Jump']]
   if(farm)ctrl.textContent=hint
@@ -1243,6 +1555,7 @@ function playArcade(panel,build,trial,kit,audio,onFinish,onExit){
     get('mission').textContent=words
     get('hint').textContent=detail
     get('leave').hidden=!own
+    get('leave').textContent=build.cup?'Jam':'Studio'
     get('go').textContent=label
     game.keys.clear()
   }
@@ -1251,7 +1564,9 @@ function playArcade(panel,build,trial,kit,audio,onFinish,onExit){
     mode='intro'
     game.paint()
     status()
-    cover(title,mission,hint+'. Aim for '+game.target+' points in '+game.duration+'s.',trial?'Test build':'Play!')
+    const round=build.cup?.rounds.length
+    const promo=build.goal&&build.cup.choice>0?' Bonus at '+(build.cup.choice===2?Math.ceil(game.target*1.4):game.target)+' points.':''
+    cover(title,mission,hint+'. Aim for '+game.target+' points in '+game.duration+'s.'+promo,trial?'Test build':build.goal?'Round '+(round+1):'Play!')
   }
   function play(){
     if(mode==='ended'){
@@ -1315,7 +1630,7 @@ function playArcade(panel,build,trial,kit,audio,onFinish,onExit){
   listen(document,'visibilitychange',()=>{if(document.hidden)pause()})
   listen(globalThis,'blur',pause)
   listen(globalThis,'keydown',e=>{
-    if(e.ctrlKey||e.altKey||e.metaKey)return
+    if(e.ctrlKey||e.altKey||e.metaKey||e.key==='Escape'&&document.fullscreenElement)return
     if(e.key==='Escape'||e.code==='KeyP'){
       if(!e.repeat){if(mode==='play')pause();else if(mode==='paused')play();else if(own){stop();onExit()}}
       return
@@ -1390,6 +1705,10 @@ function resizeRoom(){
 new ResizeObserver(resizeRoom).observe($('room'))
 resizeRoom()
 drawLogo()
+bindFullscreen($('fullscreen'),kit)
+setupApp()
+$('trophy').append(icon('cup'))
+$('fanIcon').append(icon('heart'))
 for(const [id,sprite] of Object.entries({byte:'face',calendar:'calendar',help:'help',back:'prev',arrow:'arrow',terminal:'terminal'})){
   $(id).append(icon(sprite))
 }
@@ -1452,6 +1771,220 @@ function soundKit(){
     try{localStorage.setItem('jamSound',on?'yes':'no')}catch{ /* Storage can be disabled for local files. */ }
     play('tap')
   }}
+}
+
+$('keep').append(icon('download'))
+$('keep').onclick=()=>saveGame()
+const stages=['Opening day','Indie expo','Arcade night','Grand final']
+const patches=[
+  [
+    ['tour','moon','Twilight tour','New map, sunset and gems'],
+    ['rush','star','Star rush','+2 on every 4th pickup'],
+    ['time','clock','Encore','Six more seconds to play']
+  ],
+  [
+    ['turbo','speed','Turbo mode','Faster movement and crops'],
+    ['frost','gem','Frost festival','New map, icy world and hearts'],
+    ['lucky','coin','Lucky start','+1 on your first 5 pickups']
+  ],
+  [
+    ['streak','heart','Hot streak','+1 for pickups within 2s'],
+    ['tourFinal','city','Neon nights','New map, city lights and coins'],
+    ['overtime','clock','Time warp','+1s per 3 pickups, up to 8s']
+  ]
+]
+const field=[
+  ['ghost','Lantern Lane',[126,101,132,120]],
+  ['ship','Orbit Express',[92,135,105,126]],
+  ['slime','Jelly Garden',[110,93,103,112]],
+  ['dino','Fossil Falls',[77,119,123,128]]
+]
+
+function enterCup(build){
+  let seed=0
+  for(const char of build.title+build.hero+build.kind)seed=(seed*31+char.charCodeAt(0))>>>0
+  return {seed,rounds:[],choice:0}
+}
+function roundGoal(build,index){
+  return (build.kind==='farm'?16:12)+index*(build.kind==='farm'?4:2)
+}
+function promotions(target){
+  return [
+    ['play','Post a clip',15,0],
+    ['sound','Go live',32,target],
+    ['speed','Score challenge',50,Math.ceil(target*1.4)]
+  ]
+}
+function requestIndex(cup,index){
+  return Math.floor(cup.seed/Math.pow(3,index))%3
+}
+function updated(build,choice){
+  const i=build.updates.length
+  const [id]=patches[i][choice]
+  const next={...build,updates:[...build.updates,id]}
+  const scenery={tour:['dusk','gem'],frost:['ice','heart'],tourFinal:['city','coin']}[id]
+  if(scenery){
+    next.layout=(build.layout+i+1)%5
+    next.zone=scenery[0]
+    next.item=scenery[1]
+  }
+  return next
+}
+function fansFor(build,result,choice){
+  const i=build.cup.rounds.length
+  const [,campaign,reward,goal]=promotions(result.target)[choice]
+  const promo=result.score>=goal?reward:0
+  const demo=20+Math.round(64*Math.min(1.5,result.score/result.target))
+  const trend=i>0&&build.updates[i-1]===patches[i-1][requestIndex(build.cup,i-1)][0]?20:0
+  return {demo,promo,trend,campaign,score:result.score,goal:result.target,gain:demo+promo+trend}
+}
+function completeRound(build,result){
+  if(build.cup.rounds.length>=stages.length||build.updates.length!==build.cup.rounds.length)return build
+  const report=fansFor(build,result,build.cup.choice)
+  const cup={...build.cup,choice:0,rounds:[...build.cup.rounds,report]}
+  return {...build,cup,final:result,best:Math.max(result.score,build.best)}
+}
+function ladder(build){
+  const {rounds,seed}=build.cup
+  const rows=field.map(([sprite,name,gains],i)=>{
+    const tally=gains.slice(0,rounds.length).map((fans,j)=>fans+((seed>>>(2*i+4*j))%17)-8)
+    return {sprite,name,fans:tally.reduce((a,b)=>a+b,0),gain:tally.at(-1)||0}
+  })
+  rows.unshift({sprite:build.hero,name:build.title,player:true,fans:rounds.reduce((sum,r)=>sum+r.gain,0),gain:rounds.at(-1)?.gain||0})
+  rows.sort((a,b)=>b.fans-a.fans)
+  rows.forEach(row=>{row.rank=1+rows.filter(r=>r.fans>row.fans).length})
+  return rows
+}
+function showStandings(build){
+  const rows=ladder(build)
+  const mine=rows.find(row=>row.player)
+  const n=build.cup.rounds.length
+  $('standings').replaceChildren()
+  for(const row of rows){
+    const li=document.createElement('li')
+    if(row.player)li.className='mine'
+    const name=document.createElement('span')
+    name.className='studioName'
+    name.textContent=row.name
+    name.title=row.name
+    const rank=document.createElement('b')
+    rank.textContent=n?'#'+row.rank:'-'
+    const gain=document.createElement('small')
+    gain.textContent=n?'+'+row.gain:''
+    const fans=document.createElement('strong')
+    fans.textContent=row.fans
+    li.style.setProperty('--share',row.fans/Math.max(1,rows[0].fans)*100+'%')
+    li.append(rank,icon(row.sprite),name,gain,fans)
+    $('standings').append(li)
+  }
+  const last=build.cup.rounds.at(-1)
+  if(last){
+    const position=mine.rank===1?'Leading the jam!':(rows[0].fans-mine.fans)+' behind first.'
+    const result=document.createElement('em')
+    result.textContent='Round '+n+'  +'+last.gain+' fans!'
+    const detail=document.createElement('div')
+    detail.textContent=last.score+'/'+last.goal+' points earned '+last.demo+' fans. '+last.campaign+' +'+last.promo+'.'+
+      (last.trend?' Request +20.':'')
+    $('report').replaceChildren(result,' '+position,detail)
+  }else{
+    $('report').innerHTML='<em>Win the most fans!</em><div>Play four demos against simulated rivals. Pick a promotion before each round and ship updates in between.</div>'
+  }
+  return mine
+}
+function cupPreview(build){
+  draft=cartridge($('demo'),build,false,kit,audio)
+  draft.paint(true,performance.now()/1000)
+}
+function renderCup(){
+  const {rounds}=state.cup
+  const n=rounds.length
+  const finished=n===stages.length
+  const patching=!finished&&n>state.updates.length
+  const target=roundGoal(state,n)
+  const i=Math.min(stages.length-1,n)
+  const me=showStandings(state)
+  $('back').hidden=n!==0
+  $('stage').textContent=finished?'Final standings':'Round '+(i+1)+' / 4'
+  $('entryTitle').textContent=state.title
+  $('keep').hidden=finished
+  $('version').textContent='v1.'+state.updates.length+'  /  '+nameOf(state.kind)
+  $('jamFeedback').hidden=true
+  $('strategies').replaceChildren()
+  function action(sprite,title,description,select){
+    const button=document.createElement('button')
+    button.className='frame strategy'
+    const copy=document.createElement('span')
+    const label=document.createElement('b')
+    label.textContent=title
+    copy.append(label)
+    if(description){
+      const detail=document.createElement('small')
+      detail.textContent=description
+      copy.append(detail)
+    }
+    button.append(icon(sprite),copy,icon('chevron','tail'))
+    button.onclick=select
+    $('strategies').append(button)
+    return button
+  }
+  cupPreview(state)
+  if(finished){
+    $('aim').textContent=me.fans+' fans  /  Best '+state.best
+    $('stageTitle').textContent=me.rank===1?'#1  Jam champion!':'Finished #'+me.rank+' of 5'
+    action('play','Play again','Try your final build',()=>launch(false))
+    action('gem','Save game','Download your final version',saveGame)
+    action('cup','Rematch','Play a new season',()=>{
+      state={...historyStack.at(-1),day:8,updates:[],cup:enterCup(state),best:state.best}
+      remember();render()
+    })
+    $('proceed').textContent='Make a new game'
+    $('proceed').onclick=restart
+    return
+  }
+  $('aim').textContent=stages[i]+'  /  Goal '+target
+  $('stageTitle').textContent=patching?'Pick an update':'Promote your game'
+  if(patching){
+    const request=document.createElement('span')
+    request.textContent='Fan request +20'
+    request.className='request'
+    $('stageTitle').append(request)
+  }
+  const options=patching?patches[n-1]:promotions(target)
+  const wanted=requestIndex(state.cup,Math.max(0,n-1))
+  const select=index=>{
+    state.cup.choice=index
+    remember()
+    audio.play('tap')
+    highlight()
+  }
+  function highlight(){
+    const selected=state.cup.choice
+    for(const [index,b] of [...$('strategies').children].entries()){
+      b.setAttribute('aria-pressed',String(selected===index))
+    }
+    if(patching)cupPreview(updated(state,selected))
+  }
+  options.forEach((option,index)=>{
+    if(patching){
+      const [id,sprite,label,subtitle]=option
+      const description=id==='turbo'?(state.kind==='farm'?'Crops grow 30% faster':'Move 25% faster'):subtitle
+      const card=action(sprite,label,description,()=>select(index))
+      if(wanted===index)card.querySelector('b').append(icon('heart','favorite'))
+    }else{
+      const [sprite,label,gain,goal]=option
+      action(sprite,label,'+'+gain+' fans '+(goal?'if you score '+goal+' or more':'guaranteed'),()=>select(index))
+    }
+  })
+  highlight()
+  $('proceed').textContent=patching?'Release v1.'+n:'Play round '+(n+1)
+  $('proceed').onclick=()=>{
+    if(patching){
+      state=updated(state,state.cup.choice)
+      state.cup.choice=0
+      remember();render()
+      audio.play('type')
+    }else launch(false)
+  }
 }
 
 const catalog={
@@ -1522,7 +2055,7 @@ function commit(changes){
   render()
 }
 function goBack(){
-  if(!historyStack.length)return
+  if(!historyStack.length||state.cup?.rounds.length)return
   state=historyStack.pop()
   audio.play('tap')
   remember()
@@ -1557,16 +2090,22 @@ function launch(trial){
   showing=true
   $('studio').hidden=true
   document.activeElement?.blur()
-  playArcade($('arcade'),state,trial,kit,audio,(result)=>{
+  const playingRound=state.day===8&&state.cup.rounds.length<stages.length
+  const build=playingRound?{...state,goal:roundGoal(state,state.cup.rounds.length)}:state
+  playArcade($('arcade'),build,trial,kit,audio,(result)=>{
     showing=false
     $('studio').hidden=false
-    const changes=trial?{test:result}:{final:result,best:Math.max(state.best,result.score)}
-    if(state.day===8){
-      state={...state,...changes};remember();render()
-    }else commit(changes)
-    if(!trial)celebrate()
+    updateAudio()
+    if(trial)commit({test:result})
+    else{
+      state=playingRound?completeRound(state,result):{...state,best:Math.max(state.best,result.score)}
+      remember()
+      render()
+      if(playingRound)celebrate()
+    }
   },()=>{
     showing=false;$('studio').hidden=false
+    updateAudio()
     render()
   })
 }
@@ -1619,7 +2158,8 @@ function submit(e){
   if(day===7){
     state.title=text||makeName(state)
     remember()
-    launch(false)
+    commit({cup:enterCup(state),updates:[]})
+    audio.play('happy')
     return
   }
   const prompts={
@@ -1648,14 +2188,22 @@ function submit(e){
 }
 $('prompt').onsubmit=submit
 function render(){
-  const {day,kind,hero,zone,item,perks,test,final}=state
+  const {day,kind,hero,zone,item,perks,test}=state
   document.activeElement?.blur()
-  $('day').textContent=Math.min(day,7)
+  const competition=day===8
+  $('studio').classList.toggle('competition',competition)
+  $('jam').hidden=!competition
+  $('date').hidden=competition
+  $('dialog').hidden=competition
+  if(competition){
+    renderCup()
+    $('studio').scrollTop=0
+    return
+  }
+  $('day').textContent=day
   $('back').hidden=day===1
   $('response').hidden=true
-  $('actions').hidden=day===7
-  $('prompt').hidden=day===8
-  $('sendText').textContent=day===7?'Launch':day===5?'Edit':'Send'
+  $('sendText').textContent=day===7?'Enter jam':day===5?'Edit':'Send'
   const input=$('idea')
   input.maxLength=day===7?24:96
   input.value=day===7?state.title:''
@@ -1664,7 +2212,7 @@ function render(){
   let dialogue='',hint=''
   const genre=nameOf(kind)
   if(day===1){
-    dialogue="Hey! I'm your <strong>AI teammate</strong>. What game should we build in <em>7 days</em>?"
+    dialogue="I'm your <strong>AI teammate</strong>! What should we build for the jam in <em>7 days</em>?"
     hint='Or type your own game idea...'
     options(['platform','racer','farm'],'kind')
   }else if(day===2){
@@ -1698,7 +2246,7 @@ function render(){
     hint='Bonus Loot doubles every third pickup.'
     options(prioritise(test.score>=test.target?'gold':test.hits&&upgrades.includes('shield')?'shield':upgrades[0],upgrades),'wish')
   }else if(day===7){
-    dialogue='It’s <em>launch day!</em> Name your game, then try for <strong>12 points</strong> in the final run.'
+    dialogue='Name your game and enter the <em>Sunset Jam</em>! Win fans over <strong>4 rounds</strong>.'
     hint='Name your game...'
     const summary=document.createElement('div')
     summary.className='summary'
@@ -1707,24 +2255,13 @@ function render(){
       cell.append(icon(catalog[id][0]),nameOf(id))
       summary.append(cell)
     }
-    $('actions').hidden=false
     $('actions').replaceChildren(summary)
-  }else{
-    const medal=final.score>=final.target?'Gold':final.score>=final.target*.6?'Silver':'Bronze'
-    dialogue='<em>'+medal+' medal!</em> <span>Score <strong>'+final.score+' / '+final.target+'</strong></span> <span>Best <strong>'+state.best+'</strong></span>'
-    choices([['play','Play again',()=>launch(false)],['gem','Save game',saveGame],['star','New jam',restart]])
   }
   const shortHints=['','Or type your idea...','Or type a hero...','Or type a world...','Or type a power...','Try “add hearts”','Or type an upgrade...']
   const resizeHint=()=>{input.placeholder=innerWidth<560?shortHints[day]||hint:hint}
   resizeHint()
   globalThis.onresize=resizeHint
   $('story').innerHTML=dialogue
-  if(day===8){
-    const title=document.createElement('div')
-    title.id='finished'
-    title.textContent=state.title
-    $('story').prepend(title)
-  }
   preview(state)
 }
 function celebrate(){
@@ -1743,12 +2280,14 @@ function celebrate(){
   setTimeout(()=>container.remove(),4200)
 }
 function savedHTML(){
-  const config=JSON.stringify(state).replaceAll('<','\\u003c')
+  const {title,kind,hero,zone,layout,item,perks,updates}=state
+  const config=JSON.stringify({title,kind,hero,zone,layout,item,perks,updates}).replaceAll('<','\\u003c')
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Prompt Jam game</title><style>${document.querySelector('style').textContent}</style>
     <body><main id="arcade"></main><script>
     'use strict'
     ${artKit}
     ${soundKit}
+    ${bindFullscreen}
     ${cartridge}
     ${playArcade}
     const build=${config}
@@ -1763,7 +2302,8 @@ function saveGame(){
   link.href=url
   link.click()
   setTimeout(()=>URL.revokeObjectURL(url),20000)
-  announce('Open the downloaded HTML file to play your game offline.')
+  $('jamFeedback').hidden=false
+  $('jamFeedback').textContent='v1.'+state.updates.length+' saved. Open the HTML file to play offline.'
   audio.play('happy')
 }
 globalThis.addEventListener('keydown',e=>{
@@ -1772,7 +2312,16 @@ globalThis.addEventListener('keydown',e=>{
     if(e.key==='Escape')e.target.blur()
     return
   }
-  if(e.key==='Escape')goBack()
+  if(state.day===8&&/^[123]$/.test(e.key)){
+    $('strategies').children[Number(e.key)-1]?.click()
+    return
+  }
+  if(e.key==='Enter'&&state.day===8&&e.target.tagName!=='BUTTON'&&state.cup.rounds.length<stages.length){
+    e.preventDefault()
+    $('proceed').click()
+    return
+  }
+  if(e.key==='Escape'&&!document.fullscreenElement)goBack()
   else if(e.key==='?'||e.key.toLowerCase()==='h')$('help').click()
   else if(e.key.toLowerCase()==='m')$('sound').click()
   else if(/^[123]$/.test(e.key))$('actions').querySelectorAll('button')[Number(e.key)-1]?.click()
@@ -1782,6 +2331,11 @@ try{
   const saved=JSON.parse(localStorage.getItem(SAVE))
   if(saved&&saved.historyStack.length===saved.state.day-1&&saved.state.day<=8){
     state=saved.state;historyStack=saved.historyStack
+    if(state.day===8&&!state.cup){
+      const previous={...state,cup:enterCup(state),updates:[]}
+      state=completeRound(previous,state.final)
+      remember()
+    }
   }
 }catch{ /* Local storage is optional. */ }
 render()
